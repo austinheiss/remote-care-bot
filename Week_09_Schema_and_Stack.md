@@ -76,7 +76,7 @@ The [ethics statement](Ethics_Statement.md), [NOTICE](NOTICE.md) and [constraint
 
 ## Week 9 requirement-to-test traceability
 
-Reconciled with Requirements_Document.md v1.0 and Technical_Specification.md section 6. TC-001-TC-026 preserve that specification's reserved requirement order; TC-027-TC-054 add edge and complementary cases. See [Test Plan](Test_Plan.md) / [PDF](Test_Plan.pdf) / [LaTeX](Test_Plan.tex). Every Must has at least three protocols. Prior D2 US/AC/D-NF IDs remain source links in the requirements document; this crosswalk uses the stable IDs. No result is implied.
+Reconciled with Requirements_Document.md v1.1 and Technical_Specification.md section 6. TC-001-TC-026 preserve that specification's reserved requirement order; TC-027-TC-054 add edge and complementary cases. See [Test Plan](Test_Plan.md) / [PDF](Test_Plan.pdf) / [LaTeX](Test_Plan.tex). Every Must has at least three protocols. Prior D2 US/AC/D-NF IDs remain source links in the requirements document; this crosswalk uses the stable IDs. No result is implied.
 
 | Requirement ID | Priority | Metric | Test Case |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Reconciled with Requirements_Document.md v1.0 and Technical_Specification.md sec
 | REQ-04 | Should | M03 | TC-004, TC-034, TC-035 |
 | REQ-05 | Must | M04, M05 | TC-005, TC-014, TC-037, TC-041 |
 | REQ-06 | Should | M01, M02 | TC-006, TC-027, TC-031, TC-032, TC-033 |
-| REQ-07 | Should | M08 | TC-007, TC-048 |
+| REQ-07 | Should | M08 | TC-007, TC-030, TC-048 |
 | REQ-08 | Should | M06, M07 | TC-008, TC-013, TC-024 |
 | REQ-09 | Must | M06, M07 | TC-009, TC-024, TC-038 |
 | REQ-10 | Could | M08, M09 | TC-010 |
@@ -112,3 +112,4 @@ Reconciled with Requirements_Document.md v1.0 and Technical_Specification.md sec
 | Version / date | Scope | Change | Review status |
 | --- | --- | --- | --- |
 | TP-1.0 / November 29, 2026 | Test register | Reconciled reserved TC-001-TC-026 and added TC-027-TC-054. Added M01-M17, trials/environment and dated Planning M1-M8 mapping. No requirement ID, priority or threshold is renumbered. Original technical-specification log records the same change. | Component/advisor review and execution pending. |
+| TP-1.1 / November 29, 2026 | Submission reconciliation | M07/TC-013 now use NFR-03 4/5 users per task within 30 s; reach stays 3/3. REQ-07 adds existing TC-030 retry coverage; no TC IDs change. Fixed environment/run records and current M1-M8 schedule are documented; peer exchange remains not yet exchanged, submitted without it by team decision. | Written plan updated; execution/physical qualification pending. |

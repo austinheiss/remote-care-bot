@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = {
     "Requirements_Document": {
         "title": "Requirements Document",
+        "version": "1.1",
         "tables": [
             ([.10, .17, .44, .29], 10.5),
             ([.20, .51, .29], 10.8),
@@ -28,6 +29,7 @@ DOCUMENTS = {
     },
     "Technical_Specification": {
         "title": "Technical Specification",
+        "version": "1.1",
         "tables": [
             ([.10, .17, .44, .29], 10.5),
             ([.18, .30, .24, .28], 10),
@@ -167,7 +169,7 @@ def generate(name, config):
 \vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
 \renewcommand{\baselinestretch}{1.04}\fontsize{11}{13}\selectfont
 \setlength{\parskip}{5pt plus 1pt}
-""".replace("TITLE", escape(title))
+""".replace("TITLE", escape(title)).replace("Version 1.0", "Version " + config.get("version", "1.0"))
     (ROOT / f"{name}.tex").write_text(preamble + "\n\n".join(body) + "\n\\end{document}\n")
 
 

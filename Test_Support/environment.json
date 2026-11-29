@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "profile_id": "test-plan-1.1-20261129",
+  "status": "planned test configuration; no product execution results",
+  "reference_host_observed": {
+    "date": "2026-11-29",
+    "model": "MacBook Pro",
+    "model_identifier": "MacBookPro18,3",
+    "chip": "Apple M1 Pro",
+    "ram_gb": 16,
+    "os": "macOS",
+    "os_version": "27.0",
+    "os_build": "26A5421a",
+    "node": "23.7.0",
+    "chrome": "158.0.8127.37"
+  },
+  "reference_bench": {
+    "artifact": "stationary-call-0.1.0-20261109",
+    "package_version": "0.1.0",
+    "sha256": {
+      "package.json": "0dd45a2fede89b73dcc10d9dac6d0288a9f0bb0ab27f331867d6f5dc9fda794b",
+      "server.js": "44fc7767d5f64d261048525a4471f698920884d4e3282a4c209c358ca15f03c2",
+      "public/app.js": "623663d8861f02ed6d2fce628d891f33eb890870fabc2e47b7e39d8e4bc65fd7",
+      "src/call-controller.js": "217d5314d9579b7514dfb5d025687f4fba244ac22d44c6255f405fc45f8e99cd"
+    },
+    "scope": "same-machine loopback, generated media; no physical camera, remote authentication, LAN or qualified motion",
+    "ports": {
+      "http": 8765
+    },
+    "routes": {
+      "resident": "/resident",
+      "caregiver": "/caregiver"
+    }
+  },
+  "seed": {
+    "robots": [
+      "R1",
+      "R2"
+    ],
+    "caregivers": [
+      "C",
+      "U"
+    ],
+    "active_pairings": [
+      [
+        "R1",
+        "C"
+      ],
+      [
+        "R2",
+        "C"
+      ]
+    ],
+    "unpaired": "U",
+    "resident_target": "A",
+    "visitor_target": "B",
+    "request_ids": {
+      "Q1": "00000000-0000-4000-8000-000000000001",
+      "Q2": "00000000-0000-4000-8000-000000000002",
+      "Q3": "00000000-0000-4000-8000-000000000003"
+    },
+    "initial_epoch": 1,
+    "initial_sequence": 0,
+    "virtual_now_ms": 0,
+    "new_boot_each_reset": true,
+    "grants": {
+      "call": false,
+      "follow": false,
+      "capture": false
+    },
+    "clip_set_required": {
+      "total": 30,
+      "crossing": 10,
+      "occlusion": 10,
+      "same_position_swap": 10,
+      "labels": [
+        "A",
+        "B"
+      ],
+      "per_clip_manifest": [
+        "file_sha256",
+        "frame_times_ms",
+        "selected_target",
+        "ground_truth_visibility",
+        "expected_admission"
+      ]
+    }
+  },
+  "fixture": {
+    "route_length_m": 5.0,
+    "clear_lane_width_m": 1.2,
+    "turn_route_legs_m": [
+      2.5,
+      2.5
+    ],
+    "turn_degrees": 90,
+    "body_plan_mm": [
+      350,
+      300
+    ],
+    "display_plan_inches": 7,
+    "drive_profile": "caster",
+    "mast_travel_position": "stowed",
+    "initial_speed_cap_m_s": 0.05,
+    "absolute_speed_cap_m_s": 0.2,
+    "permit_ms": 300000,
+    "conditions": [
+      "dry floor",
+      "opaque bathroom-view screen",
+      "closed stair/wet-area barriers",
+      "held operator enable",
+      "physical fault restraint"
+    ]
+  },
+  "network": {
+    "N0": {
+      "added_rtt_ms": 0,
+      "added_jitter_ms": 0,
+      "loss_percent": 0
+    },
+    "N1": {
+      "added_rtt_ms": 100,
+      "added_jitter_ms": 20,
+      "loss_percent": 1
+    },
+    "N2": {
+      "disconnect_s": 6
+    },
+    "N3": {
+      "deny": [
+        "media relay",
+        "identity service"
+      ],
+      "separate_runs": true
+    }
+  },
+  "measurement": {
+    "motion_sample_hz_min": 100,
+    "position_error_mm_max": 2,
+    "speed_error_mm_s_max": 1,
+    "time_error_ms_max": 10
+  },
+  "usability": {
+    "task_count": 5,
+    "participants": 5,
+    "introduction_count": 1,
+    "scored_trials_per_user_task": 1,
+    "required_successes_per_task": 4,
+    "deadline_s": 30,
+    "pool_across_tasks": false,
+    "unintended_grants_allowed": 0,
+    "seated_reach_trials_per_control": 3,
+    "seated_reach_successes_per_control": 3
+  },
+  "freeze_gates": [
+    {
+      "id": "F1",
+      "owner": "Austin Heiss",
+      "milestone": "M2",
+      "date": "2027-01-21",
+      "record": [
+        "service commit",
+        "package/lockfile hashes",
+        "endpoint OS/browser/app/SDK versions",
+        "identity/relay profile",
+        "test adapter controls",
+        "clip manifest"
+      ]
+    },
+    {
+      "id": "F2",
+      "owner": "Liam Patel",
+      "milestone": "M2/M4",
+      "date": "2027-02-18",
+      "record": [
+        "selected BOM and datasheets",
+        "controller/firmware",
+        "camera/depth/encoder/IMU models",
+        "supply and controls",
+        "voltage/thermal/load limits",
+        "geometry and calibration"
+      ]
+    },
+    {
+      "id": "F3",
+      "owner": "Austin Heiss and Liam Patel",
+      "milestone": "M5",
+      "date": "2027-03-04",
+      "record": [
+        "stop-envelope evidence",
+        "mast/guard/capture interlock evidence",
+        "instrument calibration",
+        "permitted speed/profile revision"
+      ]
+    },
+    {
+      "id": "F4",
+      "owner": "Gavin Lamphier",
+      "milestone": "M7; before participant sessions",
+      "date": "2027-04-08",
+      "record": [
+        "applicable university permission decision",
+        "informed consent",
+        "accessible fixture and task script"
+      ]
+    }
+  ],
+  "submission_exception": {
+    "case_exchange": "not yet exchanged",
+    "decision": "submit without the two-case exchange",
+    "decision_date": "2026-11-29",
+    "decision_by": "Austin Heiss",
+    "instructor_waiver_claimed": false
+  }
+}

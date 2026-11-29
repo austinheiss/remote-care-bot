@@ -22,7 +22,7 @@
 {\Large Requirements Document\par}\vspace{0.12in}
 {\large Assignment 9\par}\vspace{0.8in}
 \begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
-\par\vspace{0.55in}November 29, 2026\par\vspace{0.12in}{\small Version 1.0\par}
+\par\vspace{0.55in}November 29, 2026\par\vspace{0.12in}{\small Version 1.1\par}
 \vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
 \par\vspace{0.16in}{\small AI assisted with consolidation and \LaTeX{} formatting.\par}
 \vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
@@ -43,11 +43,12 @@
 \textbf{Version} & \textbf{Date} & \textbf{Change} & \textbf{Author} \\
 \midrule\endhead
 \midrule\endfoot\bottomrule\endlastfoot
-1.0 & November 29, 2026 & Consolidate US-01-US-05 and D0-D2; record review/\allowbreak{}scope gaps; correct NFR-03 summaries without changing its statement. & Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft \\*
+1.0 & November 29, 2026 & Consolidate US-01-US-05 and D0-D2; record review/\allowbreak{}scope gaps; correct NFR-03 summaries without changing its statement. & Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft \\ \addlinespace[2pt]
+1.1 & November 29, 2026 & Align NFR-03 4/\allowbreak{}5/\allowbreak{}30 s and separate 3/\allowbreak{}3 reach; use revised M1-M8 schedule and record omitted peer exchange. IDs/\allowbreak{}scope unchanged. & Austin Heiss \\*
 \end{longtable}
 \endgroup
 
-\textbf{Baseline.} Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion \href{Technical\_\allowbreak{}Specification.pdf}{Technical Specification} version 1.0 traces to this document version 1.0. Team review of this consolidation is pending.
+\textbf{Baseline.} Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion \href{Technical\_\allowbreak{}Specification.pdf}{Technical Specification} version 1.1 traces to this document version 1.1. Team review of this consolidation is pending.
 
 
 \textbf{ID policy.} REQ identifies a functional requirement, NFR a quality requirement, and CON an inherited constraint. IDs are permanent. A removed item remains in its table as \textbf{Withdrawn}, with its reason and version logged; its ID is never reassigned. A changed threshold or priority requires a change-log entry and a matching traceability update.
@@ -55,13 +56,13 @@
 
 \section{Purpose and scope}
 
-The system supports resident-controlled video calls with a remote family caregiver and optional, explicitly requested following during a call. The initial release is one resident, one paired caregiver, one active call, and a supervised 5 m route on one dry indoor floor. A stationary call is the first integration milestone; moving trials require separate platform qualification. The robot is a communication aid and makes no health or emergency-response judgment.
+The robot supports resident-controlled caregiver video calls and optional, explicitly requested following. The initial workload is one resident, paired caregiver and active call on a supervised 5 m dry-floor route. A stationary call is the first integration milestone; moving trials require separate qualification. The robot is a communication aid and makes no health or emergency-response judgment.
 
 
-The current \href{Project-Description.md}{hardware baseline} specifies a 350 by 300 mm body, two powered front wheels, a rear caster, and an enclosed powered 7-inch display mast. Raising is permitted only while stopped; raised driving is inhibited. Physical qualification remains open.
+The planning geometry is a 350 by 300 mm body, two powered front wheels, rear caster and enclosed powered 7-inch display mast. Raise only while stopped and inhibit raised driving. Parts and physical qualification remain open.
 
 
-This document consolidates \href{User\_\allowbreak{}Stories.md}{user stories and use cases}, the \href{Design\_\allowbreak{}Diagrams/D0\_\allowbreak{}High\_\allowbreak{}Level\_\allowbreak{}Design.pdf}{D0 architecture}, \href{Design\_\allowbreak{}Diagrams/D1\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D1 data model and API}, \href{Design\_\allowbreak{}Diagrams/D2\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D2 component and fault design}, and the \href{Week\_\allowbreak{}09\_\allowbreak{}Schema\_\allowbreak{}and\_\allowbreak{}Stack.md}{schema/stack consolidation}. Diagrams remain in those reports. The current \href{Planning/README.md}{implementation plan} and \href{Test\_\allowbreak{}Plan.md}{test plan v1.0} supply task and test references; original Week 8 dates still need reconciliation (Q-05). Reported experiments are supporting context, not verification of these requirements.
+Sources: \href{User\_\allowbreak{}Stories.md}{User stories}, \href{Design\_\allowbreak{}Diagrams/D0\_\allowbreak{}High\_\allowbreak{}Level\_\allowbreak{}Design.pdf}{D0}, \href{Design\_\allowbreak{}Diagrams/D1\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D1}, \href{Design\_\allowbreak{}Diagrams/D2\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D2}, and \href{Week\_\allowbreak{}09\_\allowbreak{}Schema\_\allowbreak{}and\_\allowbreak{}Stack.md}{Week 9}. Diagrams remain there. The \href{Planning/README.md}{implementation plan} and \href{Test\_\allowbreak{}Plan.md}{Test Plan v1.1} supply the selected November 29 M1-M8 schedule and cases. This revision does not claim to reproduce the original Week 8 sheet. Experiments remain supporting context, not requirement verification.
 
 
 \section{Stakeholders and user goals from Week 4}
@@ -110,7 +111,7 @@ This is the shared domain glossary for both documents. API field names and wire 
 Resident /\allowbreak{} seated resident & Person at home who controls calls and following; the seated-resident role emphasizes limited reach or use of a wheelchair. \\ \addlinespace[2pt]
 Family caregiver /\allowbreak{} caregiver & Remote family member eligible to request a call through an active pairing. Eligibility does not grant resident consent. \\ \addlinespace[2pt]
 Bystander & Visitor, partner, roommate, or other person who is not the selected resident target. \\ \addlinespace[2pt]
-Care professional & Proposed additional caller role in advisor feedback; outside version 1.0 pending a story and access-model revision. \\ \addlinespace[2pt]
+Care professional & Proposed additional caller role in advisor feedback; outside version 1.1 pending a story and access-model revision. \\ \addlinespace[2pt]
 Operator /\allowbreak{} maintainer & Operator: local person supervising the test area and held enable. Maintainer: account allowed to read diagnostic metadata, with no capture or movement authority. \\ \addlinespace[2pt]
 Advisor /\allowbreak{} component owner & Advisor: Andrea Vance, who reviews project direction. Component owner: team member responsible for the named design and its evidence. \\ \addlinespace[2pt]
 Call /\allowbreak{} call attempt & Call: accepted audio/\allowbreak{}video conversation. Attempt: one request and its communication outcome, including an unsuccessful request. \\ \addlinespace[2pt]
@@ -135,7 +136,7 @@ MoSCoW /\allowbreak{} verification & Must: release gate; Should: next priority; 
 
 \section{Functional requirements}
 
-Each row is independently checkable. A Should or Could feature may be deferred as a whole; if enabled, all applicable Must requirements and CON constraints still apply. Test IDs use the current \href{Test\_\allowbreak{}Plan.md}{Test Plan v1.0}, TC-001-054, all Not Run. Slash-separated suffixes and ranges retain the TC prefix throughout.
+Each row is independently checkable. A Should or Could feature may be deferred as a whole; if enabled, all applicable Must requirements and CON constraints still apply. Test IDs use the current \href{Test\_\allowbreak{}Plan.md}{Test Plan v1.1}, TC-001-054, all Not Run. Slash-separated suffixes and ranges retain the TC prefix throughout.
 
 
 \begingroup
@@ -168,7 +169,7 @@ REQ-10 & The system shall let an authenticated metadata maintainer retrieve 1-20
 
 \section{Non-functional requirements}
 
-Timing is measured across the complete path with simultaneous calling and, where applicable, following. NFR-03 proposes five users, 80\% task success and 30 s; the test plan's stricter 5-by-3/\allowbreak{}3 task protocol needs reconciliation in Q-04. Other provisional D2 numbers remain design targets until verified.
+Timing is measured across the complete path with simultaneous calling and applicable following. NFR-03 is at least 4 of 5 users per task within 30 s after one introduction, scored once per user/\allowbreak{}task. REQ-09 independently requires seated Stop/\allowbreak{}Privacy reach in 3/\allowbreak{}3 tries. Participant permissions and the physical fixture must be approved before sessions; other provisional D2 numbers remain design targets until verified.
 
 
 \begingroup
@@ -209,7 +210,7 @@ NFR-10 & The system shall admit zero images above 2,073,600 pixels or either dim
 
 \item \textbf{Could (3 of 20).} REQ-10; NFR-08, NFR-10. These follow the core journey; input validation and local stopping still apply.
 
-\item \textbf{Won't for version 1.0.} Stairs, wet-floor/\allowbreak{}bathroom operation or bathroom camera exposure; remote driving; unattended or free-floor balancing; automatic target reacquisition; call recording; emergency response, medical diagnosis or fall detection; medication dispensing; arms and pet care; general voice assistant, reminders, calendars, smart locks, bathroom audio check-ins, and background incoming iOS calls. Advisor proposals remain recorded for a later reviewed version; they do not enter this release through implementation alone.
+\item \textbf{Won't for version 1.1.} Stairs, wet-floor/\allowbreak{}bathroom operation or bathroom camera exposure; remote driving; unattended or free-floor balancing; automatic target reacquisition; call recording; emergency response, medical diagnosis or fall detection; medication dispensing; arms and pet care; general voice assistant, reminders, calendars, smart locks, bathroom audio check-ins, and background incoming iOS calls. Advisor proposals remain recorded for a later reviewed version; they do not enter this release through implementation alone.
 
 \end{itemize}
 
@@ -263,14 +264,14 @@ All dates below are current proposed review targets, not evidence that an earlie
 Q-01 & One resident, paired caregiver, and active call define the initial workload. Confirm resident and route against the current two-drive-wheel/\allowbreak{}caster and enclosed-mast planning baseline; physical parts and qualification remain open. & Gavin and Liam; Austin for load & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
 Q-02 & Approve the complete hardware budget and monthly hosting/\allowbreak{}relay allowance; measure assembled power, thermal behavior, stability, and repair access. No price or runtime promise is available. & Liam; Austin for hosting & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
 Q-03 & Qualify RGB/\allowbreak{}depth, identity, clearance, capture-off, stopping and mast interlocks; resolve mast control/\allowbreak{}position feedback and approved drive-height limits before lift actuation. Offline masks and simulated stops do not close this item. & Austin and Liam & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
-Q-04 & Reconcile NFR-03's 80\%/\allowbreak{}30 s baseline with the test plan's stricter five-user 3/\allowbreak{}3 protocol; approve accessible switches, participant permissions and the 30-day/\allowbreak{}7-day purge/\allowbreak{}backup policy. & Gavin and Austin; advisor review & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
-Q-05 & Reconcile the current implementation plan with original Week 8 dates. Review Test Plan v1.0 TC-001-054 and the cross-document mapping; retain all agreed IDs and recorded thresholds. & Austin & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
+Q-04 & Usability mismatch resolved in TP-1.1: NFR-03 is 4/\allowbreak{}5 per task within 30 s; REQ-09 reach remains 3/\allowbreak{}3. Approve the physical fixture, participant permissions and retention/\allowbreak{}backup policy before execution. & Gavin and Austin; advisor review & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
+Q-05 & Austin selected the November 29 M1-M8 implementation plan as the updated schedule baseline. Keep its task/\allowbreak{}milestone dates aligned with Test Plan v1.1; do not label it the recovered original Week 8 sheet. & Austin & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
 Q-06 & Reconcile November 9 advisor proposals with the narrower D0-D2 baseline: reminders, fall detection, professional callers, voice/\allowbreak{}home control, and bathroom behavior need explicit scope decisions, stories, interfaces, and requirement versions. & All members with Andrea Vance & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
-Q-07 & Send both version 1.0 drafts and their matrix for advisor review and record resulting edits. The assignment's October 27 advance-send target is past; no evidence shows these drafts were sent then. & Austin coordinates; all members attend & Nov 29 /\allowbreak{} next review, proposed Dec 2, 2026 \\*
+Q-07 & Send both current drafts and their matrix for advisor review and record resulting edits. The assignment's October 27 advance-send target is past; no evidence shows these drafts were sent then. & Austin coordinates; all members attend & Nov 29 /\allowbreak{} next review, proposed Dec 2, 2026 \\*
 \end{longtable}
 \endgroup
 
-\textbf{Test-plan alignment.} The current 54-case plan supplies all cited IDs, including diagnostic reads (TC-010), resource bounds (TC-020), provenance (TC-026), and participant permissions (TC-053/\allowbreak{}054). All remain Not Run. Extend the crossing case with a same-position identity swap and the state case with a dropped app-update connection before declaring those requirements fully covered. REQ-09's seated 3/\allowbreak{}3 reach test is separate from NFR-03's 80\% task threshold; the stricter test-plan protocol remains Q-04.
+\textbf{Test-plan alignment.} All 54 cases remain Not Run. TC-005 already includes same-position identity swaps; TC-008 includes a dropped app-update feed. TC-013 uses 4/\allowbreak{}5 users per task within 30 s; seated 3/\allowbreak{}3 reach is a separate REQ-09 check. Test\_\allowbreak{}Support fixes seeds, run records and execution gates. The two-case peer exchange is not yet completed; Austin chose submission without it, with no instructor waiver claimed.
 
 
 \textbf{Priority and evidence discipline.} No safety constraint becomes optional because the full moving journey is a Should. A deferred component remains disabled until its applicable Must requirements and CON items pass. The initial 0.05 m/\allowbreak{}s candidate cap can be reduced or rejected by the measured stopping envelope; 0.2 m/\allowbreak{}s is an absolute upper limit, not a tested speed.

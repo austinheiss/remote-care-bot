@@ -6,8 +6,9 @@
 | --- | --- | --- | --- |
 | 1.0 | November 29, 2026 | Consolidate D0-D2 interfaces, stack, constraints, and complete requirements traceability; separate proposed scope from baseline. | Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft |
 | TP-1.0 | November 29, 2026 | Reconcile Test Plan v1.0 TC-001-054; shared protocols cover each Must at least three times. M01-M17 and proposed schedule remain planning evidence, not results. | Austin Heiss coordinates; AI-assisted test-plan draft |
+| 1.1 / TP-1.1 | November 29, 2026 | Align M07/TC-013 to NFR-03 4/5 per task within 30 s; retain REQ-09 reach 3/3. Add TC-030 retry coverage to REQ-07; IDs unchanged. Add fixed environment/run records, revised M1-M8 schedule and the explicit uncompleted peer-exchange exception. | Austin Heiss |
 
-**Traced baseline:** [Requirements Document](Requirements_Document.pdf) **version 1.0, November 29, 2026**, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
+**Traced baseline:** [Requirements Document](Requirements_Document.pdf) **version 1.1, November 29, 2026**, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
 
 ## 2. Architecture summary
 
@@ -108,7 +109,7 @@ Inherited choices below require pinned manifests and review before deployment. [
 
 ## 5. Known constraints
 
-This table restates every CON item from Requirements Document v1.0 and its implementation consequence. Constraints are binding even when their associated feature is deferred.
+This table restates every CON item from Requirements Document v1.1 and its implementation consequence. Constraints are binding even when their associated feature is deferred.
 
 | ID | Restriction and what it forces or rules out |
 | --- | --- |
@@ -125,13 +126,13 @@ This table restates every CON item from Requirements Document v1.0 and its imple
 
 **Privacy and data lifecycle.** Camera/microphone off requires both driver and gate confirmation; uncertain closure shows unknown. Stop-related independent depth/encoder feedback remains separate. The provisional 30-day call history, 7-day diagnostics and bounded log storage need an approved purge/backup policy. These proposals cannot justify retaining household media.
 
-**Outstanding integration.** The real depth component needs carrier/host, RGB synchronization and measured calibration. Selected identity continuity, independent clearance, physical capture gating, mast travel/control/feedback, final geometry, power/thermal behavior, and hosted authentication/relay are unresolved. Hardware and deployment versions are not fabricated here. The current [implementation plan](Planning/README.md) and [Test Plan v1.0](Test_Plan.md) are available; original Week 8 dates and expanded advisor scope remain Q-05/Q-06.
+**Outstanding integration.** The real depth component needs carrier/host, RGB synchronization and measured calibration. Selected identity continuity, independent clearance, physical capture gating, mast travel/control/feedback, final geometry, power/thermal behavior, and hosted authentication/relay are unresolved. Hardware and deployment versions are not fabricated here. The current [implementation plan](Planning/README.md) and [Test Plan v1.1](Test_Plan.md) are available; the November 29 M1-M8 plan is the selected schedule baseline (Q-05); expanded advisor scope remains Q-06.
 
 <!-- PAGEBREAK -->
 
 ## 6. Traceability matrix
 
-All 26 Requirements v1.0 IDs appear once. **Designed** = specified; **In progress** = partial work; **Planned** = pending; none means verified. TC prefixes apply across slash-separated suffixes/ranges in the [54-case plan](Test_Plan.md). Open implementation/vector gaps remain in section 5 and Requirements section 9.
+All 26 Requirements v1.1 IDs appear once. **Designed** = specified; **In progress** = partial work; **Planned** = pending; none means verified. TC prefixes apply across slash-separated suffixes/ranges in the [54-case plan](Test_Plan.md). Open implementation/vector gaps remain in section 5 and Requirements section 9.
 
 | Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
 | --- | --- | --- | --- | --- |
@@ -141,7 +142,7 @@ All 26 Requirements v1.0 IDs appear once. **Designed** = specified; **In progres
 | REQ-04 | Connected 5 m transition | D0 I7/I11/I12; D2 follower | Designed | TC-004/034-035 |
 | REQ-05 | Target-loss latch; no swap | D1 tracker; D2 selection epoch | In progress | TC-005/014/037/041 |
 | REQ-06 | Truthful call outcomes | D1 CallAttempt; D2 call server | In progress | TC-006/027/031-033 |
-| REQ-07 | One call; retry deduplication | D1 partial/unique indexes; I1 | Designed | TC-007/048 |
+| REQ-07 | One call; retry deduplication | D1 partial/unique indexes; I1 | Designed | TC-007/030/048 |
 | REQ-08 | Observed state and stale labels | D2 ResidentView; iOS CallStatus | Designed | TC-008/013/024 |
 | REQ-09 | Seated Stop/Privacy reach | D0 I4/I15; D2 control fixture | Designed | TC-009/024/038 |
 | REQ-10 | Bounded diagnostic retrieval | D2 Event; read/record methods | Designed | TC-010 |
@@ -173,14 +174,14 @@ All 26 Requirements v1.0 IDs appear once. **Designed** = specified; **In progres
 | Low base, tripping, and seated screen/control access; F1/F2/F4 | CON-04/05, REQ-09 and NFR-03 connect visibility, parked clearance, full-scale reach and task evidence. The later hardware plan selects an enclosed mast; voice remains a proposal. Mast limits and interlocks require qualification. | Liam: CAD/stability/parking; Gavin: reach/visibility; Austin: supported controls. |
 | Seeing into the home versus privacy; F5/F13/F15 | REQ-01/02/08, CON-02 and shared capture closure require current acceptance, honest capture state and bathroom view exclusion. | Austin/Gavin: physical gate and labels. Professional-caller role and bathroom audio check-ins need separate scope/privacy decisions. |
 | Personal space and cost; F14/F16 | REQ-04 keeps the inherited within-1 m arrival criterion; CON-01 records the unresolved complete cost allowance. | Liam: quotes/budget; Austin/Gavin: review a minimum personal-space distance. No numerical minimum is invented. |
-| Reminders, falls, calendars, home controls; F3/F7-F10/F18 | Requirements section 7 explicitly excludes these from v1.0; Q-06 records the conflict with the meeting's proposed expansion. No existing US ID is repurposed. | All members and advisor: decide scope, add stories/interfaces/tests, then version the baseline. |
+| Reminders, falls, calendars, home controls; F3/F7-F10/F18 | Requirements section 7 explicitly excludes these from v1.1; Q-06 records the conflict with the meeting's proposed expansion. No existing US ID is repurposed. | All members and advisor: decide scope, add stories/interfaces/tests, then version the baseline. |
 | No arms, dispensing, or pet actuation; F6/F11 | Explicit Won't list and CON-05 preserve the no-arm prototype. | Pet-obstacle trials require a later test scope; no feeding or door actuation. |
 
 **Changes since the Week 7 review.** Clare Hooper's October 26 **peer** review raised low visibility, bathroom risk/privacy, and ease of use. D2 records November 11 written revisions PR-01-PR-04 and rationale R8/R9: guarded area permits, shared media/tracking capture revocation, visible/accessible controls, and separate physical evidence. D2 also refines robot-frame targets, timing and profile-specific stopping. November 18 validation targets remain unverified; D0/D1 diagrams retain their existing form.
 
 **Mechanical delta since D2.** The current Project-Description/implementation plan supersedes D2's base comparison with a caster/enclosed mast. REQ-03/CON-05 preserve stopped-only raising and raised-drive inhibition; lift actuation stays disabled until its control/feedback contract is qualified. This records the later hardware direction without replacing the D0-D2 diagrams.
 
-**Version 1.0 consolidation edits, November 29.** Stable IDs/priorities, measurable acceptance, all 26 mappings and the advisor scope conflict are now explicit. The matrix aligns with the current TC-001-054 plan; additional identity-swap and stale-view vectors remain explicit. Retention and physical qualification remain open. No new advisor approval or test result is claimed.
+**Version 1.0 consolidation edits, November 29.** Stable IDs/priorities, measurable acceptance, all 26 mappings and the advisor scope conflict are now explicit. The matrix aligns with the current TC-001-054 plan; TC-005 covers identity swaps and TC-008 covers a lost app-update feed. NFR-03 remains 4/5 per task within 30 s; reach is independently 3/3. Retention and physical qualification remain open. No new advisor approval or test result is claimed.
 
 **Next review record.** Austin coordinates the next review, proposed December 2, 2026, with both drafts and matrix. Record the actual date, decisions, IDs, version and evidence. The requested October 27 advance-send date has passed without send/review evidence for this pair. No advisor message was sent during preparation.
 

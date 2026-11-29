@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "profile_id": "test-plan-1.1-20261129",
+  "record_status": "template; not evidence",
+  "run_id": null,
+  "utc_start": null,
+  "operator": null,
+  "environment": null,
+  "case_ids": [],
+  "application": {
+    "commit": null,
+    "lockfile_sha256": null,
+    "config_revision": null,
+    "test_adapter_revision": null
+  },
+  "endpoints": {
+    "robot": {
+      "model": null,
+      "os_build": null,
+      "runtime": null,
+      "browser_or_app_build": null
+    },
+    "caregiver": {
+      "model": null,
+      "os_build": null,
+      "runtime": null,
+      "browser_or_app_build": null
+    }
+  },
+  "dependencies": {
+    "identity_version": null,
+    "relay_version": null,
+    "database_version": null,
+    "model_provider_and_version": null,
+    "weights_sha256": null,
+    "clip_manifest_sha256": null
+  },
+  "hardware": {
+    "bom_revision": null,
+    "controller_model": null,
+    "firmware_hash": null,
+    "sensor_models_and_calibration": null,
+    "supply_and_switches": null,
+    "load_kg": null,
+    "operating_limits_with_datasheet_refs": null,
+    "stop_envelope_evidence": null,
+    "mast_guard_capture_interlocks": null
+  },
+  "measurement": {
+    "instrument_models": null,
+    "calibration_evidence": null,
+    "position_error_mm": null,
+    "speed_error_mm_s": null,
+    "time_error_ms": null,
+    "sample_hz": null
+  },
+  "network": {
+    "profile": null,
+    "shaper_and_version": null,
+    "settings_evidence": null
+  },
+  "approvals": {
+    "physical_fixture": null,
+    "participant_permission_and_consent": null
+  },
+  "case_results": [],
+  "evidence_paths": [],
+  "applicability_and_blocked_reasons": []
+}

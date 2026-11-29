@@ -16,8 +16,8 @@ The latter two documents are current reconstructions from the design baseline an
 
 ## 3. System design
 
-- [Requirements Document v1.0](Requirements_Document.md) / [PDF](Requirements_Document.pdf) / [LaTeX](Requirements_Document.tex)
-- [Technical Specification v1.0](Technical_Specification.md) / [PDF](Technical_Specification.pdf) / [LaTeX](Technical_Specification.tex) - traces to Requirements Document v1.0
+- [Requirements Document v1.1](Requirements_Document.md) / [PDF](Requirements_Document.pdf) / [LaTeX](Requirements_Document.tex)
+- [Technical Specification v1.1](Technical_Specification.md) / [PDF](Technical_Specification.pdf) / [LaTeX](Technical_Specification.tex) - traces to Requirements Document v1.1
 - [D0 high-level design](Design_Diagrams/D0_High_Level_Design.pdf)
 - [D1 data model, API and stack](Design_Diagrams/D1_Detailed_Design.pdf)
 - [D2 component completion and peer review](Design_Diagrams/D2_Detailed_Design.pdf)
@@ -60,8 +60,9 @@ The PDFs are written beside their `.tex` and required `.md` sources; auxiliary f
 
 ## Appendix: test-plan deliverables
 
-- [Test Plan PDF](Test_Plan.pdf): submission copy, matching the project title-page and Times New Roman format.
+- [Test Plan v1.1 PDF](Test_Plan.pdf): eight-page submission copy with consistent usability scoring and the selected M1-M8 schedule.
 - [Editable LaTeX source](Test_Plan.tex) and [required Test_Plan.md](Test_Plan.md), stored beside the Week 9 documents.
+- [Execution guide and freeze gates](Test_Support/README.md), [fixed environment/seed profile](Test_Support/environment.json), and [run-record template](Test_Support/run_record.template.json).
 - [Technical specification test matrix and version log](Technical_Specification.md#6-traceability-matrix); [Week 9 crosswalk](Week_09_Schema_and_Stack.md#week-9-requirement-to-test-traceability).
 
 Compile the editable LaTeX without replacing manual edits:
@@ -70,4 +71,4 @@ Compile the editable LaTeX without replacing manual edits:
 python3 tools/build_test_plan.py
 ```
 
-Requires Tectonic or XeLaTeX and an installed Times New Roman font, as for the other design reports. The Markdown copy mirrors the delivered content; update it alongside content edits to the LaTeX. Execution results, owner/advisor sign-off and missing environment/threshold decisions remain pending.
+Requires Tectonic or XeLaTeX and an installed Times New Roman font, as for the other design reports. After a content edit, run `python3 tools/build_test_plan.py --from-markdown` to synchronize the editable LaTeX and PDF; normal builds preserve manual LaTeX edits. The 4/5-per-task usability threshold and 3/3 seated-reach threshold are distinct. Peer cases are not yet exchanged; the team directed submission without that step. Future platform/deployment versions, qualification and participant permissions are gated in the execution guide, with owners and milestone dates.
