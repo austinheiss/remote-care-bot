@@ -16,6 +16,8 @@ The latter two documents are current reconstructions from the design baseline an
 
 ## 3. System design
 
+- [Requirements Document v1.0](Requirements_Document.md) / [PDF](Requirements_Document.pdf) / [LaTeX](Requirements_Document.tex)
+- [Technical Specification v1.0](Technical_Specification.md) / [PDF](Technical_Specification.pdf) / [LaTeX](Technical_Specification.tex) - traces to Requirements Document v1.0
 - [D0 high-level design](Design_Diagrams/D0_High_Level_Design.pdf)
 - [D1 data model, API and stack](Design_Diagrams/D1_Detailed_Design.pdf)
 - [D2 component completion and peer review](Design_Diagrams/D2_Detailed_Design.pdf)
@@ -46,3 +48,11 @@ python3 tools/audit_ethics.py
 ```
 
 The build uses Times New Roman installed on the host and does not redistribute font files. PDF QA uses a separate Poppler executable. Build-tool versions and licenses are in the statement.
+
+Assignment 9 uses the same Times New Roman, letter-page LaTeX layout and team title pages as D0-D2. Compile the editable sources from the repository root with Tectonic or XeLaTeX:
+
+```sh
+python3 tools/build_assignment_9.py
+```
+
+The PDFs are written beside their `.tex` and required `.md` sources; auxiliary files stay in `tmp/assignment_9/`. Normal builds preserve LaTeX edits. To regenerate both LaTeX files after editing their Markdown content, run `python3 tools/build_assignment_9.py --from-markdown`. Set `ASSIGNMENT_9_TEX_BIN` for a compiler outside PATH, or `ASSIGNMENT_9_TEX_ONLY_CACHED=1` for a populated offline Tectonic cache. The documents share test IDs and record pending scope/approval decisions; they do not report completed verification or advisor approval of this pair.

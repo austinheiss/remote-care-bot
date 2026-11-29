@@ -1,0 +1,347 @@
+% Generated from the matching Markdown by tools/build_assignment_9.py --from-markdown.
+% Normal builds preserve manual edits to this LaTeX source.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{booktabs,longtable,array,ragged2e}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{6pt}\setlength{\LTpost}{8pt}
+\renewcommand{\baselinestretch}{1.08}
+\newcommand{\field}[1]{\texttt{#1}}
+\pagestyle{plain}
+\hypersetup{pdftitle={In-Home Assistive Robot: Technical Specification},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Technical Specification\par}\vspace{0.12in}
+{\large Assignment 9\par}\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.55in}November 29, 2026\par\vspace{0.12in}{\small Version 1.0\par}
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small AI assisted with consolidation and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+\renewcommand{\baselinestretch}{1.04}\fontsize{11}{13}\selectfont
+\setlength{\parskip}{5pt plus 1pt}
+\section{Version and change log}
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{10.5}{11.76}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.1\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.44\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Change} & \textbf{Author} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Version} & \textbf{Date} & \textbf{Change} & \textbf{Author} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+1.0 & November 29, 2026 & Consolidate D0-D2 interfaces, stack, constraints, and complete requirements traceability; separate proposed scope from baseline. & Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft \\ \addlinespace[2pt]
+TP-1.0 & November 29, 2026 & Reconcile Test Plan v1.0 TC-001-054; shared protocols cover each Must at least three times. M01-M17 and proposed schedule remain planning evidence, not results. & Austin Heiss coordinates; AI-assisted test-plan draft \\*
+\end{longtable}
+\endgroup
+
+\textbf{Traced baseline:} \href{Requirements\_\allowbreak{}Document.pdf}{Requirements Document} \textbf{version 1.0, November 29, 2026}, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
+
+
+\section{Architecture summary}
+
+The \href{Design\_\allowbreak{}Diagrams/D0\_\allowbreak{}High\_\allowbreak{}Level\_\allowbreak{}Design.pdf}{D0 block and data-flow diagrams} define a caregiver iOS app, call server, identity service, resident controls, robot call manager, media, selected-person tracking, motion control, and the custom physical platform. \href{Design\_\allowbreak{}Diagrams/D1\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D1} owns the call database and v1 API. \href{Design\_\allowbreak{}Diagrams/D2\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D2} adds explicit permission, capture, area, command, and fault contracts. Refer to those diagrams; this document does not duplicate them.
+
+
+The proposed deployment has a foreground SwiftUI caregiver app; one HTTPS/\allowbreak{}WSS call service on an Ubuntu VM with SQLite opened only by that service; a Keycloak identity integration; robot-local application/\allowbreak{}perception and media adapters; and a dedicated local movement controller over USB serial. WebRTC carries encrypted audio/\allowbreak{}video directly or through an explicitly configured relay. The \href{Project-Description.md}{current hardware/implementation plan} selects two powered front wheels, rear caster, a 350 by 300 mm body and enclosed powered 7-inch display mast. Raising is stopped-only; raised driving is inhibited. Parts, host sizing, versions and relay remain unqualified or unpinned.
+
+
+A signed-in, actively paired caregiver requests a call. The server sends a named invitation to the robot. Only the resident's acceptance creates a current local capture lease; the robot then binds that accepted context for authenticated media signaling. Confirmed media changes the durable call outcome to connected. Call metadata stays on the server; images, audio, masks, and signaling stay in bounded volatile buffers.
+
+
+Following is independently requested and selected locally. Fresh, calibrated robot-frame observations pass through area, identity, clearance, operator-enable, and platform-qualification checks before expiring travel requests reach the controller. Wired Stop/\allowbreak{}Privacy and local watchdogs override queued work. Tracking loss stops following while preserving a valid call; Privacy, area failure, or session revocation also close application capture. An unknown physical state is reported as unknown.
+
+
+\textbf{Implementation position.} D2 reports eight same-machine generated-media Node/\allowbreak{}HTTP-SSE/\allowbreak{}WebRTC calls and offline perception experiments. Those are a bench baseline, not a deployed FastAPI/\allowbreak{}Keycloak/\allowbreak{}SwiftUI system or qualified moving robot. Preserve one writable authority and behavior across a later adapter port. Liam owns CAD, fabrication, power, fixtures, and movement evidence; Gavin owns interaction/\allowbreak{}accessibility; Austin owns software and integration with Liam.
+
+
+\clearpage
+
+\section{Interfaces and data formats}
+
+\subsection{Component boundaries}
+
+I1-I16 retain D0's connection IDs; the current mechanical overlay is logged in section 7. This table gives inputs, outputs, format/\allowbreak{}protocol, and failure behavior at every boundary; subsections 3.2-3.4 refine the records and API. All gates are restrictive on missing or uncertain evidence.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{10}{11.20}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.24\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{ID /\allowbreak{} boundary} & \textbf{Inputs and outputs} & \textbf{Format /\allowbreak{} protocol} & \textbf{Error behavior} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID /\allowbreak{} boundary} & \textbf{Inputs and outputs} & \textbf{Format /\allowbreak{} protocol} & \textbf{Error behavior} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+I1 App /\allowbreak{} server & In: robot/\allowbreak{}action/\allowbreak{}request ID or call ID plus bearer header. Out: CallStatus. & Strict JSON; HTTPS and WSS updates; D1 v1. & 400/\allowbreak{}401/\allowbreak{}403/\allowbreak{}404/\allowbreak{}409/\allowbreak{}503; lost updates show stale, never connected by inference. \\ \addlinespace[2pt]
+I2 Server /\allowbreak{} call manager & In: heartbeat/\allowbreak{}event. Out: invite/\allowbreak{}cancel. & JSON; authenticated WSS robot session, 1 s heartbeat. & INVALID\_\allowbreak{}MESSAGE/\allowbreak{}STALE\_\allowbreak{}CALL; 1008/\allowbreak{}1011 close; 5 s silence gives offline. \\ \addlinespace[2pt]
+I3 Controls /\allowbreak{} call manager & In: Context, action, optional target. Out: authority/\allowbreak{}view snapshot. & Typed local act() call. & Reject invalid, denied, or stale action; no grant on failure. \\ \addlinespace[2pt]
+I4 Controls /\allowbreak{} motion & In: Stop/\allowbreak{}Privacy, guard, held enable. Out: restrictive contact state. & Direct wired contacts; supervised fixture. & Open/\allowbreak{}broken/\allowbreak{}fault contact revokes relevant scope; closing never rearms. \\ \addlinespace[2pt]
+I5 Call manager /\allowbreak{} media & In: CallLease or null. Out: MediaState/\allowbreak{}CaptureState. & Typed local permission/\allowbreak{}status call. & Revoke before cleanup; close shared capture; off requires feedback, else unknown. \\ \addlinespace[2pt]
+I6 Call manager /\allowbreak{} motion & In: FOLLOW grant or stop. Out: requested/\allowbreak{}settled/\allowbreak{}fault/\allowbreak{}unknown. & Typed local context/\allowbreak{}area-bound request. & DENIED/\allowbreak{}STALE/\allowbreak{}UNQUALIFIED/\allowbreak{}FAULT; stop is idempotent. \\ \addlinespace[2pt]
+I7 Tracking /\allowbreak{} motion & In to motion: RobotTargetV2; out: admitted/\allowbreak{}denied. & Typed local robot-frame observation with expiry. & Optical-Z v1 stays offline; lost/\allowbreak{}stale/\allowbreak{}ambiguous target latches stop. \\ \addlinespace[2pt]
+I8 Call manager /\allowbreak{} tracking & In: permission, target, selection epoch. Out: tracking status. & Typed local record. & Revoke cancels buffers/\allowbreak{}results; loss requires explicit reselection. \\ \addlinespace[2pt]
+I9 Platform /\allowbreak{} tracking & In: sensor/\allowbreak{}buffer read. Out: RGB/\allowbreak{}depth handles, times, calibration. & Bounded local buffers and SensorObservation. & Missing/\allowbreak{}expired handle STALE; no grant DENIED; bad calibration UNQUALIFIED. \\ \addlinespace[2pt]
+I10 Platform /\allowbreak{} media & In: capture lease/\allowbreak{}close. Out: media buffers and observed device state. & Local camera/\allowbreak{}audio/\allowbreak{}display drivers. & UNAVAILABLE/\allowbreak{}FAULT; uncertain closure reports unknown and blocks recovery. \\ \addlinespace[2pt]
+I11 Motion /\allowbreak{} platform & In: DriveCommand/\allowbreak{}stop/\allowbreak{}sync. Out: MotionObservation/\allowbreak{}Result. & USB serial, line-delimited JSON, <=4,096 bytes/\allowbreak{}frame. & Bad/\allowbreak{}stale frame rejected without lease renewal; link loss expires locally. \\ \addlinespace[2pt]
+I12 Media /\allowbreak{} app or relay & In/\allowbreak{}out: encoded audio/\allowbreak{}video; SDP/\allowbreak{}ICE separately. & Encrypted WebRTC; participant-authenticated v2 WSS signaling. & Failed relay/\allowbreak{}negotiation ends attempt; no insecure fallback or automatic redial. \\ \addlinespace[2pt]
+I13 App /\allowbreak{} identity & In: system authorization + PKCE. Out: subject/\allowbreak{}token/\allowbreak{}expiry. & HTTPS OIDC; refresh credential in Keychain. & Failed sign-in blocks calls; no embedded app secret or custom password store. \\ \addlinespace[2pt]
+I14 Server /\allowbreak{} identity & In: token and robot ID. Out: scoped Principal. & HTTPS validation/\allowbreak{}introspection adapter. & Invalid 401; inactive pairing 403; provider failure 503. \\ \addlinespace[2pt]
+I15 Resident /\allowbreak{} controls & In: accept/\allowbreak{}decline/\allowbreak{}Follow/\allowbreak{}Stop/\allowbreak{}End/\allowbreak{}Privacy. Out: caller and states. & Touch or accessible switch; text/\allowbreak{}sound/\allowbreak{}status cues. & Unsupported input grants nothing; reachable alternative and uncertainty shown. \\ \addlinespace[2pt]
+I16 Caregiver /\allowbreak{} app & In: Call/\allowbreak{}End. Out: outcome, age, audio/\allowbreak{}video. & Foreground native interaction; I1/\allowbreak{}I12 behind it. & Duplicate taps suppressed; disconnect/\allowbreak{}background ends initial workflow. \\*
+\end{longtable}
+\endgroup
+
+\clearpage
+
+\subsection{Shared records and persistence}
+
+\textbf{Mast boundary (current plan).} Local raise/\allowbreak{}lower requests require stopped feedback; drive admission requires verified stowed position. Missing position/\allowbreak{}stop evidence denies both actions. Motor protocol, travel limits and position sensing are unresolved: lift actuation stays disabled pending its platform contract and qualification (Q-03; CON-05).
+
+
+\textbf{Wire rules.} Strict UTF-8 JSON rejects unknown/\allowbreak{}duplicate keys and nonfinite numbers. ID: 1-64 ASCII letters/\allowbreak{}digits/\allowbreak{}underscore/\allowbreak{}hyphen; UUID: canonical text; uint: 0..2\textasciicircum{}63-1. Durable times are RFC 3339 UTC; acquisition/\allowbreak{}deadlines use local monotonic time. HTTP error: \field{\{"error":\{"code":text,"message":text\}\}}. Local Result: \field{\{ok:true,value:T\}} or \field{\{ok:false,code:Code,message:text\}}; never echo secrets or media.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{10}{11.20}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.25\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.75\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Record /\allowbreak{} store} & \textbf{Required fields and rules} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Record /\allowbreak{} store} & \textbf{Required fields and rules} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Context /\allowbreak{} CallLease & Context: boot UUID, call UUID or null only when idle, epoch:uint, sequence:uint. Lease adds audio/\allowbreak{}video booleans, expires\_\allowbreak{}ms:uint, environment\_\allowbreak{}revision:uint. Revocation invalidates epoch before asynchronous cleanup. \\ \addlinespace[2pt]
+CallStatus /\allowbreak{} event & Status: call\_\allowbreak{}id UUID, status ringing/\allowbreak{}connected/\allowbreak{}declined/\allowbreak{}no\_\allowbreak{}answer/\allowbreak{}offline/\allowbreak{}ended/\allowbreak{}failed, last\_\allowbreak{}seen UTC or null. Robot event: type=event, call\_\allowbreak{}id, event ACCEPTED/\allowbreak{}DECLINED/\allowbreak{}MEDIA\_\allowbreak{}CONNECTED/\allowbreak{}MEDIA\_\allowbreak{}FAILED/\allowbreak{}ENDED. Heartbeat: type=heartbeat, increasing sequence. \\ \addlinespace[2pt]
+Robot /\allowbreak{} Caregiver /\allowbreak{} Pairing & Robot PK robot\_\allowbreak{}id, nullable last\_\allowbreak{}seen\_\allowbreak{}utc/\allowbreak{}last\_\allowbreak{}sequence. Caregiver PK caregiver\_\allowbreak{}id, display\_\allowbreak{}name 1-80 characters. Pairing composite PK/\allowbreak{}FKs robot\_\allowbreak{}id+caregiver\_\allowbreak{}id, active:boolean. Identity provider owns passwords. \\ \addlinespace[2pt]
+CallAttempt & PK call\_\allowbreak{}id; composite FK robot\_\allowbreak{}id+caregiver\_\allowbreak{}id to Pairing; request\_\allowbreak{}id UUID/\allowbreak{}null; status enum; created\_\allowbreak{}utc required; accepted\_\allowbreak{}utc/\allowbreak{}ended\_\allowbreak{}utc nullable. Unique caregiver\_\allowbreak{}id+request\_\allowbreak{}id; partial unique robot\_\allowbreak{}id for ringing/\allowbreak{}connected; index robot\_\allowbreak{}id+created\_\allowbreak{}utc. Transactions serialize starts/\allowbreak{}outcomes. \\ \addlinespace[2pt]
+RobotTargetV2 /\allowbreak{} DriveCommand & Target binds Context, selection, original capture/\allowbreak{}expiry, calibrated forward/\allowbreak{}right metres, uncertainty, identity/\allowbreak{}clearance evidence. D1 TrackRecord is optical Z and motion\_\allowbreak{}authorized=false. DriveCommand binds Context, selection\_\allowbreak{}epoch, sequence, environment\_\allowbreak{}revision, v\_\allowbreak{}m\_\allowbreak{}s, turn\_\allowbreak{}deg\_\allowbreak{}s, expires\_\allowbreak{}ms; v<=qualified cap<=0.2 m/\allowbreak{}s, turn -30..30 degrees/\allowbreak{}s, lifetime<=100 ms. \\ \addlinespace[2pt]
+Sensor /\allowbreak{} motion /\allowbreak{} capture observations & SensorObservation binds frame, oldest RGB/\allowbreak{}depth capture time, boot-bound buffer handles and calibration. RGB uint8 HxWx3; D1 image/\allowbreak{}candidate/\allowbreak{}depth bounds apply. MotionObservation includes controller boot, sample time, measured speed/\allowbreak{}turn, guard/\allowbreak{}support/\allowbreak{}path states and fault. CaptureState reports camera/\allowbreak{}mic on/\allowbreak{}off/\allowbreak{}unknown. Null clearance/\allowbreak{}support is never ready. \\*
+\end{longtable}
+\endgroup
+
+\subsection{Supporting boundaries and failure rules}
+
+\textbf{Notifications:} \field{announce(Context,caller,deadline)} returns shown/\allowbreak{}sounded/\allowbreak{}canceled/\allowbreak{}failed/\allowbreak{}unknown through I15; idempotent \field{cancel(Context)} cancels queued work. Invalid input gives INVALID\_\allowbreak{}INPUT, old context STALE, unavailable output UNAVAILABLE. End/\allowbreak{}decline/\allowbreak{}Privacy cancel announcements.
+
+
+\textbf{Configuration/area:} \field{loadConfig(bytes<=65536)} and \field{apply(config,expectedRevision)} exchange versioned local JSON; errors are INVALID\_\allowbreak{}INPUT, BUSY for active capture/\allowbreak{}motion, STALE revision, or UNQUALIFIED profile. Local \field{armArea} requires dry-route, barrier, view, support, boot/\allowbreak{}revision and expiry checks. Guard fault/\allowbreak{}expiry revokes capture/\allowbreak{}FOLLOW. Remote callers cannot authorize an area.
+
+
+\textbf{Diagnostics:} \field{record(Event)} returns queued/\allowbreak{}dropped; \field{read(Context,limit)} returns events/\allowbreak{}lost. Errors: INVALID\_\allowbreak{}INPUT limit, DENIED access, UNAVAILABLE storage with loss count. Metadata only; logging cannot delay revocation. A failed CallAttempt transaction instead returns 503.
+
+
+\clearpage
+
+\subsection{API endpoints and execution rules}
+
+Endpoint inputs/\allowbreak{}outputs inherit section 3.2. Bearer credentials are headers, never JSON fields. Native and robot clients authenticate socket setup. HTTP validation errors map to 400; WebSocket policy/\allowbreak{}internal failures close 1008/\allowbreak{}1011.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{10}{11.20}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.34\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.66\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Endpoint /\allowbreak{} protocol} & \textbf{Inputs, outputs, and errors} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Endpoint /\allowbreak{} protocol} & \textbf{Inputs, outputs, and errors} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+POST /\allowbreak{}v1/\allowbreak{}call-commands; HTTPS & JSON robot\_\allowbreak{}id, action=start/\allowbreak{}end; optional start request\_\allowbreak{}id; required end call\_\allowbreak{}id -> CallStatus. New online start 202, otherwise 200. Errors: 400 malformed, 401 token, 403 pairing, 404 missing, 409 active/\allowbreak{}retry conflict, 503 identity/\allowbreak{}database. \\ \addlinespace[2pt]
+GET /\allowbreak{}v1/\allowbreak{}calls/\allowbreak{}\{call\_\allowbreak{}id\}; HTTPS & UUID and authorized pairing -> 200 CallStatus. Errors: 400/\allowbreak{}401/\allowbreak{}403/\allowbreak{}404/\allowbreak{}503 as above. \\ \addlinespace[2pt]
+/\allowbreak{}v1/\allowbreak{}calls/\allowbreak{}\{call\_\allowbreak{}id\}/\allowbreak{}updates; WSS & Authorized subscription -> immediate CallStatus and changes. Close 1008 unauthorized, 1011 service failure; disconnect marks status stale. \\ \addlinespace[2pt]
+/\allowbreak{}v1/\allowbreak{}robots/\allowbreak{}\{robot\_\allowbreak{}id\}/\allowbreak{}session; WSS & Robot-bound token; heartbeat/\allowbreak{}event -> invite/\allowbreak{}cancel. Invite: call\_\allowbreak{}id, caller\_\allowbreak{}name, expires\_\allowbreak{}utc. Error frame INVALID\_\allowbreak{}MESSAGE/\allowbreak{}STALE\_\allowbreak{}CALL; close 1008 policy, 1011 storage. \\ \addlinespace[2pt]
+POST /\allowbreak{}v2/\allowbreak{}calls/\allowbreak{}\{call\}/\allowbreak{}binding; HTTPS & Enrolled robot: action bind/\allowbreak{}revoke + accepted Context -> 200 \{context,active\}. Exact repeats idempotent. Errors 400/\allowbreak{}401/\allowbreak{}403/\allowbreak{}404/\allowbreak{}409/\allowbreak{}503; stale revoke cannot remove newer context. \\ \addlinespace[2pt]
+/\allowbreak{}v2/\allowbreak{}calls/\allowbreak{}\{call\}/\allowbreak{}signal; WSS & Authorized participant binding + Context, type offer/\allowbreak{}answer/\allowbreak{}ice/\allowbreak{}close, body -> routed signaling. SDP<=65,536 bytes, ICE<=4,096 bytes, <=128 queued candidates. Invalid/\allowbreak{}overflow 1008; internal 1011; timeout fails call. \\*
+\end{longtable}
+\endgroup
+
+\textbf{Lifecycle.} No acceptance by 60 s gives no\_\allowbreak{}answer. ACCEPTED remains ringing until MEDIA\_\allowbreak{}CONNECTED; the provisional 2 s setup deadline fails unconfirmed media. Increasing heartbeats alone refresh last-seen; 5 s silence gives offline. Terminal calls never revive. Restart fails active attempts and requires a fresh robot session and acceptance; reconnect never redials.
+
+
+\section{Technology stack}
+
+Inherited choices below require pinned manifests and review before deployment. \href{Week\_\allowbreak{}09\_\allowbreak{}Schema\_\allowbreak{}and\_\allowbreak{}Stack.md}{Week 9} and D1/\allowbreak{}D2 retain alternatives/\allowbreak{}provenance.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{10}{11.20}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.34\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.46\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Layer} & \textbf{Choice /\allowbreak{} position} & \textbf{Justification tied to baseline} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Layer} & \textbf{Choice /\allowbreak{} position} & \textbf{Justification tied to baseline} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Current call bench & Node, HTTP/\allowbreak{}SSE, browser WebRTC; fixture experiment & One authority preserves consent/\allowbreak{}outcomes (REQ-01/\allowbreak{}06; NFR-06); fixtures only (CON-03). \\ \addlinespace[2pt]
+Product API /\allowbreak{} storage & Python, FastAPI/\allowbreak{}Uvicorn/\allowbreak{}Pydantic; SQLite & Transactional outcomes/\allowbreak{}retries (REQ-06/\allowbreak{}07); one-server cost scope (CON-01). \\ \addlinespace[2pt]
+Identity /\allowbreak{} transport & Keycloak + Authlib; HTTPS/\allowbreak{}WSS; WebRTC & Paired identity and encrypted access (NFR-02; CON-03). \\ \addlinespace[2pt]
+Caregiver app & Swift/\allowbreak{}SwiftUI; foreground first & Accessible native calling/\allowbreak{}status (REQ-06/\allowbreak{}08; CON-04). \\ \addlinespace[2pt]
+Perception /\allowbreak{} simulation & Python, TorchVision/\allowbreak{}NumPy; MuJoCo; SAM research separate & Selected masks/\allowbreak{}geometry (REQ-05; NFR-05); offline outputs cannot drive (CON-05/\allowbreak{}06). \\ \addlinespace[2pt]
+Robot /\allowbreak{} controller & Local application + USB-serial controller; board/\allowbreak{}compute unselected & Local gates, watchdogs and measured stop (REQ-03; NFR-04/\allowbreak{}05; CON-05). \\ \addlinespace[2pt]
+Hosting /\allowbreak{} fabrication & Proposed Ubuntu VM/\allowbreak{}optional relay; custom chassis and mounts & Measured load, fit, power and cost (NFR-01; CON-01/\allowbreak{}05/\allowbreak{}06). \\*
+\end{longtable}
+\endgroup
+
+\clearpage
+
+\section{Known constraints}
+
+This table restates every CON item from Requirements Document v1.0 and its implementation consequence. Constraints are binding even when their associated feature is deferred.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{10.5}{11.76}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.1\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.9\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{ID} & \textbf{Restriction and what it forces or rules out} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Restriction and what it forces or rules out} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+CON-01 & Full-system and recurring cost approval remains open. Requires quoted compute/\allowbreak{}sensors/\allowbreak{}controls/\allowbreak{}power/\allowbreak{}repair access plus hosting/\allowbreak{}relay; rules out a budget-compliance or battery-runtime claim from component price/\allowbreak{}rating alone. \\ \addlinespace[2pt]
+CON-02 & Separate local CALL/\allowbreak{}FOLLOW and no recording. Forces one capture owner for media/\allowbreak{}tracking, epoch-first revoke, volatile buffers and screened bathroom views; rules out silent viewing, automatic resume, or substitute ambient listening. \\ \addlinespace[2pt]
+CON-03 & Paired authenticated remote access and local revocation. Forces PKCE/\allowbreak{}token checks, protected credentials, encrypted channels, deployed-profile validation and network-independent contacts; rules out fixture-role and insecure fallback deployment. \\ \addlinespace[2pt]
+CON-04 & Accessible seated operation without resident smartphone or voice-memory dependence. Forces plainly labeled scalable text, non-color-only states, reachable switch alternative and observed tasks; rules out treating screen size or voice alone as access evidence. \\ \addlinespace[2pt]
+CON-05 & Guarded, supervised dry-floor caster movement. Forces area permit, enable, clearance, feedback and measured stopping, plus stopped-only mast raising and raised-drive inhibition; rules out stairs, wet/\allowbreak{}bathroom routes, balancing and unattended trials. \\ \addlinespace[2pt]
+CON-06 & Exact-asset provenance and applicable participant permission. Forces dependency/\allowbreak{}model/\allowbreak{}data/\allowbreak{}font notices, documented approval and consent before recruitment; rules out redistributing uncleared material or claiming certification. \\*
+\end{longtable}
+\endgroup
+
+\textbf{Physical admission.} D2's initial speed candidate is at most 0.05 m/\allowbreak{}s. Admit a profile only if its measured loss-to-brake delay t\_\allowbreak{}loss, braking distance d\_\allowbreak{}brake(v), and margin satisfy \field{v*t\_\allowbreak{}loss + d\_\allowbreak{}brake(v) + margin <= 0.025 m}. Include sensing age, scheduling, transport, clock uncertainty and expiry; record peak excursion separately. No qualifying speed means movement remains disabled. Qualify the caster brake/\allowbreak{}hold and power-loss response. D2's supported-balancing branch is historical comparison, outside the current build.
+
+
+\textbf{Controller timing and clocks.} D2 proposes a 10 ms supervisory tick, 20 ms feedback, 60 ms feedback-age fault, and 100 ms command expiry. USB clock mapping uses offset interval [C-H2,C-H1], rejects round trips above 10 ms or mappings above 1 s old, and translates deadlines conservatively with drift margin. Missing mapping disarms; malformed or duplicate frames never renew a lease. Load and physical tests remain open.
+
+
+\textbf{Privacy and data lifecycle.} Camera/\allowbreak{}microphone off requires both driver and gate confirmation; uncertain closure shows unknown. Stop-related independent depth/\allowbreak{}encoder feedback remains separate. The provisional 30-day call history, 7-day diagnostics and bounded log storage need an approved purge/\allowbreak{}backup policy. These proposals cannot justify retaining household media.
+
+
+\textbf{Outstanding integration.} The real depth component needs carrier/\allowbreak{}host, RGB synchronization and measured calibration. Selected identity continuity, independent clearance, physical capture gating, mast travel/\allowbreak{}control/\allowbreak{}feedback, final geometry, power/\allowbreak{}thermal behavior, and hosted authentication/\allowbreak{}relay are unresolved. Hardware and deployment versions are not fabricated here. The current \href{Planning/README.md}{implementation plan} and \href{Test\_\allowbreak{}Plan.md}{Test Plan v1.0} are available; original Week 8 dates and expanded advisor scope remain Q-05/\allowbreak{}Q-06.
+
+
+\clearpage
+
+\section{Traceability matrix}
+
+All 26 Requirements v1.0 IDs appear once. \textbf{Designed} = specified; \textbf{In progress} = partial work; \textbf{Planned} = pending; none means verified. TC prefixes apply across slash-separated suffixes/\allowbreak{}ranges in the \href{Test\_\allowbreak{}Plan.md}{54-case plan}. Open implementation/\allowbreak{}vector gaps remain in section 5 and Requirements section 9.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{10.98}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.1\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.23\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Req ID} & \textbf{Description} & \textbf{Design Component (D0/\allowbreak{}D1/\allowbreak{}D2)} & \textbf{Status} & \textbf{Test Case} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Req ID} & \textbf{Description} & \textbf{Design Component (D0/\allowbreak{}D1/\allowbreak{}D2)} & \textbf{Status} & \textbf{Test Case} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+REQ-01 & Accept before capture & D2 I3/\allowbreak{}I5/\allowbreak{}I10; CallLease; Fig. 1 & In progress & TC-001/\allowbreak{}011/\allowbreak{}027-029 \\ \addlinespace[1pt]
+REQ-02 & End/\allowbreak{}Privacy revocation & D2 local authority; shared capture gate & In progress & TC-002/\allowbreak{}008/\allowbreak{}039/\allowbreak{}043 \\ \addlinespace[1pt]
+REQ-03 & Admit gated following only & D2 motion admission; Fig. 2 & Designed & TC-003/\allowbreak{}025/\allowbreak{}040/\allowbreak{}051-052 \\ \addlinespace[1pt]
+REQ-04 & Connected 5 m transition & D0 I7/\allowbreak{}I11/\allowbreak{}I12; D2 follower & Designed & TC-004/\allowbreak{}034-035 \\ \addlinespace[1pt]
+REQ-05 & Target-loss latch; no swap & D1 tracker; D2 selection epoch & In progress & TC-005/\allowbreak{}014/\allowbreak{}037/\allowbreak{}041 \\ \addlinespace[1pt]
+REQ-06 & Truthful call outcomes & D1 CallAttempt; D2 call server & In progress & TC-006/\allowbreak{}027/\allowbreak{}031-033 \\ \addlinespace[1pt]
+REQ-07 & One call; retry deduplication & D1 partial/\allowbreak{}unique indexes; I1 & Designed & TC-007/\allowbreak{}048 \\ \addlinespace[1pt]
+REQ-08 & Observed state and stale labels & D2 ResidentView; iOS CallStatus & Designed & TC-008/\allowbreak{}013/\allowbreak{}024 \\ \addlinespace[1pt]
+REQ-09 & Seated Stop/\allowbreak{}Privacy reach & D0 I4/\allowbreak{}I15; D2 control fixture & Designed & TC-009/\allowbreak{}024/\allowbreak{}038 \\ \addlinespace[1pt]
+REQ-10 & Bounded diagnostic retrieval & D2 Event; read/\allowbreak{}record methods & Designed & TC-010 \\ \addlinespace[1pt]
+NFR-01 & Two-second caller/\allowbreak{}outcome timing & D1 I1/\allowbreak{}I2; D2 notifications/\allowbreak{}media & Designed & TC-001/\allowbreak{}011/\allowbreak{}027/\allowbreak{}030-031 \\ \addlinespace[1pt]
+NFR-02 & Authenticated encrypted access & D0 I12-I14; D2 Principal/\allowbreak{}PKCE & Designed & TC-012/\allowbreak{}023/\allowbreak{}042 \\ \addlinespace[1pt]
+NFR-03 & Five-user 3/\allowbreak{}3 tasks; 30 s & D2 PR-04; ResidentView/\allowbreak{}iOS & Planned & TC-009/\allowbreak{}013/\allowbreak{}024 \\ \addlinespace[1pt]
+NFR-04 & Measured physical loss stop & D2 StopEnvelope; platform profile & Designed & TC-005/\allowbreak{}014/\allowbreak{}036/\allowbreak{}040 \\ \addlinespace[1pt]
+NFR-05 & Freshness and watchdog limits & D1 capture expiry; D2 I11 watchdog & In progress & TC-015/\allowbreak{}036-037/\allowbreak{}041 \\ \addlinespace[1pt]
+NFR-06 & No resume; five-second offline & D1 session/\allowbreak{}restart; D2 Context & In progress & TC-002/\allowbreak{}016/\allowbreak{}032-033/\allowbreak{}042-043 \\ \addlinespace[1pt]
+NFR-07 & No stored media or secrets & D1 metadata model; D2 buffers/\allowbreak{}logs & Designed & TC-002/\allowbreak{}008/\allowbreak{}017/\allowbreak{}039 \\ \addlinespace[1pt]
+NFR-08 & Bounded nonblocking logs & D2 256-entry queue; file rotation & Designed & TC-018/\allowbreak{}048 \\ \addlinespace[1pt]
+NFR-09 & Retention and backup purge & D2 Config/\allowbreak{}retention; D1 history & Planned & TC-017/\allowbreak{}019/\allowbreak{}039 \\ \addlinespace[1pt]
+NFR-10 & Bounded sensor/\allowbreak{}serial input & D1 I7/\allowbreak{}I9 limits; D2 I11 framing & Designed & TC-020 \\ \addlinespace[1pt]
+CON-01 & Full cost/\allowbreak{}power/\allowbreak{}repair allowance & D0 platform; D2 Config/\allowbreak{}manifest & Planned & TC-021/\allowbreak{}046-047 \\ \addlinespace[1pt]
+CON-02 & Resident authority and privacy & D0 consent; D2 I5/\allowbreak{}I8/\allowbreak{}I10 gate & Designed & TC-002/\allowbreak{}017/\allowbreak{}022/\allowbreak{}039 \\ \addlinespace[1pt]
+CON-03 & Secure deployment; local stop & D0 I4/\allowbreak{}I13/\allowbreak{}I14; D2 deployed profile & Designed & TC-012/\allowbreak{}023/\allowbreak{}040/\allowbreak{}042 \\ \addlinespace[1pt]
+CON-04 & Accessible resident interaction & D0 I15/\allowbreak{}I16; D2 PR-04 controls & Designed & TC-009/\allowbreak{}013/\allowbreak{}024 \\ \addlinespace[1pt]
+CON-05 & Qualified guarded indoor motion & D2 armArea/\allowbreak{}manifest; Fig. 2 & Designed & TC-003/\allowbreak{}025/\allowbreak{}036/\allowbreak{}040/\allowbreak{}044-045/\allowbreak{}049-052 \\ \addlinespace[1pt]
+CON-06 & Provenance and participant consent & D1 reuse choices; D2 qualification & Planned & TC-026/\allowbreak{}053-054 \\*
+\end{longtable}
+\endgroup
+
+\clearpage
+
+\section{Record of advisor review}
+
+\textbf{Recorded meeting:} November 9, 2026, 50 minutes on Microsoft Teams; Andrea Vance with Austin Heiss, Gavin Lamphier, and Liam Patel. The team walked through its presentation and discussed home-care needs. The \href{Presentation/Advisor\_\allowbreak{}Feedback.md}{meeting record and F1-F18 action log} is the evidence for this review; it is not approval of these November 29 documents.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{10.5}{11.76}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.29\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.43\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Discussion /\allowbreak{} source} & \textbf{Changes reflected in this version} & \textbf{Remaining work /\allowbreak{} owner} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Discussion /\allowbreak{} source} & \textbf{Changes reflected in this version} & \textbf{Remaining work /\allowbreak{} owner} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Low base, tripping, and seated screen/\allowbreak{}control access; F1/\allowbreak{}F2/\allowbreak{}F4 & CON-04/\allowbreak{}05, REQ-09 and NFR-03 connect visibility, parked clearance, full-scale reach and task evidence. The later hardware plan selects an enclosed mast; voice remains a proposal. Mast limits and interlocks require qualification. & Liam: CAD/\allowbreak{}stability/\allowbreak{}parking; Gavin: reach/\allowbreak{}visibility; Austin: supported controls. \\ \addlinespace[2pt]
+Seeing into the home versus privacy; F5/\allowbreak{}F13/\allowbreak{}F15 & REQ-01/\allowbreak{}02/\allowbreak{}08, CON-02 and shared capture closure require current acceptance, honest capture state and bathroom view exclusion. & Austin/\allowbreak{}Gavin: physical gate and labels. Professional-caller role and bathroom audio check-ins need separate scope/\allowbreak{}privacy decisions. \\ \addlinespace[2pt]
+Personal space and cost; F14/\allowbreak{}F16 & REQ-04 keeps the inherited within-1 m arrival criterion; CON-01 records the unresolved complete cost allowance. & Liam: quotes/\allowbreak{}budget; Austin/\allowbreak{}Gavin: review a minimum personal-space distance. No numerical minimum is invented. \\ \addlinespace[2pt]
+Reminders, falls, calendars, home controls; F3/\allowbreak{}F7-F10/\allowbreak{}F18 & Requirements section 7 explicitly excludes these from v1.0; Q-06 records the conflict with the meeting's proposed expansion. No existing US ID is repurposed. & All members and advisor: decide scope, add stories/\allowbreak{}interfaces/\allowbreak{}tests, then version the baseline. \\ \addlinespace[2pt]
+No arms, dispensing, or pet actuation; F6/\allowbreak{}F11 & Explicit Won't list and CON-05 preserve the no-arm prototype. & Pet-obstacle trials require a later test scope; no feeding or door actuation. \\*
+\end{longtable}
+\endgroup
+
+\textbf{Changes since the Week 7 review.} Clare Hooper's October 26 \textbf{peer} review raised low visibility, bathroom risk/\allowbreak{}privacy, and ease of use. D2 records November 11 written revisions PR-01-PR-04 and rationale R8/\allowbreak{}R9: guarded area permits, shared media/\allowbreak{}tracking capture revocation, visible/\allowbreak{}accessible controls, and separate physical evidence. D2 also refines robot-frame targets, timing and profile-specific stopping. November 18 validation targets remain unverified; D0/\allowbreak{}D1 diagrams retain their existing form.
+
+
+\textbf{Mechanical delta since D2.} The current Project-Description/\allowbreak{}implementation plan supersedes D2's base comparison with a caster/\allowbreak{}enclosed mast. REQ-03/\allowbreak{}CON-05 preserve stopped-only raising and raised-drive inhibition; lift actuation stays disabled until its control/\allowbreak{}feedback contract is qualified. This records the later hardware direction without replacing the D0-D2 diagrams.
+
+
+\textbf{Version 1.0 consolidation edits, November 29.} Stable IDs/\allowbreak{}priorities, measurable acceptance, all 26 mappings and the advisor scope conflict are now explicit. The matrix aligns with the current TC-001-054 plan; additional identity-swap and stale-view vectors remain explicit. Retention and physical qualification remain open. No new advisor approval or test result is claimed.
+
+
+\textbf{Next review record.} Austin coordinates the next review, proposed December 2, 2026, with both drafts and matrix. Record the actual date, decisions, IDs, version and evidence. The requested October 27 advance-send date has passed without send/\allowbreak{}review evidence for this pair. No advisor message was sent during preparation.
+
+
+\textbf{Submission.} Both LaTeX/\allowbreak{}Markdown sources accompany the PDFs; README section 3 links them. Each member submits both PDFs. AI assistance is disclosed; team/\allowbreak{}advisor acceptance and test evidence remain pending.
+
+\end{document}
