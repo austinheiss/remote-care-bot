@@ -147,7 +147,7 @@ All 26 Requirements v1.0 IDs appear once. **Designed** = specified; **In progres
 | REQ-10 | Bounded diagnostic retrieval | D2 Event; read/record methods | Designed | TC-010 |
 | NFR-01 | Two-second caller/outcome timing | D1 I1/I2; D2 notifications/media | Designed | TC-001/011/027/030-031 |
 | NFR-02 | Authenticated encrypted access | D0 I12-I14; D2 Principal/PKCE | Designed | TC-012/023/042 |
-| NFR-03 | Five-user 3/3 tasks; 30 s | D2 PR-04; ResidentView/iOS | Planned | TC-009/013/024 |
+| NFR-03 | 80% task success; 30 s | D2 PR-04; ResidentView/iOS | Planned | TC-009/013/024 |
 | NFR-04 | Measured physical loss stop | D2 StopEnvelope; platform profile | Designed | TC-005/014/036/040 |
 | NFR-05 | Freshness and watchdog limits | D1 capture expiry; D2 I11 watchdog | In progress | TC-015/036-037/041 |
 | NFR-06 | No resume; five-second offline | D1 session/restart; D2 Context | In progress | TC-002/016/032-033/042-043 |

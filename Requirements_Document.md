@@ -4,7 +4,7 @@
 
 | Version | Date | Change | Author |
 | --- | --- | --- | --- |
-| 1.0 | November 29, 2026 | Consolidate US-01 through US-05 and D0-D2 into stable requirements; record review and scope gaps. | Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft |
+| 1.0 | November 29, 2026 | Consolidate US-01-US-05 and D0-D2; record review/scope gaps; correct NFR-03 summaries without changing its statement. | Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft |
 
 **Baseline.** Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion [Technical Specification](Technical_Specification.pdf) version 1.0 traces to this document version 1.0. Team review of this consolidation is pending.
 
@@ -81,7 +81,7 @@ Each row is independently checkable. A Should or Could feature may be deferred a
 
 ## 6. Non-functional requirements
 
-Timing is measured across the complete path with simultaneous calling and, where applicable, following. NFR-03 adopts the test plan's proposed five-person/3-of-3/30 s formative protocol; Gavin/advisor review is pending. Other provisional D2 numbers remain design targets until verified.
+Timing is measured across the complete path with simultaneous calling and, where applicable, following. NFR-03 proposes five users, 80% task success and 30 s; the test plan's stricter 5-by-3/3 task protocol needs reconciliation in Q-04. Other provisional D2 numbers remain design targets until verified.
 
 | ID | Requirement statement | MoSCoW | Source story | Verification method |
 | --- | --- | --- | --- | --- |
@@ -129,12 +129,12 @@ All dates below are current proposed review targets, not evidence that an earlie
 | Q-01 | One resident, paired caregiver, and active call define the initial workload. Confirm resident and route against the current two-drive-wheel/caster and enclosed-mast planning baseline; physical parts and qualification remain open. | Gavin and Liam; Austin for load | Nov 29 / Dec 2, 2026 |
 | Q-02 | Approve the complete hardware budget and monthly hosting/relay allowance; measure assembled power, thermal behavior, stability, and repair access. No price or runtime promise is available. | Liam; Austin for hosting | Nov 29 / Dec 2, 2026 |
 | Q-03 | Qualify RGB/depth, identity, clearance, capture-off, stopping and mast interlocks; resolve mast control/position feedback and approved drive-height limits before lift actuation. Offline masks and simulated stops do not close this item. | Austin and Liam | Nov 29 / Dec 2, 2026 |
-| Q-04 | Confirm NFR-03's five-person/3-of-3/30 s formative protocol, accessible switch placement, university permissions, and the provisional 30-day/7-day retention and backup purge policy. | Gavin and Austin; advisor review | Nov 29 / Dec 2, 2026 |
+| Q-04 | Reconcile NFR-03's 80%/30 s baseline with the test plan's stricter five-user 3/3 protocol; approve accessible switches, participant permissions and the 30-day/7-day purge/backup policy. | Gavin and Austin; advisor review | Nov 29 / Dec 2, 2026 |
 | Q-05 | Reconcile the current implementation plan with original Week 8 dates. Review Test Plan v1.0 TC-001-054 and the cross-document mapping; retain all agreed IDs and recorded thresholds. | Austin | Nov 29 / Dec 2, 2026 |
 | Q-06 | Reconcile November 9 advisor proposals with the narrower D0-D2 baseline: reminders, fall detection, professional callers, voice/home control, and bathroom behavior need explicit scope decisions, stories, interfaces, and requirement versions. | All members with Andrea Vance | Nov 29 / Dec 2, 2026 |
 | Q-07 | Send both version 1.0 drafts and their matrix for advisor review and record resulting edits. The assignment's October 27 advance-send target is past; no evidence shows these drafts were sent then. | Austin coordinates; all members attend | Nov 29 / next review, proposed Dec 2, 2026 |
 
-**Test-plan alignment.** The current 54-case plan supplies all cited IDs, including diagnostic reads (TC-010), resource bounds (TC-020), provenance (TC-026), and participant permissions (TC-053/054). All remain Not Run. Extend the crossing case with a same-position identity swap and the state case with a dropped app-update connection before declaring those requirements fully covered. REQ-09's seated 3/3 control test is separate from NFR-03's proposed 80% task-success threshold.
+**Test-plan alignment.** The current 54-case plan supplies all cited IDs, including diagnostic reads (TC-010), resource bounds (TC-020), provenance (TC-026), and participant permissions (TC-053/054). All remain Not Run. Extend the crossing case with a same-position identity swap and the state case with a dropped app-update connection before declaring those requirements fully covered. REQ-09's seated 3/3 reach test is separate from NFR-03's 80% task threshold; the stricter test-plan protocol remains Q-04.
 
 **Priority and evidence discipline.** No safety constraint becomes optional because the full moving journey is a Should. A deferred component remains disabled until its applicable Must requirements and CON items pass. The initial 0.05 m/s candidate cap can be reduced or rejected by the measured stopping envelope; 0.2 m/s is an absolute upper limit, not a tested speed.
 
