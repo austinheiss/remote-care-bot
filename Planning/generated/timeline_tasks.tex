@@ -1,0 +1,34 @@
+\begingroup\fontsize{10.5pt}{12pt}\selectfont
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.055\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.11\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.105\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.105\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.145\linewidth-2\tabcolsep\relax}@{}}
+\caption{Timeline: tasks, milestone dates, and protected blocks (task windows)}\\
+\toprule
+{\bfseries ID} & {\bfseries Task statement} & {\bfseries Primary owner} & {\bfseries Start} & {\bfseries Core finish} & {\bfseries Buffered completion} & {\bfseries Depends on /\allowbreak{} risks}\\\midrule
+\endfirsthead
+\toprule
+{\bfseries ID} & {\bfseries Task statement} & {\bfseries Primary owner} & {\bfseries Start} & {\bfseries Core finish} & {\bfseries Buffered completion} & {\bfseries Depends on /\allowbreak{} risks}\\\midrule
+\endhead
+\midrule
+\multicolumn{7}{r}{\footnotesize Continued on next page}\\
+\endfoot
+\bottomrule\endlastfoot
+\textbf{T1} & Specify Resident controls accessibility, reach, visibility, and acceptance criteria. & Gavin\par Lamphier & 2026-12-03 & 2026-12-09 & 2026-12-10 & None\par R6, R8\\\addlinespace[3pt]
+\textbf{T2*} & Investigate Robot platform parts availability, lift clearance, stability, and power-off parking options. & Liam Patel & 2026-12-03 & 2026-12-09 & 2026-12-10 & None\par R1, R2\\\addlinespace[3pt]
+\textbf{T3} & Specify Call manager, Call server, and Robot platform integration contracts and verification fixtures. & Austin Heiss & 2026-12-03 & 2026-12-09 & 2026-12-10 & None\par R3, R4, R6\\\addlinespace[3pt]
+\textbf{T4} & Design Resident controls and Caregiver app screens for consent, call outcomes, and recovery. & Gavin\par Lamphier & 2027-01-11 & 2027-01-15 & 2027-01-18 & T1, T3\par R4, R8\\\addlinespace[3pt]
+\textbf{T5*} & Design Robot platform chassis, enclosed display mast, guarded fixtures, and procurement drawings. & Liam Patel & 2027-01-11 & 2027-01-15 & 2027-01-18 & T1, T2, T3\par R1, R2\\\addlinespace[3pt]
+\textbf{T6} & Develop Call manager permission revocation, authentication, configuration, and diagnostic adapters. & Austin Heiss & 2027-01-11 & 2027-01-15 & 2027-01-18 & T3\par R4, R7\\\addlinespace[3pt]
+\textbf{T7} & Validate Resident controls and Caregiver app mockups through accessible bench walkthroughs. & Gavin\par Lamphier & 2027-01-25 & 2027-01-29 & 2027-02-01 & T4, M2\par R8\\\addlinespace[3pt]
+\textbf{T8*} & Develop Robot platform chassis, wiring, sensor mounts, and guarded display-mast bench assembly. & Liam Patel & 2027-02-08 & 2027-02-12 & 2027-02-15 & T5, M2, L1\par R1, R2\\\addlinespace[3pt]
+\textbf{T9} & Develop Call server and Audio/\allowbreak{}video calling integration on authenticated real devices over a LAN. & Austin Heiss & 2027-01-25 & 2027-01-29 & 2027-02-01 & T4, T6, M2\par R4, R7\\\addlinespace[3pt]
+\textbf{T10} & Refine Resident controls and Caregiver app failure messages, privacy indicators, and text-size behavior. & Gavin\par Lamphier & 2027-02-08 & 2027-02-12 & 2027-02-15 & T7, T9\par R4, R8\\\addlinespace[3pt]
+\textbf{T11*} & Test Motion control and Robot platform stopping, guard faults, parking, and raised-drive inhibition. & Liam Patel & 2027-02-22 & 2027-02-26 & 2027-03-01 & T6, T8, M4\par R2, R4\\\addlinespace[3pt]
+\textbf{T12*} & Develop Person tracking and Motion control adapters for calibration, freshness, clearance, and target loss. & Austin Heiss & 2027-02-22 & 2027-02-26 & 2027-03-01 & T6, T8, T9, M4\par R3, R4\\\addlinespace[3pt]
+\textbf{T13} & Validate Resident controls and Caregiver app acceptance, decline, stopping, privacy, and recovery workflows. & Gavin\par Lamphier & 2027-03-29 & 2027-04-02 & 2027-04-05 & T10, T15, M6\par R8\\\addlinespace[3pt]
+\textbf{T14*} & Validate Robot platform and Motion control against the bounded route, stopping envelope, and support requirements. & Liam Patel & 2027-03-29 & 2027-04-02 & 2027-04-05 & T11, T12, T15, M6\par R2, R3\\\addlinespace[3pt]
+\textbf{T15*} & Test Call manager, Audio/\allowbreak{}video calling, Person tracking, and Motion control in the integrated call-and-follow journey. & Austin Heiss & 2027-03-15 & 2027-03-19 & 2027-03-22 & T10, T11, T12, M5\par R2, R3, R4, R7\\\addlinespace[3pt]
+\textbf{T16} & Document Resident controls and Caregiver app usability findings, operating instructions, and demonstration materials. & Gavin\par Lamphier & 2027-04-12 & 2027-04-16 & 2027-04-19 & T13, M7\par R6, R8\\\addlinespace[3pt]
+\textbf{T17*} & Document Robot platform and Motion control CAD, bill of materials, qualification records, and maintenance guidance. & Liam Patel & 2027-04-12 & 2027-04-16 & 2027-04-19 & T14, M7\par R2, R6\\\addlinespace[3pt]
+\textbf{T18*} & Document Call server, Call manager, Audio/\allowbreak{}video calling, and Person tracking builds, configuration, and regression evidence. & Austin Heiss & 2027-04-12 & 2027-04-16 & 2027-04-19 & T13, T14, T15, M7\par R4, R6, R7\\\addlinespace[3pt]
+\end{longtable}
+\endgroup
