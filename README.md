@@ -22,6 +22,7 @@ The latter two documents are current reconstructions from the design baseline an
 - [D1 data model, API and stack](Design_Diagrams/D1_Detailed_Design.pdf)
 - [D2 component completion and peer review](Design_Diagrams/D2_Detailed_Design.pdf)
 - [Consolidated report](Design_Diagrams/Design_Diagrams_Consolidated.pdf)
+- [Verification and validation test plan](Test_Plan.pdf) / [LaTeX](Test_Plan.tex) / [Markdown](Test_Plan.md)
 
 ## 4. Validation and review
 
@@ -56,3 +57,17 @@ python3 tools/build_assignment_9.py
 ```
 
 The PDFs are written beside their `.tex` and required `.md` sources; auxiliary files stay in `tmp/assignment_9/`. Normal builds preserve LaTeX edits. To regenerate both LaTeX files after editing their Markdown content, run `python3 tools/build_assignment_9.py --from-markdown`. Set `ASSIGNMENT_9_TEX_BIN` for a compiler outside PATH, or `ASSIGNMENT_9_TEX_ONLY_CACHED=1` for a populated offline Tectonic cache. The documents share test IDs and record pending scope/approval decisions; they do not report completed verification or advisor approval of this pair.
+
+## Appendix: test-plan deliverables
+
+- [Test Plan PDF](Test_Plan.pdf): submission copy, matching the project title-page and Times New Roman format.
+- [Editable LaTeX source](Test_Plan.tex) and [required Test_Plan.md](Test_Plan.md), stored beside the Week 9 documents.
+- [Technical specification test matrix and version log](Technical_Specification.md#6-traceability-matrix); [Week 9 crosswalk](Week_09_Schema_and_Stack.md#week-9-requirement-to-test-traceability).
+
+Compile the editable LaTeX without replacing manual edits:
+
+```sh
+python3 tools/build_test_plan.py
+```
+
+Requires Tectonic or XeLaTeX and an installed Times New Roman font, as for the other design reports. The Markdown copy mirrors the delivered content; update it alongside content edits to the LaTeX. Execution results, owner/advisor sign-off and missing environment/threshold decisions remain pending.

@@ -71,3 +71,44 @@ Continue with one canonical authority and a narrow robot adapter; preserve behav
 ## Cross references and approval
 
 The [ethics statement](Ethics_Statement.md), [NOTICE](NOTICE.md) and [constraints essay](Constraints_Essay.md) use this same baseline. Austin confirms team ownership of the architecture/model/priorities/rationale. This consolidation selects no new architecture or hardware; owner review, deployed settings and individual signatures remain separate evidence.
+
+<!-- pagebreak -->
+
+## Week 9 requirement-to-test traceability
+
+Reconciled with Requirements_Document.md v1.0 and Technical_Specification.md section 6. TC-001-TC-026 preserve that specification's reserved requirement order; TC-027-TC-054 add edge and complementary cases. See [Test Plan](Test_Plan.md) / [PDF](Test_Plan.pdf) / [LaTeX](Test_Plan.tex). Every Must has at least three protocols. Prior D2 US/AC/D-NF IDs remain source links in the requirements document; this crosswalk uses the stable IDs. No result is implied.
+
+| Requirement ID | Priority | Metric | Test Case |
+| --- | --- | --- | --- |
+| REQ-01 | Must | M01, M06 | TC-001, TC-011, TC-027, TC-028, TC-029 |
+| REQ-02 | Must | M04, M06 | TC-002, TC-008, TC-039, TC-043 |
+| REQ-03 | Must | M06, M11, M14 | TC-003, TC-025, TC-040, TC-051, TC-052 |
+| REQ-04 | Should | M03 | TC-004, TC-034, TC-035 |
+| REQ-05 | Must | M04, M05 | TC-005, TC-014, TC-037, TC-041 |
+| REQ-06 | Should | M01, M02 | TC-006, TC-027, TC-031, TC-032, TC-033 |
+| REQ-07 | Should | M08 | TC-007, TC-048 |
+| REQ-08 | Should | M06, M07 | TC-008, TC-013, TC-024 |
+| REQ-09 | Must | M06, M07 | TC-009, TC-024, TC-038 |
+| REQ-10 | Could | M08, M09 | TC-010 |
+| NFR-01 | Should | M01 | TC-001, TC-011, TC-027, TC-030, TC-031 |
+| NFR-02 | Must | M08 | TC-012, TC-023, TC-042 |
+| NFR-03 | Should | M07 | TC-009, TC-013, TC-024 |
+| NFR-04 | Must | M04 | TC-005, TC-014, TC-036, TC-040 |
+| NFR-05 | Must | M05, M15 | TC-015, TC-036, TC-037, TC-041 |
+| NFR-06 | Must | M02, M06 | TC-002, TC-016, TC-032, TC-033, TC-042, TC-043 |
+| NFR-07 | Must | M06, M09 | TC-002, TC-008, TC-017, TC-039 |
+| NFR-08 | Could | M09 | TC-018, TC-048 |
+| NFR-09 | Should | M09, M10 | TC-017, TC-019, TC-039 |
+| NFR-10 | Could | M16 | TC-020 |
+| CON-01 | Constraint | M11, M12 | TC-021, TC-046, TC-047 |
+| CON-02 | Constraint | M06, M09, M14 | TC-002, TC-017, TC-022, TC-039 |
+| CON-03 | Constraint | M06, M08 | TC-012, TC-023, TC-040, TC-042 |
+| CON-04 | Constraint | M07 | TC-009, TC-013, TC-024 |
+| CON-05 | Constraint | M04, M11, M13, M14 | TC-003, TC-025, TC-036, TC-040, TC-044, TC-045, TC-049, TC-050, TC-051, TC-052 |
+| CON-06 | Constraint | M17 | TC-026, TC-053, TC-054 |
+
+## Technical specification test-planning log (mirror)
+
+| Version / date | Scope | Change | Review status |
+| --- | --- | --- | --- |
+| TP-1.0 / November 29, 2026 | Test register | Reconciled reserved TC-001-TC-026 and added TC-027-TC-054. Added M01-M17, trials/environment and dated Planning M1-M8 mapping. No requirement ID, priority or threshold is renumbered. Original technical-specification log records the same change. | Component/advisor review and execution pending. |
