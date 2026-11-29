@@ -1,0 +1,63 @@
+% Compile with Tectonic or XeLaTeX. Matches the D0-D2 project documents.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+  \setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,
+    Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,
+    BoldItalicFont=* Bold Italic]
+}{\setmainfont{Times New Roman}}
+\usepackage{booktabs,array,ragged2e}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\baselinestretch}{1.08}
+\pagestyle{plain}
+\hypersetup{pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss},
+  pdftitle={In-Home Assistive Robot: Project Constraints Essay}}
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\centering
+\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}
+\vspace{0.25in}
+{\Large Project Constraints Essay\par}
+\vspace{0.12in}
+{\large Assignment 3\par}
+\vspace{0.8in}
+\begin{tabular}{ll}
+Gavin Lamphier & Industrial Design \\[6pt]
+Liam Patel & Mechanical Engineering \\[6pt]
+Austin Heiss & Computer Science \\[6pt]
+\end{tabular}
+\par\vspace{0.55in}
+November 29, 2026
+\vfill
+\begin{minipage}{0.84\textwidth}
+\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.
+\end{minipage}
+\par\vspace{0.16in}{\small AI assisted with drafting and \LaTeX{} formatting.\par}
+
+\vspace*{0.6in}
+\end{titlepage}
+\pagenumbering{arabic}
+% Essay body: exactly 12 sentences in four topical areas.
+\section*{Project Constraints Essay}
+\textbf{Project:} In-Home Assistive Robot\\
+\textbf{Team:} Gavin Lamphier, Liam Patel, and Austin Heiss
+
+\subsection*{Economic}
+Economic constraints apply because our custom-built robot needs a chassis, motors, battery protection, depth sensing, a display, and call hosting, while no final budget amount or complete bill of materials is recorded. We will compare hardware and recurring-service estimates before selecting the onboard computer, keeping the first demonstration to one resident, one caregiver, and one supervised indoor route. The cost-versus-security trade-off is that onboard stopping and privacy controls require local hardware resources, but we retain them locally so network loss or a paid service cannot prevent the resident from stopping movement or capture.
+
+\subsection*{Ethical}
+Ethical constraints apply because video calling and person tracking occur inside the homes of older or disabled adults, where residents and visitors need control over observation. Our design requires separate resident permission for each call and for following, local Stop and Privacy controls, and no automatic restart after permission is withdrawn. The initial prototype will store no call audio or video and will exclude bathrooms from its permitted route and camera view, limiting remote check-in convenience to protect household privacy.
+
+\subsection*{Security}
+Security constrains the caregiver app, call server, and robot because a remote account must not gain camera or movement access merely by connecting. The deployment design requires authenticated caregiver accounts, active caregiver-robot pairing, and encrypted signaling and media, while the robot checks the resident's current permissions locally. Because the current call bench uses fixture identities on one computer, remote authentication, permission revocation, and network-failure tests must pass before a real household trial.
+
+\subsection*{Diversity and Cultural}
+Diversity and Cultural constraints apply because our intended resident users include people with limited reach, dexterity, vision, hearing, or familiarity with smartphones. Resident controls must therefore work from a seated position through plainly labeled large buttons, scalable high-contrast text, and status cues that do not rely on color alone or require a resident-owned smartphone. Gavin will evaluate call acceptance, Stop, and Privacy with varied text size, reach, and assistance needs before we claim that the interface serves the intended users.
+
+\end{document}
