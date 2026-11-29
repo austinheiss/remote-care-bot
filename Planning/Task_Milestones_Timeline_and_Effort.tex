@@ -1,0 +1,128 @@
+% Editable report prose and layout. build_plan.py regenerates only generated/*.tex.
+% Compile with Tectonic or XeLaTeX from Planning/ after generating the tables.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+  \setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,
+    Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+  \setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{booktabs,longtable,array,ragged2e,caption,pdflscape,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Task List, Milestones, Timeline, and Effort Matrix},
+  pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt}
+\pagestyle{plain}
+\newcommand{\projectgoal}{Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.}
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}
+\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}
+\vspace{0.25in}
+{\Large Task List, Milestones, Timeline,\\[5pt]and Effort Matrix\par}
+\vspace{0.12in}{\large Implementation Plan\par}
+\vspace{0.8in}
+\begin{tabular}{ll}
+Gavin Lamphier & Industrial Design\\[6pt]
+Liam Patel & Mechanical Engineering\\[6pt]
+Austin Heiss & Computer Science
+\end{tabular}
+\par\vspace{0.55in}November 29, 2026
+\vfill
+\begin{minipage}{0.84\textwidth}\textbf{Goal.} \projectgoal\end{minipage}
+\par\vspace{0.16in}{\small Proposed schedule and effort estimates; owner and course-date confirmation pending.\par}
+\par\vspace{0.16in}{\small AI assisted with drafting, consistency checks, and \LaTeX\ formatting.\par}
+\vspace*{0.6in}
+\end{titlepage}
+\pagenumbering{arabic}
+
+\section{Task list}
+This plan assigns six primary tasks to each member and carries the project through the proposed April 22, 2027 handoff. Task names retain the D0 modules: Resident controls, Call manager, Audio/video calling, Person tracking, Motion control, Robot platform, Call server, and Caregiver app. D2 authentication, notifications, configuration and logging support those modules. The identical numbered list is saved in \texttt{Tasklist.md} at the repository root.
+
+\textbf{Current build scope.} The November 26 direction uses the original compact 350 by 300 mm form, two powered front wheels, one rear caster, and a powered 7-inch screen on an enclosed telescoping mast. Raising occurs only while stopped; raised driving is inhibited. The mast remains within Robot platform. Its stroke, lift clearance, raised stability and power-off parking are unresolved engineering gates. The baseline demonstration is an explicitly accepted call and requested following on one supervised, bounded dry floor. Additional product ideas require a separate scope decision.
+
+\textbf{Planning basis.} This is a current plan dated November 29, not a reconstructed October 28 submission. Dates and hours are proposed estimates, not owner-supplied measurements. December 2 is the final-report date recorded in the repository; the exact Week 14 mapping and the complete course calendar still require confirmation. Spring targets and availability blocks are proposed. Completed artifacts below establish document existence within their stated bounds, not completed physical validation or instructor acceptance.
+
+\begin{description}[leftmargin=0.42in,labelwidth=0.35in,itemsep=5pt,parsep=0pt]
+\input{generated/task_list.tex}
+\end{description}
+
+\clearpage
+\section{Milestones list}
+Each milestone names an outcome, a date, the evidence to inspect, and its verifier. The primary task owner produces the evidence; a second member checks the relevant interface or result. For existing work, the proposed verifier is the next reviewer and is not represented as having already signed off.
+
+\subsection{Completed deliverables and recorded reviews}
+``Complete artifact'' means a readable source/PDF or recorded review exists in the inspected repository. Printed document dates, revision dates and actual meeting dates are identified separately. Open rubric checks, signatures, physical tests and usability evaluations remain open.
+\input{generated/completed.tex}
+
+\subsection{Remaining fall deliverable and implementation milestones}
+The spring sequence has a checkable outcome every two weeks, with a three-week interval around the proposed spring-break blackout. The longer December--January interval is explicitly reserved for exams and winter break. M2--M8 are proposed targets, and M8 is a planning alignment point for the final report, demonstration and handoff until the instructor supplies separate official dates.
+\input{generated/milestones.tex}
+
+\textbf{Calendar reconciliation.} The available files establish the deliverables above but do not supply the full Week 1 calendar or every earlier graded assignment. At B1, check the official list for any missing proposal, project-description, review, presentation, or report requirement and record its actual date and status. Carry that check into T1--T3 if unresolved. The new \texttt{Project-Description.md} is a current module/scope baseline; it is not an earlier submitted proposal. Do not mark the course milestone list fully confirmed until this reconciliation is complete.
+
+\clearpage
+\begin{landscape}
+\section{Table 1: Timeline}
+\textbf{Dates and buffer.} Dates use YYYY-MM-DD. Each task contains five core weekdays plus one reserved weekday: a 20\% extension of core duration, within a one-to-two-week window. Core finish and buffered completion are separate columns. In Table 1's dated blocks, B1--B8 provide an additional two protected weekdays immediately before each major milestone; they are separate from task reserve and cannot be used for new features. L1 is a separate supplier allowance. Weekends and N1/N2 are unavailable.
+
+\textbf{Dependencies and critical path.} Dependencies are finish-to-start and refer to buffered completion. An asterisk marks the controlling hardware/integration route or its parallel merge branch: T2 $\rightarrow$ T5 $\rightarrow$ M2 $\rightarrow$ L1 $\rightarrow$ T8 $\rightarrow$ M4 $\rightarrow$ T11/T12 $\rightarrow$ M5 $\rightarrow$ T15 $\rightarrow$ M6 $\rightarrow$ T14 $\rightarrow$ M7 $\rightarrow$ T17/T18 $\rightarrow$ M8. The protected B blocks precede their milestones. This is the proposed controlling route under these gates and supplier assumptions; a slipping software or usability branch can become controlling. Unallocated gaps are not permission to bypass a failed gate.
+\setcounter{table}{0}
+\input{generated/timeline_tasks.tex}
+
+\clearpage
+\subsection*{Table 1 continued: milestone completion dates and reserved blocks}
+Milestone rows are zero-duration outcomes. B rows are protected review/retest blocks, N rows are no-work blocks, and L1 is the lead-time allowance. The per-task one-day reserve remains in the preceding task rows. N1 and N2 are team availability assumptions and require confirmation against actual exams, co-op rotations, holidays and the institutional recess calendar.
+\input{generated/timeline_dates.tex}
+\end{landscape}
+
+\clearpage
+\begin{landscape}
+\section{Table 2: Effort matrix}
+All cells are proposed \textbf{person-hours of active work}. Bold entries with an asterisk identify the single primary owner and exceed either secondary contribution in that row. Base totals exclude contingency. A separate 20\% effort reserve is budgeted for every task, allocated proportionally to the three members; this reserve funds rework within task and milestone buffers and is counted only once. Milestone review, regression and packaging effort comes from the associated tasks and that reserve.
+
+Interaction work includes test scripts, mockups and interpretation; mechanical work includes fabrication, measurement and fixtures; software work includes adapters and regression. Supporting hours represent concrete interface review, assisted tests and evidence preparation. These are planning estimates to replace with owner estimates and actual time at review, rather than claimed work already performed.
+\setcounter{table}{1}
+\input{generated/effort.tex}
+\end{landscape}
+
+\textbf{Member totals, including reserve.}
+\begin{center}\small\input{generated/member_totals.tex}\end{center}
+
+\textbf{Imbalance and rebalancing.} Austin carries 222 base hours, 12.1\% above the 198-hour member average, because the communication, authority and tracking adapters span several modules. Gavin owns the user-facing evidence and documentation; Liam owns physical qualification and mechanical records. At each weekly review, compare remaining hours and available capacity. If Austin's forecast exceeds the agreed capacity, move test execution, scenario documentation and evidence packaging to Gavin, and calibration/fixture data collection to Liam, then update both the task budget and affected dates. Preserve the named primary owner unless responsibility is explicitly reassigned.
+
+\textbf{Capacity check.} The busiest proposed concurrent task window (T4--T6) requires 30, 30 and 36 base hours from Gavin, Liam and Austin respectively over six working days, before reserve. This peak availability has not been confirmed. In T1--T3, each owner supplies available hours, optimistic/most-likely/pessimistic estimates and exam/co-op dates; use $(O+4M+P)/6$ to revise the draft. If that capacity is unavailable, stagger work or reduce the demonstration scope before approving the baseline. Preserve the 20\% task reserve and protected milestone blocks when revising the schedule.
+
+\clearpage
+\section{Work breakdown structure}
+Level 1 identifies implementation phases; level 2 places every task under exactly one phase. IDs, statements and primary owners are shared with the task list and Tables 1--2. Phase membership describes the work product; the dependency dates determine which tasks can proceed in parallel.
+\input{generated/wbs.tex}
+
+\clearpage
+\begin{landscape}
+\section{Risk register}
+Likelihood is a qualitative planning judgment: High means an unresolved issue is already observed or a required input is missing; Medium means a plausible failure remains. High impact blocks a required milestone or admission gate; Medium impact affects an interface or demonstration mode with a defined fallback. These are prioritization judgments, not measured probabilities. The owner reviews the trigger weekly and before the linked gate.
+\input{generated/risks.tex}
+\end{landscape}
+
+\clearpage
+\subsection*{Verification bounds and source record}
+\textbf{Acceptance baseline.} D0/D2 and the user stories govern the accepted-call journey, separate CALL/FOLLOW permissions, explicit target selection, local Stop/Privacy and no automatic resume. The physical trial records must cover the current geometry, command expiry, actual device capture state and independent obstacle clearance. The absolute speed cap is 0.2 m/s; D2's candidate initial cap is at most 0.05 m/s and is not enabled until a measured stopping envelope qualifies it. A 200 ms observation-age allowance alone cannot prove stopping performance.
+
+T11/T14 must measure peak excursion and settling separately. D2 requires settled feedback below 5 mm/s for one second within ten seconds, with the 25 mm excursion bound qualified against total loss-to-braking delay, braking distance and measurement margin. Missing feedback, calibration, support, parking or capture-closure evidence prevents the related moving trial. Simulation results, CAD fit and same-machine generated-media calls do not establish these physical outcomes. A stationary or supported bench result is recorded as such.
+
+\textbf{Design and date sources.} The following existing project files supplied names, responsibilities, documented outcomes and date evidence: \path{README.md}; \path{User_Stories.md}; \path{Design_Diagrams/D0_High_Level_Design.tex}; \path{D1_Detailed_Design.tex}; \path{D2_Detailed_Design.tex}; \path{Peer_Review_Notes.md}; \path{Constraints_Essay.md}; \path{Week_09_Schema_and_Stack.md}; \path{Ethics_Statement.md}; and the presentation/feedback files under \path{Presentation/}. D1, D2 and peer-review filenames above are under \path{Design_Diagrams/}.
+
+The current hardware direction and unresolved lift, stability and parking findings were read from the team's \href{https://chatgpt.com/space/page_6abc4505e38881919bd0ed84d20f7bf5}{Senior Design project overview} and \href{https://chatgpt.com/space/page_1fb1e8ba871081918852073408726806}{In Home Assistive Robot project record} on November 29, 2026. These later notes refine Robot platform planning while retaining the D0 module names. The assignment requirements supplied with this request determine the six-component ordering, task count, required ownership, buffers and risk fields.
+
+\textbf{Plan maintenance.} \texttt{Planning/plan\_data.json} stores the task IDs, statements, owners, dates, effort, phases, milestones and risks once. \texttt{Planning/build\_plan.py} checks coverage, primary shares, dependencies, buffer lengths and milestone spacing, then generates the repeated tables and root task list. This main \LaTeX\ source remains editable and is never regenerated by the build script. Update the shared data, rebuild, inspect the PDF, and record the revised baseline before replacing the plan in the Week 14 or spring report.
+\end{document}
