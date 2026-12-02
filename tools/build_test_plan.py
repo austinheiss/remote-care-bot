@@ -7,6 +7,7 @@ import os
 import re
 import shutil
 import subprocess
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "Test_Plan.tex"
@@ -22,7 +23,14 @@ def inline(value):
     for part in parts:
         link = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", part)
         if link:
-            output.append(r"\href{" + link[2] + "}{" + inline(link[1]) + "}")
+            target = link[2]
+            if not target.startswith(("https://", "http://", "mailto:")):
+                parts = urlsplit(target)
+                target = "https://github.com/austinheiss/remote-care-bot/blob/main/" + quote(unquote(parts.path), safe="/")
+                if parts.fragment:
+                    target += "#" + parts.fragment
+            target = target.replace("%", r"\%").replace("#", r"\#").replace("&", r"\&")
+            output.append(r"\href{" + target + "}{" + inline(link[1]) + "}")
             continue
         if part.startswith("**") and part.endswith("**"):
             output.append(r"\textbf{" + inline(part[2:-2]) + "}")
@@ -68,6 +76,8 @@ def generate():
     preamble = SOURCE.read_text().split(r"\section{", 1)[0]
     preamble = re.sub(r"% Source Markdown SHA256: [^\n]+\n", "", preamble)
     version = re.search(r"\*\*Version ([0-9.]+)", markdown)[1]
+    if version == "1.2":
+        preamble = preamble.replace("November 29, 2026", "December 2, 2026")
     preamble = re.sub(r"Version [0-9.]+ \| [^\n]*?\\par}",
                       lambda _: "Version " + version + r" | Submission copy | Tests not run\par}",
                       preamble)

@@ -10,6 +10,8 @@
 
 Our robot is a compact two-wheel robot with a front-facing screen. It lets a family caregiver have a video conversation with an older or disabled adult at home, and it can follow the resident from room to room so the conversation doesn't have to end when they get up. The resident decides when calls start, when the robot follows, and when it stops.
 
+**December 2 reconciliation:** These five US IDs retain their original meanings. The current caster/mast diagrams and permanent requirement/test allocation are in the [Final D0-D2 baseline](Design_Diagrams/Final_Design_Baseline.md). Earlier references to two wheels mean two powered wheels; the current platform also has a rear caster. Speed limits are targets, not measured results.
+
 ## 1. Stakeholder map
 
 | Category | Specific roles | Needs |
@@ -31,7 +33,7 @@ Our robot is a compact two-wheel robot with a front-facing screen. It lets a fam
 | Independent | Builds on an accepted call but delivers its own value: the conversation survives a room change. |
 | Negotiable | How the resident asks the robot to follow is left open. |
 | Valuable | The conversation continues instead of being cut short. |
-| Estimable | One short route on one floor at the robot's tested speed of 0.2 m/s. |
+| Estimable | One short route on one floor at a qualified speed no greater than 0.2 m/s (not yet physically verified). |
 | Small | One resident-requested room change; stairs and remote driving are excluded. |
 | Testable | UC-01 and AC-01.1 to AC-01.3. |
 

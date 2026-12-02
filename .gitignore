@@ -21,3 +21,7 @@ tmp/
 *.aux
 *.log
 *.out
+
+# Assignment 10 confidential ratings and individual upload package.
+private_submission/
+Assignment_10_Submission.zip

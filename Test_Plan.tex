@@ -1,4 +1,4 @@
-% Source Markdown SHA256: 8418a1208c0aef8ae9bf5a0aa66075f1de1097183f10228482450513f0b4308d
+% Source Markdown SHA256: 3144a38b69edc6c90d042a3c6218768cbd236e43fc3dfaf1213be240285da67c
 % Editable LaTeX source. Compile with tools/build_test_plan.py or Tectonic.
 \documentclass[12pt,letterpaper]{article}
 \usepackage[margin=0.8in]{geometry}
@@ -20,15 +20,16 @@
 {\Large Verification and Validation Test Plan\par}\vspace{0.12in}
 {\large CS 5001 / CS 5002\par}\vspace{0.8in}
 \begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
-\par\vspace{0.55in}November 29, 2026
-\par\vspace{0.15in}{\small Version 1.1 | Submission copy | Tests not run\par}
+\par\vspace{0.55in}December 2, 2026
+\par\vspace{0.15in}{\small Version 1.2 | Submission copy | Tests not run\par}
 \vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
 \par\vspace{0.16in}{\small AI assisted with drafting and LaTeX formatting.\par}\vspace*{0.6in}
 \end{titlepage}\pagenumbering{arabic}
 \fontsize{10.5}{12.1}\selectfont
 
 \section{What is being tested this cycle}
-Baseline: Requirements Document v1.1 and Technical Specification section 6, backed by User Stories and D0-D2. The 10 Must requirements and core Should journeys REQ-04/06/07 are major; each has at least three cases. Constraints remain binding. Supporting Should/Could cases do not relax a Must. This plan covers one paired caregiver, one consenting resident, foreground video calling and requested following on one supervised dry floor. Austin Heiss coordinates QA/software; Gavin Lamphier owns interaction and acceptance; Liam Patel owns platform, fixtures and mechanical cases. All 54 cases are Not Run; execution and component sign-off take place during the scheduled build.\par\smallskip
+\textbf{TP-1.2 reconciliation:} Current diagrams are \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{Final D0-D2}; the \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Traceability_Matrix.md}{complete forward/reverse matrix} allocates all 26 requirements and all 54 tests to the same eight component names. Test procedures and acceptance thresholds are unchanged. Every case remains Not Run.\par\smallskip
+Baseline: Requirements Document v1.2 and Technical Specification section 6, backed by User Stories and D0-D2. The 10 Must requirements and core Should journeys REQ-04/06/07 are major; each has at least three cases. Constraints remain binding. Supporting Should/Could cases do not relax a Must. This plan covers one paired caregiver, one consenting resident, foreground video calling and requested following on one supervised dry floor. Austin Heiss coordinates QA/software; Gavin Lamphier owns interaction and acceptance; Liam Patel owns platform, fixtures and mechanical cases. All 54 cases are Not Run; execution and component sign-off take place during the scheduled build.\par\smallskip
 \begingroup\fontsize{10}{10.80}\selectfont
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.44\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.56\linewidth-2\tabcolsep\relax}@{}}
@@ -171,7 +172,7 @@ TC-054 & Uncleared asset / consent; CON-06 & 1. D paperwork: remove a model lice
 \end{longtable}\endgroup
 \clearpage
 \section{Test environment}
-The checked-in \href{Test_Support/environment.json}{environment profile} fixes synthetic identities, UUIDs, clocks, network conditions, fixture dimensions and the reference bench source hashes. The \href{Test_Support/README.md}{execution guide} defines setup/reset, controls, observations and freeze gates; complete \href{Test_Support/run_record.template.json}{one run record} per revision. A missing required field is Blocked, never an assumed device/version or a Pass. Current bench evidence does not qualify the product adapters or physical robot.\par\smallskip
+The checked-in \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Support/environment.json}{environment profile} fixes synthetic identities, UUIDs, clocks, network conditions, fixture dimensions and the reference bench source hashes. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Support/README.md}{execution guide} defines setup/reset, controls, observations and freeze gates; complete \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Support/run_record.template.json}{one run record} per revision. A missing required field is Blocked, never an assumed device/version or a Pass. Current bench evidence does not qualify the product adapters or physical robot.\par\smallskip
 \begingroup\fontsize{9.6}{10.37}\selectfont
 \renewcommand{\arraystretch}{1.0}
 \begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.82\linewidth-2\tabcolsep\relax}@{}}

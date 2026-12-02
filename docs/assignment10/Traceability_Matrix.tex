@@ -1,0 +1,182 @@
+% Generated from docs/assignment10/Traceability_Matrix.md by tools/build_assignment_10.py.
+% Source Markdown SHA256: f66453f5c502455ff44371d43c5f369dae29aa279c966f12f684f5b0b4659653
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e,caption,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Requirements, Design and Test Traceability},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt,hypcap=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Requirements, Design and Test Traceability\par}\vspace{0.12in}
+{\large Assignment 10 - Design Baseline 1.2\par}
+\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.24in}{\small Advisor: Andrea Vance\par}
+\par\vspace{0.40in}December 2, 2026\par
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small Hardware and full-system tests are still ahead.\par}
+\par\vspace{0.16in}{\small AI helped with wording, document checks and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+Version 1.2 | December 2, 2026 | Design coverage; all product tests Not Run
+
+
+The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Requirements_Document.md}{requirements}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Technical_Specification.md}{technical specification}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{current D0-D2 baseline} and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.md}{test plan} use these 26 permanent IDs, eight exact component names and 54 test IDs. Each row maps an acceptance obligation to responsible components and planned tests. A mapping does not establish a test pass.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Requirement} & \textbf{Acceptance purpose} & \textbf{Current D2 component(s)} & \textbf{Test cases} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Requirement} & \textbf{Acceptance purpose} & \textbf{Current D2 component(s)} & \textbf{Test cases} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+REQ-01 & Accept before capture & Resident controls; Call manager; Audio/\allowbreak{}video calling & TC-001, TC-011, TC-027, TC-028, TC-029 \\ \addlinespace[3pt]
+REQ-02 & End/\allowbreak{}Privacy revocation & Call manager; Audio/\allowbreak{}video calling; Person tracking; Motion control & TC-002, TC-008, TC-039, TC-043 \\ \addlinespace[3pt]
+REQ-03 & Admit gated following only & Call manager; Motion control; Robot platform & TC-003, TC-025, TC-040, TC-051, TC-052 \\ \addlinespace[3pt]
+REQ-04 & Connected 5 m transition & Person tracking; Motion control; Audio/\allowbreak{}video calling & TC-004, TC-034, TC-035 \\ \addlinespace[3pt]
+REQ-05 & Target-loss latch; no swap & Person tracking; Motion control & TC-005, TC-014, TC-037, TC-041 \\ \addlinespace[3pt]
+REQ-06 & Truthful call outcomes & Call server; Call manager; Caregiver app & TC-006, TC-027, TC-031, TC-032, TC-033 \\ \addlinespace[3pt]
+REQ-07 & One call; retry deduplication & Call server; Caregiver app & TC-007, TC-030, TC-048 \\ \addlinespace[3pt]
+REQ-08 & Observed state and stale labels & Resident controls; Caregiver app; Audio/\allowbreak{}video calling & TC-008, TC-013, TC-024 \\ \addlinespace[3pt]
+REQ-09 & Seated Stop/\allowbreak{}Privacy reach & Resident controls; Robot platform & TC-009, TC-024, TC-038 \\ \addlinespace[3pt]
+REQ-10 & Bounded diagnostic retrieval & Call manager; Call server & TC-010 \\ \addlinespace[3pt]
+NFR-01 & Two-second caller/\allowbreak{}outcome timing & Call server; Call manager; Audio/\allowbreak{}video calling; Resident controls & TC-001, TC-011, TC-027, TC-030, TC-031 \\ \addlinespace[3pt]
+NFR-02 & Authenticated encrypted access & Call server; Caregiver app; Audio/\allowbreak{}video calling & TC-012, TC-023, TC-042 \\ \addlinespace[3pt]
+NFR-03 & 80\% task success; 30 s & Resident controls; Caregiver app & TC-009, TC-013, TC-024 \\ \addlinespace[3pt]
+NFR-04 & Measured physical loss stop & Motion control; Robot platform & TC-005, TC-014, TC-036, TC-040 \\ \addlinespace[3pt]
+NFR-05 & Freshness and watchdog limits & Person tracking; Motion control; Robot platform & TC-015, TC-036, TC-037, TC-041 \\ \addlinespace[3pt]
+NFR-06 & No resume; five-second offline & Call manager; Call server; Caregiver app & TC-002, TC-016, TC-032, TC-033, TC-042, TC-043 \\ \addlinespace[3pt]
+NFR-07 & No stored media or secrets & Audio/\allowbreak{}video calling; Person tracking; Call server & TC-002, TC-008, TC-017, TC-039 \\ \addlinespace[3pt]
+NFR-08 & Bounded nonblocking logs & Call manager; Call server & TC-018, TC-048 \\ \addlinespace[3pt]
+NFR-09 & Retention and backup purge & Call server; Call manager & TC-017, TC-019, TC-039 \\ \addlinespace[3pt]
+NFR-10 & Bounded sensor/\allowbreak{}serial input & Person tracking; Motion control; Audio/\allowbreak{}video calling & TC-020 \\ \addlinespace[3pt]
+CON-01 & Full cost/\allowbreak{}power/\allowbreak{}repair allowance & Robot platform; Call server & TC-021, TC-046, TC-047 \\ \addlinespace[3pt]
+CON-02 & Resident authority and privacy & Call manager; Audio/\allowbreak{}video calling; Person tracking & TC-002, TC-017, TC-022, TC-039 \\ \addlinespace[3pt]
+CON-03 & Secure deployment; local stop & Call server; Caregiver app; Motion control & TC-012, TC-023, TC-040, TC-042 \\ \addlinespace[3pt]
+CON-04 & Accessible resident interaction & Resident controls; Caregiver app; Robot platform & TC-009, TC-013, TC-024 \\ \addlinespace[3pt]
+CON-05 & Qualified guarded indoor motion & Robot platform; Motion control; Call manager & TC-003, TC-025, TC-036, TC-040, TC-044, TC-045, TC-049, TC-050, TC-051, TC-052 \\ \addlinespace[3pt]
+CON-06 & Provenance and participant consent & Robot platform; Call server; Person tracking; Resident controls & TC-026, TC-053, TC-054 \\*
+\end{longtable}
+\endgroup
+
+\hypertarget{reverse-traceability}{}
+\section{Reverse traceability}
+
+Every TC-001 through TC-054 appears above. The reverse table below makes supporting cases as visible as primary cases.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.7\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Test case} & \textbf{Requirement(s)} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Test case} & \textbf{Requirement(s)} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+TC-001 & REQ-01; NFR-01 \\ \addlinespace[3pt]
+TC-002 & REQ-02; NFR-06; NFR-07; CON-02 \\ \addlinespace[3pt]
+TC-003 & REQ-03; CON-05 \\ \addlinespace[3pt]
+TC-004 & REQ-04 \\ \addlinespace[3pt]
+TC-005 & REQ-05; NFR-04 \\ \addlinespace[3pt]
+TC-006 & REQ-06 \\ \addlinespace[3pt]
+TC-007 & REQ-07 \\ \addlinespace[3pt]
+TC-008 & REQ-02; REQ-08; NFR-07 \\ \addlinespace[3pt]
+TC-009 & REQ-09; NFR-03; CON-04 \\ \addlinespace[3pt]
+TC-010 & REQ-10 \\ \addlinespace[3pt]
+TC-011 & REQ-01; NFR-01 \\ \addlinespace[3pt]
+TC-012 & NFR-02; CON-03 \\ \addlinespace[3pt]
+TC-013 & REQ-08; NFR-03; CON-04 \\ \addlinespace[3pt]
+TC-014 & REQ-05; NFR-04 \\ \addlinespace[3pt]
+TC-015 & NFR-05 \\ \addlinespace[3pt]
+TC-016 & NFR-06 \\ \addlinespace[3pt]
+TC-017 & NFR-07; NFR-09; CON-02 \\ \addlinespace[3pt]
+TC-018 & NFR-08 \\ \addlinespace[3pt]
+TC-019 & NFR-09 \\ \addlinespace[3pt]
+TC-020 & NFR-10 \\ \addlinespace[3pt]
+TC-021 & CON-01 \\ \addlinespace[3pt]
+TC-022 & CON-02 \\ \addlinespace[3pt]
+TC-023 & NFR-02; CON-03 \\ \addlinespace[3pt]
+TC-024 & REQ-08; REQ-09; NFR-03; CON-04 \\ \addlinespace[3pt]
+TC-025 & REQ-03; CON-05 \\ \addlinespace[3pt]
+TC-026 & CON-06 \\ \addlinespace[3pt]
+TC-027 & REQ-01; REQ-06; NFR-01 \\ \addlinespace[3pt]
+TC-028 & REQ-01 \\ \addlinespace[3pt]
+TC-029 & REQ-01 \\ \addlinespace[3pt]
+TC-030 & REQ-07; NFR-01 \\ \addlinespace[3pt]
+TC-031 & REQ-06; NFR-01 \\ \addlinespace[3pt]
+TC-032 & REQ-06; NFR-06 \\ \addlinespace[3pt]
+TC-033 & REQ-06; NFR-06 \\ \addlinespace[3pt]
+TC-034 & REQ-04 \\ \addlinespace[3pt]
+TC-035 & REQ-04 \\ \addlinespace[3pt]
+TC-036 & NFR-04; NFR-05; CON-05 \\ \addlinespace[3pt]
+TC-037 & REQ-05; NFR-05 \\ \addlinespace[3pt]
+TC-038 & REQ-09 \\ \addlinespace[3pt]
+TC-039 & REQ-02; NFR-07; NFR-09; CON-02 \\ \addlinespace[3pt]
+TC-040 & REQ-03; NFR-04; CON-03; CON-05 \\ \addlinespace[3pt]
+TC-041 & REQ-05; NFR-05 \\ \addlinespace[3pt]
+TC-042 & NFR-02; NFR-06; CON-03 \\ \addlinespace[3pt]
+TC-043 & REQ-02; NFR-06 \\ \addlinespace[3pt]
+TC-044 & CON-05 \\ \addlinespace[3pt]
+TC-045 & CON-05 \\ \addlinespace[3pt]
+TC-046 & CON-01 \\ \addlinespace[3pt]
+TC-047 & CON-01 \\ \addlinespace[3pt]
+TC-048 & REQ-07; NFR-08 \\ \addlinespace[3pt]
+TC-049 & CON-05 \\ \addlinespace[3pt]
+TC-050 & CON-05 \\ \addlinespace[3pt]
+TC-051 & REQ-03; CON-05 \\ \addlinespace[3pt]
+TC-052 & REQ-03; CON-05 \\ \addlinespace[3pt]
+TC-053 & CON-06 \\ \addlinespace[3pt]
+TC-054 & CON-06 \\*
+\end{longtable}
+\endgroup
+
+\hypertarget{component-coverage}{}
+\section{Component coverage}
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.7\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Current D2 component} & \textbf{Requirement(s)} \\
+\midrule
+Resident controls & REQ-01; REQ-08; REQ-09; NFR-01; NFR-03; CON-04; CON-06 \\ \addlinespace[3pt]
+Call manager & REQ-01; REQ-02; REQ-03; REQ-06; REQ-10; NFR-01; NFR-06; NFR-08; NFR-09; CON-02; CON-05 \\ \addlinespace[3pt]
+Audio/\allowbreak{}video calling & REQ-01; REQ-02; REQ-04; REQ-08; NFR-01; NFR-02; NFR-07; NFR-10; CON-02 \\ \addlinespace[3pt]
+Person tracking & REQ-02; REQ-04; REQ-05; NFR-05; NFR-07; NFR-10; CON-02; CON-06 \\ \addlinespace[3pt]
+Motion control & REQ-02; REQ-03; REQ-04; REQ-05; NFR-04; NFR-05; NFR-10; CON-03; CON-05 \\ \addlinespace[3pt]
+Robot platform & REQ-03; REQ-09; NFR-04; NFR-05; CON-01; CON-04; CON-05; CON-06 \\ \addlinespace[3pt]
+Call server & REQ-06; REQ-07; REQ-10; NFR-01; NFR-02; NFR-06; NFR-07; NFR-08; NFR-09; CON-01; CON-03; CON-06 \\ \addlinespace[3pt]
+Caregiver app & REQ-06; REQ-07; REQ-08; NFR-02; NFR-03; NFR-06; CON-03; CON-04 \\*
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+\endgroup
+\end{document}

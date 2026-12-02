@@ -1,0 +1,214 @@
+% Generated from Week_09_Schema_and_Stack.md by tools/build_assignment_10.py.
+% Source Markdown SHA256: 6cd7e465b44abb13d387eb0755ab9b887f0b5d799b732c263f5217a5818e16d2
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e,caption,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Schema and Technology Stack},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt,hypcap=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Schema and Technology Stack\par}\vspace{0.12in}
+{\large Week 9 - December 2 Reconciliation\par}
+\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.24in}{\small Advisor: Andrea Vance\par}
+\par\vspace{0.40in}December 2, 2026\par
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small Hardware and full-system tests are still ahead.\par}
+\par\vspace{0.16in}{\small AI helped with wording, document checks and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+\textbf{Week 9 Schema and Technology Stack | November 11, 2026} Gavin Lamphier - Industrial Design; Liam Patel - Mechanical Engineering; Austin Heiss - Computer Science
+
+
+This document consolidates D1's call schema and stack with D2's interface refinements and the Senior Design prototype evidence. It is a current reconstruction, not a claim that a Week 9 submission or production database already existed. Austin owns software/\allowbreak{}data; Gavin checks resident/\allowbreak{}caregiver meaning and accessibility; Liam checks sensing/\allowbreak{}platform records. Their component reviews remain to be recorded.
+
+
+\hypertarget{schema-and-purpose}{}
+\section{Schema and purpose}
+
+The D1 relational model has four entities. Robot and Caregiver have a many-to-many relationship through Pairing; one Pairing owns zero or more CallAttempts. Each attempt belongs to exactly one robot/\allowbreak{}caregiver pair. Pairing is call eligibility, while current resident CALL/\allowbreak{}FOLLOW consent remains local and volatile. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D1_Detailed_Design.pdf}{D1 section 2 and entity diagram}.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Entity /\allowbreak{} field} & \textbf{Type} & \textbf{Key, nullability and rule} & \textbf{Purpose} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Entity /\allowbreak{} field} & \textbf{Type} & \textbf{Key, nullability and rule} & \textbf{Purpose} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Robot.\allowbreak{}robot\_\allowbreak{}id & Text & PK; 1-64 allowed ASCII ID characters & Enrolled robot identity \\ \addlinespace[3pt]
+Robot.\allowbreak{}last\_\allowbreak{}seen\_\allowbreak{}utc & UTC text or null & Latest accepted heartbeat; RFC 3339 & Display online age, not location \\ \addlinespace[3pt]
+Robot.\allowbreak{}last\_\allowbreak{}sequence & Integer or null & 0..2\textasciicircum{}63-1; increasing within authenticated session & Reject repeated/\allowbreak{}out-of-order heartbeats \\ \addlinespace[3pt]
+Caregiver.\allowbreak{}caregiver\_\allowbreak{}id & Text & PK; identity-provider subject & Account identity without local password \\ \addlinespace[3pt]
+Caregiver.\allowbreak{}display\_\allowbreak{}name & Text & 1-80 characters & Show named caller before acceptance \\ \addlinespace[3pt]
+Pairing.\allowbreak{}robot\_\allowbreak{}id & Text & Composite PK; FK to Robot & Associate account with robot \\ \addlinespace[3pt]
+Pairing.\allowbreak{}caregiver\_\allowbreak{}id & Text & Composite PK; FK to Caregiver & Associate robot with account \\ \addlinespace[3pt]
+Pairing.\allowbreak{}active & Boolean & True/\allowbreak{}false; inactive denies new call access & Revoke eligibility without erasing old calls \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}call\_\allowbreak{}id & UUID text & PK; canonical UUID & Identify one attempt \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}robot\_\allowbreak{}id & Text & Composite FK with caregiver\_\allowbreak{}id to Pairing & Preserve owner robot \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}caregiver\_\allowbreak{}id & Text & Composite FK with robot\_\allowbreak{}id to Pairing & Preserve owner account \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}request\_\allowbreak{}id & UUID text or null & Unique with caregiver\_\allowbreak{}id when supplied & Deduplicate retried start \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}status & Enum text & ringing, connected, declined, no\_\allowbreak{}answer, offline, ended, failed & Truthful communication outcome \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}created\_\allowbreak{}utc & UTC text & Required RFC 3339 & Attempt creation \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}accepted\_\allowbreak{}utc & UTC text or null & Null until resident acceptance & Distinguish acceptance from transport connection \\ \addlinespace[3pt]
+CallAttempt.\allowbreak{}ended\_\allowbreak{}utc & UTC text or null & Null until closure & Terminal outcome time \\*
+\end{longtable}
+\endgroup
+
+\hypertarget{integrity-and-lifecycle}{}
+\section{Integrity and lifecycle}
+
+Index calls on \texttt{(robot\_\allowbreak{}id, created\_\allowbreak{}utc)}; keep \texttt{(caregiver\_\allowbreak{}id, request\_\allowbreak{}id)} unique. A partial unique index on robot\_\allowbreak{}id for ringing/\allowbreak{}connected calls admits only one active attempt per robot. Start/\allowbreak{}end/\allowbreak{}outcome transitions are transactional. A repeated request returns the original result; a retry ID reused with different input is a conflict. Decline and other terminal outcomes never become connected after a delayed event. On restart, active attempts close as failed and the robot remains offline until a fresh authenticated session/\allowbreak{}heartbeat.
+
+
+Only the call service opens the SQLite file. Audio/\allowbreak{}video, access tokens, passwords, masks, medical information and resident trajectories do not belong in this schema. The proposed 30-day call history requires a tested purge and backup policy; an inactive pair is pruned only after dependent records are removed. Engineering configuration is a separate versioned local record, and seven-day diagnostic metadata is a separate bounded store. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Ethics_Statement.md}{Privacy inventory and deletion limits}.
+
+
+\hypertarget{consent-and-transient-contracts}{}
+\section{Consent and transient contracts}
+
+D2 Context binds boot UUID, call UUID, epoch and sequence. CallLease adds audio/\allowbreak{}video scopes, local expiry and environment revision; FOLLOW and target selection have a separate epoch. Sensor/\allowbreak{}frame buffers, masks, SDP/\allowbreak{}ICE and media remain bounded volatile data. No stored pairing, call record or model result restores permission after reboot/\allowbreak{}revoke. D1's optical-depth TrackRecord remains offline with motion\_\allowbreak{}authorized=false; D2 RobotTargetV2 requires a qualified producer in calibrated robot coordinates, which has not been established. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D2_Detailed_Design.pdf}{D2 section 2}.
+
+
+\hypertarget{technology-stack}{}
+\section{Technology stack}
+
+The table distinguishes \textbf{observed} local source, \textbf{reported} Space artifacts, \textbf{proposed} D1/\allowbreak{}D2 integrations and \textbf{research alternatives}. These categories prevent a prototype runtime version from becoming an invented production version. A version marked unpinned must be fixed in manifests/\allowbreak{}lockfiles before integration or release.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology /\allowbreak{} version evidence} & \textbf{Status and owner} & \textbf{Reason and boundary} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Layer} & \textbf{Technology /\allowbreak{} version evidence} & \textbf{Status and owner} & \textbf{Reason and boundary} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+Local call bench & Node; package 0.1.0; Node 23.7.0 in its README, engines >=22.5 & Observed local source; Austin & Native HTTP/\allowbreak{}SSE, crypto and optional node:sqlite; no npm dependencies declared. Loopback only. \\ \addlinespace[3pt]
+Browser media/\allowbreak{}UI & Native WebRTC, HTML/\allowbreak{}CSS/\allowbreak{}JavaScript; exact Chrome build unrecorded here & Observed source; Austin/\allowbreak{}Gavin & Generated test media on one Mac; physical camera/\allowbreak{}mic, LAN and remote deployment unqualified. \\ \addlinespace[3pt]
+One-shot reminders & Node 24.22.1 tested; native SQLite worker; extended package revision in Space & Reported separate artifact; Austin/\allowbreak{}Gavin & Exact-version resident approval, one future occurrence, explicit sharing and truthful self-report. Not a replacement for D1 call schema. \\ \addlinespace[3pt]
+Robot application & Python, version unpinned & Proposed D1/\allowbreak{}D2; Austin & Typed local adapters and consent/\allowbreak{}control contracts; keep blocking work outside control deadlines. \\ \addlinespace[3pt]
+Call API/\allowbreak{}signaling & FastAPI, Uvicorn, Pydantic; unpinned & Proposed D1; Austin & HTTP/\allowbreak{}WSS, strict validation and transactional outcome state machine. Not the current Node bench. \\ \addlinespace[3pt]
+Database & SQLite, product version unpinned & Proposed call service; Austin & Single-server relational constraints; compare PostgreSQL only if measured scale requires it. \\ \addlinespace[3pt]
+Identity & Keycloak + Authlib, unpinned & Proposed; Austin & OIDC/\allowbreak{}PKCE, issuer/\allowbreak{}audience/\allowbreak{}expiry/\allowbreak{}subject checks and scoped pairing. Fixture role labels are not this integration. \\ \addlinespace[3pt]
+Caregiver companion & Swift/\allowbreak{}SwiftUI, SDK versions unpinned & Proposed; Austin/\allowbreak{}Gavin & Native system sign-in, Keychain refresh storage, scalable text/\allowbreak{}VoiceOver. No complete mobile call validation. \\ \addlinespace[3pt]
+Baseline perception & PyTorch/\allowbreak{}TorchVision masks; NumPy optional; versions/\allowbreak{}weights unpinned & Offline experiments; Austin & Code license differs from weight/\allowbreak{}data rights. CPU timing does not establish onboard real-time performance. \\ \addlinespace[3pt]
+SAM tracking direction & SAM3 family; direct Meta sam-3.1 route documented in research; exact selected provider/\allowbreak{}version unpinned & Research/\allowbreak{}integration candidate; Austin & Selected masks are not identity, depth or movement authority. Upload retention and result freshness need route-specific checks. \\ \addlinespace[3pt]
+Simulation/\allowbreak{}reference & MuJoCo; Open Beni source/\allowbreak{}model/\allowbreak{}checkpoint references & Separate research artifacts; Austin/\allowbreak{}Liam & Reproduction and bounded experiments only; asset licenses and hashes must follow the exact artifact. No hardware release claim. \\ \addlinespace[3pt]
+Motion platform & Dedicated local controller over bounded USB serial; board/\allowbreak{}firmware unselected & Proposed D2; Liam/\allowbreak{}Austin & Local watchdog, sequence/\allowbreak{}boot/\allowbreak{}expiry checks, feedback and separately qualified caster/\allowbreak{}balancing profiles. \\ \addlinespace[3pt]
+Application compute & Existing computer for bench; Pi/\allowbreak{}Jetson/\allowbreak{}nearby-host comparisons & Alternatives, not purchase decisions & Choose from concurrent workload, encoding, thermal, mass and power measurements. \\ \addlinespace[3pt]
+Hosting/\allowbreak{}network & Ubuntu VM, HTTPS/\allowbreak{}WSS, optional relay; provider/\allowbreak{}build unselected & Proposed; Austin & Authenticated outbound robot signaling; no insecure fallback. Loopback ICE rewriting cannot be reused on a LAN. \\ \addlinespace[3pt]
+Middleware/\allowbreak{}inference runtimes & ROS 2, ONNX Runtime or MNN & Research alternatives only & Add only for a concrete integration need and measured compatibility. They are not adopted dependencies here. \\*
+\end{longtable}
+\endgroup
+
+\hypertarget{current-evidence-and-next-integration}{}
+\section{Current evidence and next integration}
+
+The inspected local call package is at \texttt{/Users/austinheiss/Documents/BeniResearch/stationary\_\allowbreak{}call\_\allowbreak{}20261109}. Its README and manifests identify eight generated-media calls, a native-module-only package and an imported fixture authority. The \href{https://chatgpt.com/space/page_b31b04e23e38819192c67c4f3e8c14a8}{Space integration record} separately reports the newer routine extension and its checks; that package was not represented as installed in this repository. Its call/\allowbreak{}routine authority, presence and durable routine records must not be silently merged into D1's call service model.
+
+
+Continue with one canonical authority and a narrow robot adapter; preserve behavior across a later framework port. Local Stop/\allowbreak{}Privacy, capture ownership and deadline checks remain onboard. Offboard inference returns observations/\allowbreak{}proposals bound to original capture IDs, not raw motor commands. Synchronous optional terminal-call journaling on the Node event loop is a recorded gap; changing frameworks alone does not resolve it. \href{https://chatgpt.com/space/page_7f00ad6b2bb08191b36b80c1efc7dbe6}{Runtime implementation research}.
+
+
+\hypertarget{cross-references-and-approval}{}
+\section{Cross references and approval}
+
+The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Ethics_Statement.md}{ethics statement}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/NOTICE.md}{NOTICE} and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Constraints_Essay.md}{constraints essay} use this same baseline. Austin confirms team ownership of the architecture/\allowbreak{}model/\allowbreak{}priorities/\allowbreak{}rationale. This consolidation selects no new architecture or hardware; owner review, deployed settings and individual signatures remain separate evidence.
+
+
+\textbf{December 2 reconciliation:} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{Current D0-D2} and \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Traceability_Matrix.md}{forward/reverse matrix} provide the current caster/\allowbreak{}mast component allocation. Earlier base alternatives are historical. Requirement and test IDs/\allowbreak{}thresholds remain unchanged.
+
+
+\hypertarget{week-9-requirement-to-test-traceability}{}
+\section{Week 9 requirement-to-test traceability}
+
+Reconciled with Requirements\_\allowbreak{}Document.\allowbreak{}md v1.2 and Technical\_\allowbreak{}Specification.\allowbreak{}md section 6. TC-001-TC-026 preserve that specification's reserved requirement order; TC-027-TC-054 add edge and complementary cases. See \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.md}{Test Plan} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.pdf}{PDF} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.tex}{LaTeX}. Every Must has at least three protocols. Prior D2 US/\allowbreak{}AC/\allowbreak{}D-NF IDs remain source links in the requirements document; this crosswalk uses the stable IDs. No result is implied.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Requirement ID} & \textbf{Priority} & \textbf{Metric} & \textbf{Test Case} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Requirement ID} & \textbf{Priority} & \textbf{Metric} & \textbf{Test Case} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+REQ-01 & Must & M01, M06 & TC-001, TC-011, TC-027, TC-028, TC-029 \\ \addlinespace[3pt]
+REQ-02 & Must & M04, M06 & TC-002, TC-008, TC-039, TC-043 \\ \addlinespace[3pt]
+REQ-03 & Must & M06, M11, M14 & TC-003, TC-025, TC-040, TC-051, TC-052 \\ \addlinespace[3pt]
+REQ-04 & Should & M03 & TC-004, TC-034, TC-035 \\ \addlinespace[3pt]
+REQ-05 & Must & M04, M05 & TC-005, TC-014, TC-037, TC-041 \\ \addlinespace[3pt]
+REQ-06 & Should & M01, M02 & TC-006, TC-027, TC-031, TC-032, TC-033 \\ \addlinespace[3pt]
+REQ-07 & Should & M08 & TC-007, TC-030, TC-048 \\ \addlinespace[3pt]
+REQ-08 & Should & M06, M07 & TC-008, TC-013, TC-024 \\ \addlinespace[3pt]
+REQ-09 & Must & M06, M07 & TC-009, TC-024, TC-038 \\ \addlinespace[3pt]
+REQ-10 & Could & M08, M09 & TC-010 \\ \addlinespace[3pt]
+NFR-01 & Should & M01 & TC-001, TC-011, TC-027, TC-030, TC-031 \\ \addlinespace[3pt]
+NFR-02 & Must & M08 & TC-012, TC-023, TC-042 \\ \addlinespace[3pt]
+NFR-03 & Should & M07 & TC-009, TC-013, TC-024 \\ \addlinespace[3pt]
+NFR-04 & Must & M04 & TC-005, TC-014, TC-036, TC-040 \\ \addlinespace[3pt]
+NFR-05 & Must & M05, M15 & TC-015, TC-036, TC-037, TC-041 \\ \addlinespace[3pt]
+NFR-06 & Must & M02, M06 & TC-002, TC-016, TC-032, TC-033, TC-042, TC-043 \\ \addlinespace[3pt]
+NFR-07 & Must & M06, M09 & TC-002, TC-008, TC-017, TC-039 \\ \addlinespace[3pt]
+NFR-08 & Could & M09 & TC-018, TC-048 \\ \addlinespace[3pt]
+NFR-09 & Should & M09, M10 & TC-017, TC-019, TC-039 \\ \addlinespace[3pt]
+NFR-10 & Could & M16 & TC-020 \\ \addlinespace[3pt]
+CON-01 & Constraint & M11, M12 & TC-021, TC-046, TC-047 \\ \addlinespace[3pt]
+CON-02 & Constraint & M06, M09, M14 & TC-002, TC-017, TC-022, TC-039 \\ \addlinespace[3pt]
+CON-03 & Constraint & M06, M08 & TC-012, TC-023, TC-040, TC-042 \\ \addlinespace[3pt]
+CON-04 & Constraint & M07 & TC-009, TC-013, TC-024 \\ \addlinespace[3pt]
+CON-05 & Constraint & M04, M11, M13, M14 & TC-003, TC-025, TC-036, TC-040, TC-044, TC-045, TC-049, TC-050, TC-051, TC-052 \\ \addlinespace[3pt]
+CON-06 & Constraint & M17 & TC-026, TC-053, TC-054 \\*
+\end{longtable}
+\endgroup
+
+\hypertarget{technical-specification-test-planning-log-mirror}{}
+\section{Technical specification test-planning log (mirror)}
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Version /\allowbreak{} date} & \textbf{Scope} & \textbf{Change} & \textbf{Review status} \\
+\midrule
+TP-1.0 /\allowbreak{} November 29, 2026 & Test register & Reconciled reserved TC-001-TC-026 and added TC-027-TC-054. Added M01-M17, trials/\allowbreak{}environment and dated Planning M1-M8 mapping. No requirement ID, priority or threshold is renumbered. Original technical-specification log records the same change. & Component/\allowbreak{}advisor review and execution pending. \\ \addlinespace[3pt]
+TP-1.1 /\allowbreak{} November 29, 2026 & Submission reconciliation & M07/\allowbreak{}TC-013 now use NFR-03 4/\allowbreak{}5 users per task within 30 s; reach stays 3/\allowbreak{}3. REQ-07 adds existing TC-030 retry coverage; no TC IDs change. Fixed environment/\allowbreak{}run records and current M1-M8 schedule are documented; peer exchange remains not yet exchanged, submitted without it by team decision. & Written plan updated; execution/\allowbreak{}physical qualification pending. \\*
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+\endgroup
+\end{document}

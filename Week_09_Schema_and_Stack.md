@@ -74,9 +74,11 @@ The [ethics statement](Ethics_Statement.md), [NOTICE](NOTICE.md) and [constraint
 
 <!-- pagebreak -->
 
+**December 2 reconciliation:** [Current D0-D2](Design_Diagrams/Final_Design_Baseline.md) and [forward/reverse matrix](docs/assignment10/Traceability_Matrix.md) provide the current caster/mast component allocation. Earlier base alternatives are historical. Requirement and test IDs/thresholds remain unchanged.
+
 ## Week 9 requirement-to-test traceability
 
-Reconciled with Requirements_Document.md v1.1 and Technical_Specification.md section 6. TC-001-TC-026 preserve that specification's reserved requirement order; TC-027-TC-054 add edge and complementary cases. See [Test Plan](Test_Plan.md) / [PDF](Test_Plan.pdf) / [LaTeX](Test_Plan.tex). Every Must has at least three protocols. Prior D2 US/AC/D-NF IDs remain source links in the requirements document; this crosswalk uses the stable IDs. No result is implied.
+Reconciled with Requirements_Document.md v1.2 and Technical_Specification.md section 6. TC-001-TC-026 preserve that specification's reserved requirement order; TC-027-TC-054 add edge and complementary cases. See [Test Plan](Test_Plan.md) / [PDF](Test_Plan.pdf) / [LaTeX](Test_Plan.tex). Every Must has at least three protocols. Prior D2 US/AC/D-NF IDs remain source links in the requirements document; this crosswalk uses the stable IDs. No result is implied.
 
 | Requirement ID | Priority | Metric | Test Case |
 | --- | --- | --- | --- |

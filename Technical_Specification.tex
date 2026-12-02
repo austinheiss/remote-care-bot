@@ -22,7 +22,7 @@
 {\Large Technical Specification\par}\vspace{0.12in}
 {\large Assignment 9\par}\vspace{0.8in}
 \begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
-\par\vspace{0.55in}November 29, 2026\par\vspace{0.12in}{\small Version 1.1\par}
+\par\vspace{0.55in}December 2, 2026\par\vspace{0.12in}{\small Version 1.2\par}
 \vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
 \par\vspace{0.16in}{\small AI assisted with consolidation and \LaTeX{} formatting.\par}
 \vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
@@ -45,19 +45,23 @@
 \midrule\endfoot\bottomrule\endlastfoot
 1.0 & November 29, 2026 & Consolidate D0-D2 interfaces, stack, constraints, and complete requirements traceability; separate proposed scope from baseline. & Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft \\ \addlinespace[2pt]
 TP-1.0 & November 29, 2026 & Reconcile Test Plan v1.0 TC-001-054; shared protocols cover each Must at least three times. M01-M17 and proposed schedule remain planning evidence, not results. & Austin Heiss coordinates; AI-assisted test-plan draft \\ \addlinespace[2pt]
-1.1 /\allowbreak{} TP-1.1 & November 29, 2026 & Align M07/\allowbreak{}TC-013 to NFR-03 4/\allowbreak{}5 per task within 30 s; retain REQ-09 reach 3/\allowbreak{}3. Add TC-030 retry coverage to REQ-07; IDs unchanged. Add fixed environment/\allowbreak{}run records, revised M1-M8 schedule and the explicit uncompleted peer-exchange exception. & Austin Heiss \\*
+1.1 /\allowbreak{} TP-1.1 & November 29, 2026 & Align M07/\allowbreak{}TC-013 to NFR-03 4/\allowbreak{}5 per task within 30 s; retain REQ-09 reach 3/\allowbreak{}3. Add TC-030 retry coverage to REQ-07; IDs unchanged. Add fixed environment/\allowbreak{}run records, revised M1-M8 schedule and the explicit uncompleted peer-exchange exception. & Austin Heiss \\ \addlinespace[2pt]
+1.2 /\allowbreak{} TP-1.2 & December 2, 2026 & Reconcile current caster/\allowbreak{}mast D0-D2, exact component names, consent policy and Assignment 10 traceability. IDs, priorities and acceptance thresholds unchanged; all tests Not Run. & Austin Heiss; AI-assisted consolidation \\*
 \end{longtable}
 \endgroup
 
-\textbf{Traced baseline:} \href{Requirements\_\allowbreak{}Document.pdf}{Requirements Document} \textbf{version 1.1, November 29, 2026}, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
+\textbf{Traced baseline:} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Requirements_Document.pdf}{Requirements Document} \textbf{version 1.2, December 2, 2026}, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
 
 
 \section{Architecture summary}
 
-The \href{Design\_\allowbreak{}Diagrams/D0\_\allowbreak{}High\_\allowbreak{}Level\_\allowbreak{}Design.pdf}{D0 block and data-flow diagrams} define a caregiver iOS app, call server, identity service, resident controls, robot call manager, media, selected-person tracking, motion control, and the custom physical platform. \href{Design\_\allowbreak{}Diagrams/D1\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D1} owns the call database and v1 API. \href{Design\_\allowbreak{}Diagrams/D2\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D2} adds explicit permission, capture, area, command, and fault contracts. Refer to those diagrams; this document does not duplicate them.
+\textbf{Current diagram authority:} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{Final D0-D2 baseline} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.pdf}{PDF}, version 1.2. It supersedes earlier base-selection alternatives and uses the same eight component names as this specification. \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Traceability_Matrix.md}{Full forward/reverse matrix}. Earlier detailed PDFs are retained as history, not competing platform choices.
 
 
-The proposed deployment has a foreground SwiftUI caregiver app; one HTTPS/\allowbreak{}WSS call service on an Ubuntu VM with SQLite opened only by that service; a Keycloak identity integration; robot-local application/\allowbreak{}perception and media adapters; and a dedicated local movement controller over USB serial. WebRTC carries encrypted audio/\allowbreak{}video directly or through an explicitly configured relay. The \href{Project-Description.md}{current hardware/implementation plan} selects two powered front wheels, rear caster, a 350 by 300 mm body and enclosed powered 7-inch display mast. Raising is stopped-only; raised driving is inhibited. Parts, host sizing, versions and relay remain unqualified or unpinned.
+The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D0_High_Level_Design.pdf}{D0 block and data-flow diagrams} define a caregiver iOS app, call server, identity service, resident controls, robot call manager, media, selected-person tracking, motion control, and the custom physical platform. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D1_Detailed_Design.pdf}{D1} owns the call database and v1 API. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D2_Detailed_Design.pdf}{D2} adds explicit permission, capture, area, command, and fault contracts. The current Final D0-D2 baseline reconciles those detailed contracts with the selected caster/\allowbreak{}mast profile; use it for current diagrams and component allocation.
+
+
+The proposed deployment has a foreground SwiftUI caregiver app; one HTTPS/\allowbreak{}WSS call service on an Ubuntu VM with SQLite opened only by that service; a Keycloak identity integration; robot-local application/\allowbreak{}perception and media adapters; and a dedicated local movement controller over USB serial. WebRTC carries encrypted audio/\allowbreak{}video directly or through an explicitly configured relay. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Project-Description.md}{current hardware/implementation plan} selects two powered front wheels, rear caster, a 350 by 300 mm body and enclosed powered 7-inch display mast. Raising is stopped-only; raised driving is inhibited. Parts, host sizing, versions and relay remain unqualified or unpinned.
 
 
 A signed-in, actively paired caregiver requests a call. The server sends a named invitation to the robot. Only the resident's acceptance creates a current local capture lease; the robot then binds that accepted context for authenticated media signaling. Confirmed media changes the durable call outcome to connected. Call metadata stays on the server; images, audio, masks, and signaling stay in bounded volatile buffers.
@@ -187,7 +191,7 @@ POST /\allowbreak{}v2/\allowbreak{}calls/\allowbreak{}\{call\}/\allowbreak{}bind
 
 \section{Technology stack}
 
-Inherited choices below require pinned manifests and review before deployment. \href{Week\_\allowbreak{}09\_\allowbreak{}Schema\_\allowbreak{}and\_\allowbreak{}Stack.md}{Week 9} and D1/\allowbreak{}D2 retain alternatives/\allowbreak{}provenance.
+Inherited choices below require pinned manifests and review before deployment. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Week_09_Schema_and_Stack.md}{Week 9} and D1/\allowbreak{}D2 retain alternatives/\allowbreak{}provenance.
 
 
 \begingroup
@@ -217,7 +221,7 @@ Hosting /\allowbreak{} fabrication & Proposed Ubuntu VM/\allowbreak{}optional re
 
 \section{Known constraints}
 
-This table restates every CON item from Requirements Document v1.1 and its implementation consequence. Constraints are binding even when their associated feature is deferred.
+This table restates every CON item from Requirements Document v1.2 and its implementation consequence. Constraints are binding even when their associated feature is deferred.
 
 
 \begingroup
@@ -251,14 +255,14 @@ CON-06 & Exact-asset provenance and applicable participant permission. Forces de
 \textbf{Privacy and data lifecycle.} Camera/\allowbreak{}microphone off requires both driver and gate confirmation; uncertain closure shows unknown. Stop-related independent depth/\allowbreak{}encoder feedback remains separate. The provisional 30-day call history, 7-day diagnostics and bounded log storage need an approved purge/\allowbreak{}backup policy. These proposals cannot justify retaining household media.
 
 
-\textbf{Outstanding integration.} The real depth component needs carrier/\allowbreak{}host, RGB synchronization and measured calibration. Selected identity continuity, independent clearance, physical capture gating, mast travel/\allowbreak{}control/\allowbreak{}feedback, final geometry, power/\allowbreak{}thermal behavior, and hosted authentication/\allowbreak{}relay are unresolved. Hardware and deployment versions are not fabricated here. The current \href{Planning/README.md}{implementation plan} and \href{Test\_\allowbreak{}Plan.md}{Test Plan v1.1} are available; the November 29 M1-M8 plan is the selected schedule baseline (Q-05); expanded advisor scope remains Q-06.
+\textbf{Outstanding integration.} The real depth component needs carrier/\allowbreak{}host, RGB synchronization and measured calibration. Selected identity continuity, independent clearance, physical capture gating, mast travel/\allowbreak{}control/\allowbreak{}feedback, final geometry, power/\allowbreak{}thermal behavior, and hosted authentication/\allowbreak{}relay are unresolved. Hardware and deployment versions are not fabricated here. The current \href{https://github.com/austinheiss/remote-care-bot/blob/main/Planning/README.md}{implementation plan} and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.md}{Test Plan v1.2} are available; the November 29 M1-M8 plan is the selected schedule baseline (Q-05); expanded advisor scope remains Q-06.
 
 
 \clearpage
 
 \section{Traceability matrix}
 
-All 26 Requirements v1.1 IDs appear once. \textbf{Designed} = specified; \textbf{In progress} = partial work; \textbf{Planned} = pending; none means verified. TC prefixes apply across slash-separated suffixes/\allowbreak{}ranges in the \href{Test\_\allowbreak{}Plan.md}{54-case plan}. Open implementation/\allowbreak{}vector gaps remain in section 5 and Requirements section 9.
+All 26 Requirements v1.1 IDs appear once. \textbf{Designed} = specified; \textbf{In progress} = partial work; \textbf{Planned} = pending; none means verified. TC prefixes apply across slash-separated suffixes/\allowbreak{}ranges in the \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.md}{54-case plan}. Open implementation/\allowbreak{}vector gaps remain in section 5 and Requirements section 9.
 
 
 \begingroup
@@ -268,38 +272,38 @@ All 26 Requirements v1.1 IDs appear once. \textbf{Designed} = specified; \textbf
 \renewcommand{\arraystretch}{1}
 \begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.1\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.23\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.35\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}@{}}
 \toprule
-\textbf{Req ID} & \textbf{Description} & \textbf{Design Component (D0/\allowbreak{}D1/\allowbreak{}D2)} & \textbf{Status} & \textbf{Test Case} \\
+\textbf{Req ID} & \textbf{Description} & \textbf{Design Component (current D2)} & \textbf{Status} & \textbf{Test Case} \\
 \midrule\endfirsthead
 \toprule
-\textbf{Req ID} & \textbf{Description} & \textbf{Design Component (D0/\allowbreak{}D1/\allowbreak{}D2)} & \textbf{Status} & \textbf{Test Case} \\
+\textbf{Req ID} & \textbf{Description} & \textbf{Design Component (current D2)} & \textbf{Status} & \textbf{Test Case} \\
 \midrule\endhead
 \midrule\endfoot\bottomrule\endlastfoot
-REQ-01 & Accept before capture & D2 I3/\allowbreak{}I5/\allowbreak{}I10; CallLease; Fig. 1 & In progress & TC-001/\allowbreak{}011/\allowbreak{}027-029 \\ \addlinespace[1pt]
-REQ-02 & End/\allowbreak{}Privacy revocation & D2 local authority; shared capture gate & In progress & TC-002/\allowbreak{}008/\allowbreak{}039/\allowbreak{}043 \\ \addlinespace[1pt]
-REQ-03 & Admit gated following only & D2 motion admission; Fig. 2 & Designed & TC-003/\allowbreak{}025/\allowbreak{}040/\allowbreak{}051-052 \\ \addlinespace[1pt]
-REQ-04 & Connected 5 m transition & D0 I7/\allowbreak{}I11/\allowbreak{}I12; D2 follower & Designed & TC-004/\allowbreak{}034-035 \\ \addlinespace[1pt]
-REQ-05 & Target-loss latch; no swap & D1 tracker; D2 selection epoch & In progress & TC-005/\allowbreak{}014/\allowbreak{}037/\allowbreak{}041 \\ \addlinespace[1pt]
-REQ-06 & Truthful call outcomes & D1 CallAttempt; D2 call server & In progress & TC-006/\allowbreak{}027/\allowbreak{}031-033 \\ \addlinespace[1pt]
-REQ-07 & One call; retry deduplication & D1 partial/\allowbreak{}unique indexes; I1 & Designed & TC-007/\allowbreak{}030/\allowbreak{}048 \\ \addlinespace[1pt]
-REQ-08 & Observed state and stale labels & D2 ResidentView; iOS CallStatus & Designed & TC-008/\allowbreak{}013/\allowbreak{}024 \\ \addlinespace[1pt]
-REQ-09 & Seated Stop/\allowbreak{}Privacy reach & D0 I4/\allowbreak{}I15; D2 control fixture & Designed & TC-009/\allowbreak{}024/\allowbreak{}038 \\ \addlinespace[1pt]
-REQ-10 & Bounded diagnostic retrieval & D2 Event; read/\allowbreak{}record methods & Designed & TC-010 \\ \addlinespace[1pt]
-NFR-01 & Two-second caller/\allowbreak{}outcome timing & D1 I1/\allowbreak{}I2; D2 notifications/\allowbreak{}media & Designed & TC-001/\allowbreak{}011/\allowbreak{}027/\allowbreak{}030-031 \\ \addlinespace[1pt]
-NFR-02 & Authenticated encrypted access & D0 I12-I14; D2 Principal/\allowbreak{}PKCE & Designed & TC-012/\allowbreak{}023/\allowbreak{}042 \\ \addlinespace[1pt]
-NFR-03 & 80\% task success; 30 s & D2 PR-04; ResidentView/\allowbreak{}iOS & Planned & TC-009/\allowbreak{}013/\allowbreak{}024 \\ \addlinespace[1pt]
-NFR-04 & Measured physical loss stop & D2 StopEnvelope; platform profile & Designed & TC-005/\allowbreak{}014/\allowbreak{}036/\allowbreak{}040 \\ \addlinespace[1pt]
-NFR-05 & Freshness and watchdog limits & D1 capture expiry; D2 I11 watchdog & In progress & TC-015/\allowbreak{}036-037/\allowbreak{}041 \\ \addlinespace[1pt]
-NFR-06 & No resume; five-second offline & D1 session/\allowbreak{}restart; D2 Context & In progress & TC-002/\allowbreak{}016/\allowbreak{}032-033/\allowbreak{}042-043 \\ \addlinespace[1pt]
-NFR-07 & No stored media or secrets & D1 metadata model; D2 buffers/\allowbreak{}logs & Designed & TC-002/\allowbreak{}008/\allowbreak{}017/\allowbreak{}039 \\ \addlinespace[1pt]
-NFR-08 & Bounded nonblocking logs & D2 256-entry queue; file rotation & Designed & TC-018/\allowbreak{}048 \\ \addlinespace[1pt]
-NFR-09 & Retention and backup purge & D2 Config/\allowbreak{}retention; D1 history & Planned & TC-017/\allowbreak{}019/\allowbreak{}039 \\ \addlinespace[1pt]
-NFR-10 & Bounded sensor/\allowbreak{}serial input & D1 I7/\allowbreak{}I9 limits; D2 I11 framing & Designed & TC-020 \\ \addlinespace[1pt]
-CON-01 & Full cost/\allowbreak{}power/\allowbreak{}repair allowance & D0 platform; D2 Config/\allowbreak{}manifest & Planned & TC-021/\allowbreak{}046-047 \\ \addlinespace[1pt]
-CON-02 & Resident authority and privacy & D0 consent; D2 I5/\allowbreak{}I8/\allowbreak{}I10 gate & Designed & TC-002/\allowbreak{}017/\allowbreak{}022/\allowbreak{}039 \\ \addlinespace[1pt]
-CON-03 & Secure deployment; local stop & D0 I4/\allowbreak{}I13/\allowbreak{}I14; D2 deployed profile & Designed & TC-012/\allowbreak{}023/\allowbreak{}040/\allowbreak{}042 \\ \addlinespace[1pt]
-CON-04 & Accessible resident interaction & D0 I15/\allowbreak{}I16; D2 PR-04 controls & Designed & TC-009/\allowbreak{}013/\allowbreak{}024 \\ \addlinespace[1pt]
-CON-05 & Qualified guarded indoor motion & D2 armArea/\allowbreak{}manifest; Fig. 2 & Designed & TC-003/\allowbreak{}025/\allowbreak{}036/\allowbreak{}040/\allowbreak{}044-045/\allowbreak{}049-052 \\ \addlinespace[1pt]
-CON-06 & Provenance and participant consent & D1 reuse choices; D2 qualification & Planned & TC-026/\allowbreak{}053-054 \\*
+REQ-01 & Accept before capture & Resident controls; Call manager; Audio/\allowbreak{}video calling & In progress & TC-001, TC-011, TC-027, TC-028, TC-029 \\ \addlinespace[1pt]
+REQ-02 & End/\allowbreak{}Privacy revocation & Call manager; Audio/\allowbreak{}video calling; Person tracking; Motion control & In progress & TC-002, TC-008, TC-039, TC-043 \\ \addlinespace[1pt]
+REQ-03 & Admit gated following only & Call manager; Motion control; Robot platform & Designed & TC-003, TC-025, TC-040, TC-051, TC-052 \\ \addlinespace[1pt]
+REQ-04 & Connected 5 m transition & Person tracking; Motion control; Audio/\allowbreak{}video calling & Designed & TC-004, TC-034, TC-035 \\ \addlinespace[1pt]
+REQ-05 & Target-loss latch; no swap & Person tracking; Motion control & In progress & TC-005, TC-014, TC-037, TC-041 \\ \addlinespace[1pt]
+REQ-06 & Truthful call outcomes & Call server; Call manager; Caregiver app & In progress & TC-006, TC-027, TC-031, TC-032, TC-033 \\ \addlinespace[1pt]
+REQ-07 & One call; retry deduplication & Call server; Caregiver app & Designed & TC-007, TC-030, TC-048 \\ \addlinespace[1pt]
+REQ-08 & Observed state and stale labels & Resident controls; Caregiver app; Audio/\allowbreak{}video calling & Designed & TC-008, TC-013, TC-024 \\ \addlinespace[1pt]
+REQ-09 & Seated Stop/\allowbreak{}Privacy reach & Resident controls; Robot platform & Designed & TC-009, TC-024, TC-038 \\ \addlinespace[1pt]
+REQ-10 & Bounded diagnostic retrieval & Call manager; Call server & Designed & TC-010 \\ \addlinespace[1pt]
+NFR-01 & Two-second caller/\allowbreak{}outcome timing & Call server; Call manager; Audio/\allowbreak{}video calling; Resident controls & Designed & TC-001, TC-011, TC-027, TC-030, TC-031 \\ \addlinespace[1pt]
+NFR-02 & Authenticated encrypted access & Call server; Caregiver app; Audio/\allowbreak{}video calling & Designed & TC-012, TC-023, TC-042 \\ \addlinespace[1pt]
+NFR-03 & 80\% task success; 30 s & Resident controls; Caregiver app & Planned & TC-009, TC-013, TC-024 \\ \addlinespace[1pt]
+NFR-04 & Measured physical loss stop & Motion control; Robot platform & Designed & TC-005, TC-014, TC-036, TC-040 \\ \addlinespace[1pt]
+NFR-05 & Freshness and watchdog limits & Person tracking; Motion control; Robot platform & In progress & TC-015, TC-036, TC-037, TC-041 \\ \addlinespace[1pt]
+NFR-06 & No resume; five-second offline & Call manager; Call server; Caregiver app & In progress & TC-002, TC-016, TC-032, TC-033, TC-042, TC-043 \\ \addlinespace[1pt]
+NFR-07 & No stored media or secrets & Audio/\allowbreak{}video calling; Person tracking; Call server & Designed & TC-002, TC-008, TC-017, TC-039 \\ \addlinespace[1pt]
+NFR-08 & Bounded nonblocking logs & Call manager; Call server & Designed & TC-018, TC-048 \\ \addlinespace[1pt]
+NFR-09 & Retention and backup purge & Call server; Call manager & Planned & TC-017, TC-019, TC-039 \\ \addlinespace[1pt]
+NFR-10 & Bounded sensor/\allowbreak{}serial input & Person tracking; Motion control; Audio/\allowbreak{}video calling & Designed & TC-020 \\ \addlinespace[1pt]
+CON-01 & Full cost/\allowbreak{}power/\allowbreak{}repair allowance & Robot platform; Call server & Planned & TC-021, TC-046, TC-047 \\ \addlinespace[1pt]
+CON-02 & Resident authority and privacy & Call manager; Audio/\allowbreak{}video calling; Person tracking & Designed & TC-002, TC-017, TC-022, TC-039 \\ \addlinespace[1pt]
+CON-03 & Secure deployment; local stop & Call server; Caregiver app; Motion control & Designed & TC-012, TC-023, TC-040, TC-042 \\ \addlinespace[1pt]
+CON-04 & Accessible resident interaction & Resident controls; Caregiver app; Robot platform & Designed & TC-009, TC-013, TC-024 \\ \addlinespace[1pt]
+CON-05 & Qualified guarded indoor motion & Robot platform; Motion control; Call manager & Designed & TC-003, TC-025, TC-036, TC-040, TC-044, TC-045, TC-049, TC-050, TC-051, TC-052 \\ \addlinespace[1pt]
+CON-06 & Provenance and participant consent & Robot platform; Call server; Person tracking; Resident controls & Planned & TC-026, TC-053, TC-054 \\*
 \end{longtable}
 \endgroup
 
@@ -307,7 +311,7 @@ CON-06 & Provenance and participant consent & D1 reuse choices; D2 qualification
 
 \section{Record of advisor review}
 
-\textbf{Recorded meeting:} November 9, 2026, 50 minutes on Microsoft Teams; Andrea Vance with Austin Heiss, Gavin Lamphier, and Liam Patel. The team walked through its presentation and discussed home-care needs. The \href{Presentation/Advisor\_\allowbreak{}Feedback.md}{meeting record and F1-F18 action log} is the evidence for this review; it is not approval of these November 29 documents.
+\textbf{Recorded meeting:} November 9, 2026, 50 minutes on Microsoft Teams; Andrea Vance with Austin Heiss, Gavin Lamphier, and Liam Patel. The team walked through its presentation and discussed home-care needs. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Advisor_Feedback.md}{meeting record and F1-F18 action log} is the evidence for this review; it is not approval of these November 29 documents.
 
 
 \begingroup

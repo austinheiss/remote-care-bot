@@ -1,0 +1,57 @@
+% Generated from docs/assignment10/Self_Assessment_Essays.md by tools/build_assignment_10.py.
+% Source Markdown SHA256: 25d9dd8e7a1c4e19449663231a0fc07db1b90e5700301d6c900f1e2173e7f596
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e,caption,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Public Self-Assessment Essay},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt,hypcap=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Public Self-Assessment Essay\par}\vspace{0.12in}
+{\large Assignment 10 - Austin Heiss\par}\par\vspace{0.14in}{\small Individual author: Austin Heiss\par}
+\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.24in}{\small Advisor: Andrea Vance\par}
+\par\vspace{0.40in}December 2, 2026\par
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small Hardware and full-system tests are still ahead.\par}
+\par\vspace{0.16in}{\small AI helped with wording, document checks and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+Assignment 10 | December 2, 2026 | Austin Heiss | Draft for my review
+
+
+\hypertarget{austin-heiss---software-and-integration}{}
+\section{Austin Heiss - software and integration}
+
+This semester, I got better at turning a broad idea into clear steps the robot has to follow. A working call by itself is only one part of the project. We also need to be clear about when the camera can turn on, when following is allowed, and what happens when someone presses Stop or Privacy. I learned to write those rules down and connect them to tests instead of assuming each part would handle them the same way.
+
+
+One decision I'm proud of is keeping call permission and following permission separate. The resident can take a call without agreeing to movement, stop following without ending a valid call, and use Privacy to stop all camera and microphone use. Something I'd do differently is keep one clear list of what we're building from the start. Some older slides and ethics notes included falls, reminders or caregiver-controlled capture while the requirements focused on resident-controlled calls and following. Keeping the scope and documents together would have saved cleanup later.
+
+
+The biggest question is still how the real robot will behave. We need to check the sensors, keep track of the right person, measure stopping, know the mast position and confirm that Privacy actually closes capture. I'd start with a stationary call on real devices, then check one hardware setup before trying the supervised 5 m route. The diagrams and simulations help us plan, but we still need those measurements.
+
+
+\hypertarget{other-disciplines}{}
+\section{Other disciplines}
+
+Gavin is in Industrial Design and Liam is in Mechanical Engineering. Neither is in this CS class, so this submission includes my own class notebook and assessment. Their team roles are still covered in the report.
+
+
+My private assessment is uploaded separately and stays out of Git. This public reflection has no peer scores. AI helped with wording and formatting, and I need to check that the reflection matches my experience before submitting it.
+
+\end{document}

@@ -11,12 +11,13 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCUMENTS = {
     "Requirements_Document": {
         "title": "Requirements Document",
-        "version": "1.1",
+        "version": "1.2",
         "tables": [
             ([.10, .17, .44, .29], 10.5),
             ([.20, .51, .29], 10.8),
@@ -29,7 +30,7 @@ DOCUMENTS = {
     },
     "Technical_Specification": {
         "title": "Technical Specification",
-        "version": "1.1",
+        "version": "1.2",
         "tables": [
             ([.10, .17, .44, .29], 10.5),
             ([.18, .30, .24, .28], 10),
@@ -58,7 +59,14 @@ def inline(value):
     for part in parts:
         link = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", part)
         if link:
-            output.append(r"\href{" + escape(link[2]) + "}{" + escape(link[1]) + "}")
+            target = link[2]
+            if not target.startswith(("https://", "http://", "mailto:")):
+                parts = urlsplit(target)
+                target = "https://github.com/austinheiss/remote-care-bot/blob/main/" + quote(unquote(parts.path), safe="/")
+                if parts.fragment:
+                    target += "#" + parts.fragment
+            target = target.replace("%", r"\%").replace("#", r"\#").replace("&", r"\&")
+            output.append(r"\href{" + target + "}{" + escape(link[1]) + "}")
         elif part.startswith("**") and part.endswith("**"):
             output.append(r"\textbf{" + escape(part[2:-2]) + "}")
         elif part.startswith("`") and part.endswith("`"):
@@ -170,6 +178,8 @@ def generate(name, config):
 \renewcommand{\baselinestretch}{1.04}\fontsize{11}{13}\selectfont
 \setlength{\parskip}{5pt plus 1pt}
 """.replace("TITLE", escape(title)).replace("Version 1.0", "Version " + config.get("version", "1.0"))
+    if config.get("version") == "1.2":
+        preamble = preamble.replace("November 29, 2026", "December 2, 2026")
     (ROOT / f"{name}.tex").write_text(preamble + "\n\n".join(body) + "\n\\end{document}\n")
 
 

@@ -22,7 +22,7 @@
 {\Large Requirements Document\par}\vspace{0.12in}
 {\large Assignment 9\par}\vspace{0.8in}
 \begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
-\par\vspace{0.55in}November 29, 2026\par\vspace{0.12in}{\small Version 1.1\par}
+\par\vspace{0.55in}December 2, 2026\par\vspace{0.12in}{\small Version 1.2\par}
 \vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
 \par\vspace{0.16in}{\small AI assisted with consolidation and \LaTeX{} formatting.\par}
 \vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
@@ -44,11 +44,12 @@
 \midrule\endhead
 \midrule\endfoot\bottomrule\endlastfoot
 1.0 & November 29, 2026 & Consolidate US-01-US-05 and D0-D2; record review/\allowbreak{}scope gaps; correct NFR-03 summaries without changing its statement. & Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft \\ \addlinespace[2pt]
-1.1 & November 29, 2026 & Align NFR-03 4/\allowbreak{}5/\allowbreak{}30 s and separate 3/\allowbreak{}3 reach; use revised M1-M8 schedule and record omitted peer exchange. IDs/\allowbreak{}scope unchanged. & Austin Heiss \\*
+1.1 & November 29, 2026 & Align NFR-03 4/\allowbreak{}5/\allowbreak{}30 s and separate 3/\allowbreak{}3 reach; use revised M1-M8 schedule and record omitted peer exchange. IDs/\allowbreak{}scope unchanged. & Austin Heiss \\ \addlinespace[2pt]
+1.2 /\allowbreak{} TP-1.2 & December 2, 2026 & Reconcile current caster/\allowbreak{}mast D0-D2, exact component names, consent policy and Assignment 10 traceability. IDs, priorities and acceptance thresholds unchanged; all tests Not Run. & Austin Heiss; AI-assisted consolidation \\*
 \end{longtable}
 \endgroup
 
-\textbf{Baseline.} Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion \href{Technical\_\allowbreak{}Specification.pdf}{Technical Specification} version 1.1 traces to this document version 1.1. Team review of this consolidation is pending.
+\textbf{Baseline.} Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion \href{https://github.com/austinheiss/remote-care-bot/blob/main/Technical_Specification.pdf}{Technical Specification} version 1.2 traces to this document version 1.2. Team review of this consolidation is pending.
 
 
 \textbf{ID policy.} REQ identifies a functional requirement, NFR a quality requirement, and CON an inherited constraint. IDs are permanent. A removed item remains in its table as \textbf{Withdrawn}, with its reason and version logged; its ID is never reassigned. A changed threshold or priority requires a change-log entry and a matching traceability update.
@@ -56,13 +57,16 @@
 
 \section{Purpose and scope}
 
+\textbf{Current diagram authority:} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{Final D0-D2 baseline} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.pdf}{PDF}, version 1.2. It supersedes earlier base-selection alternatives and uses the same eight component names as this specification. \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Traceability_Matrix.md}{Full forward/reverse matrix}. Earlier detailed PDFs are retained as history, not competing platform choices.
+
+
 The robot supports resident-controlled caregiver video calls and optional, explicitly requested following. The initial workload is one resident, paired caregiver and active call on a supervised 5 m dry-floor route. A stationary call is the first integration milestone; moving trials require separate qualification. The robot is a communication aid and makes no health or emergency-response judgment.
 
 
 The planning geometry is a 350 by 300 mm body, two powered front wheels, rear caster and enclosed powered 7-inch display mast. Raise only while stopped and inhibit raised driving. Parts and physical qualification remain open.
 
 
-Sources: \href{User\_\allowbreak{}Stories.md}{User stories}, \href{Design\_\allowbreak{}Diagrams/D0\_\allowbreak{}High\_\allowbreak{}Level\_\allowbreak{}Design.pdf}{D0}, \href{Design\_\allowbreak{}Diagrams/D1\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D1}, \href{Design\_\allowbreak{}Diagrams/D2\_\allowbreak{}Detailed\_\allowbreak{}Design.pdf}{D2}, and \href{Week\_\allowbreak{}09\_\allowbreak{}Schema\_\allowbreak{}and\_\allowbreak{}Stack.md}{Week 9}. Diagrams remain there. The \href{Planning/README.md}{implementation plan} and \href{Test\_\allowbreak{}Plan.md}{Test Plan v1.1} supply the selected November 29 M1-M8 schedule and cases. This revision does not claim to reproduce the original Week 8 sheet. Experiments remain supporting context, not requirement verification.
+Sources: \href{https://github.com/austinheiss/remote-care-bot/blob/main/User_Stories.md}{User stories}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D0_High_Level_Design.pdf}{D0}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D1_Detailed_Design.pdf}{D1}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D2_Detailed_Design.pdf}{D2}, and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Week_09_Schema_and_Stack.md}{Week 9}. Diagrams remain there. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Planning/README.md}{implementation plan} and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.md}{Test Plan v1.2} supply the selected November 29 M1-M8 schedule and cases. This revision does not claim to reproduce the original Week 8 sheet. Experiments remain supporting context, not requirement verification.
 
 
 \section{Stakeholders and user goals from Week 4}
@@ -111,7 +115,7 @@ This is the shared domain glossary for both documents. API field names and wire 
 Resident /\allowbreak{} seated resident & Person at home who controls calls and following; the seated-resident role emphasizes limited reach or use of a wheelchair. \\ \addlinespace[2pt]
 Family caregiver /\allowbreak{} caregiver & Remote family member eligible to request a call through an active pairing. Eligibility does not grant resident consent. \\ \addlinespace[2pt]
 Bystander & Visitor, partner, roommate, or other person who is not the selected resident target. \\ \addlinespace[2pt]
-Care professional & Proposed additional caller role in advisor feedback; outside version 1.1 pending a story and access-model revision. \\ \addlinespace[2pt]
+Care professional & Proposed additional caller role in advisor feedback; outside version 1.2 pending a story and access-model revision. \\ \addlinespace[2pt]
 Operator /\allowbreak{} maintainer & Operator: local person supervising the test area and held enable. Maintainer: account allowed to read diagnostic metadata, with no capture or movement authority. \\ \addlinespace[2pt]
 Advisor /\allowbreak{} component owner & Advisor: Andrea Vance, who reviews project direction. Component owner: team member responsible for the named design and its evidence. \\ \addlinespace[2pt]
 Call /\allowbreak{} call attempt & Call: accepted audio/\allowbreak{}video conversation. Attempt: one request and its communication outcome, including an unsuccessful request. \\ \addlinespace[2pt]
@@ -136,7 +140,7 @@ MoSCoW /\allowbreak{} verification & Must: release gate; Should: next priority; 
 
 \section{Functional requirements}
 
-Each row is independently checkable. A Should or Could feature may be deferred as a whole; if enabled, all applicable Must requirements and CON constraints still apply. Test IDs use the current \href{Test\_\allowbreak{}Plan.md}{Test Plan v1.1}, TC-001-054, all Not Run. Slash-separated suffixes and ranges retain the TC prefix throughout.
+Each row is independently checkable. A Should or Could feature may be deferred as a whole; if enabled, all applicable Must requirements and CON constraints still apply. Test IDs use the current \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.md}{Test Plan v1.2}, TC-001-054, all Not Run. Slash-separated suffixes and ranges retain the TC prefix throughout.
 
 
 \begingroup
@@ -210,13 +214,13 @@ NFR-10 & The system shall admit zero images above 2,073,600 pixels or either dim
 
 \item \textbf{Could (3 of 20).} REQ-10; NFR-08, NFR-10. These follow the core journey; input validation and local stopping still apply.
 
-\item \textbf{Won't for version 1.1.} Stairs, wet-floor/\allowbreak{}bathroom operation or bathroom camera exposure; remote driving; unattended or free-floor balancing; automatic target reacquisition; call recording; emergency response, medical diagnosis or fall detection; medication dispensing; arms and pet care; general voice assistant, reminders, calendars, smart locks, bathroom audio check-ins, and background incoming iOS calls. Advisor proposals remain recorded for a later reviewed version; they do not enter this release through implementation alone.
+\item \textbf{Won't for version 1.2.} Stairs, wet-floor/\allowbreak{}bathroom operation or bathroom camera exposure; remote driving; unattended or free-floor balancing; automatic target reacquisition; call recording; emergency response, medical diagnosis or fall detection; medication dispensing; arms and pet care; general voice assistant, reminders, calendars, smart locks, bathroom audio check-ins, and background incoming iOS calls. Advisor proposals remain recorded for a later reviewed version; they do not enter this release through implementation alone.
 
 \end{itemize}
 
 \section{Inherited constraints}
 
-CON-01 through CON-04 formalize the four themes in the \href{Assignment\_\allowbreak{}3/Constraints\_\allowbreak{}Essay.md}{Week 3 constraints essay}, currently reconstructed on November 29. The \href{Constraints\_\allowbreak{}Essay.md}{later constraints essay} and D2 supply the safety and provenance elaborations in CON-05 and CON-06. These are inherited restrictions, not a new budget or certification claim.
+CON-01 through CON-04 formalize the four themes in the \href{https://github.com/austinheiss/remote-care-bot/blob/main/Assignment_3/Constraints_Essay.md}{Week 3 constraints essay}, currently reconstructed on November 29. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Constraints_Essay.md}{later constraints essay} and D2 supply the safety and provenance elaborations in CON-05 and CON-06. These are inherited restrictions, not a new budget or certification claim.
 
 
 \begingroup
@@ -265,7 +269,7 @@ Q-01 & One resident, paired caregiver, and active call define the initial worklo
 Q-02 & Approve the complete hardware budget and monthly hosting/\allowbreak{}relay allowance; measure assembled power, thermal behavior, stability, and repair access. No price or runtime promise is available. & Liam; Austin for hosting & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
 Q-03 & Qualify RGB/\allowbreak{}depth, identity, clearance, capture-off, stopping and mast interlocks; resolve mast control/\allowbreak{}position feedback and approved drive-height limits before lift actuation. Offline masks and simulated stops do not close this item. & Austin and Liam & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
 Q-04 & Usability mismatch resolved in TP-1.1: NFR-03 is 4/\allowbreak{}5 per task within 30 s; REQ-09 reach remains 3/\allowbreak{}3. Approve the physical fixture, participant permissions and retention/\allowbreak{}backup policy before execution. & Gavin and Austin; advisor review & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
-Q-05 & Austin selected the November 29 M1-M8 implementation plan as the updated schedule baseline. Keep its task/\allowbreak{}milestone dates aligned with Test Plan v1.1; do not label it the recovered original Week 8 sheet. & Austin & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
+Q-05 & Austin selected the November 29 M1-M8 implementation plan as the updated schedule baseline. Keep its task/\allowbreak{}milestone dates aligned with Test Plan v1.2; do not label it the recovered original Week 8 sheet. & Austin & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
 Q-06 & Reconcile November 9 advisor proposals with the narrower D0-D2 baseline: reminders, fall detection, professional callers, voice/\allowbreak{}home control, and bathroom behavior need explicit scope decisions, stories, interfaces, and requirement versions. & All members with Andrea Vance & Nov 29 /\allowbreak{} Dec 2, 2026 \\ \addlinespace[2pt]
 Q-07 & Send both current drafts and their matrix for advisor review and record resulting edits. The assignment's October 27 advance-send target is past; no evidence shows these drafts were sent then. & Austin coordinates; all members attend & Nov 29 /\allowbreak{} next review, proposed Dec 2, 2026 \\*
 \end{longtable}
@@ -277,7 +281,7 @@ Q-07 & Send both current drafts and their matrix for advisor review and record r
 \textbf{Priority and evidence discipline.} No safety constraint becomes optional because the full moving journey is a Should. A deferred component remains disabled until its applicable Must requirements and CON items pass. The initial 0.05 m/\allowbreak{}s candidate cap can be reduced or rejected by the measured stopping envelope; 0.2 m/\allowbreak{}s is an absolute upper limit, not a tested speed.
 
 
-\textbf{Review provenance.} The \href{Presentation/Advisor\_\allowbreak{}Feedback.md}{advisor record} documents Andrea Vance's November 9, 2026 meeting with all three members. \href{Design\_\allowbreak{}Diagrams/Peer\_\allowbreak{}Review\_\allowbreak{}Notes.md}{Peer review notes} document Clare Hooper's October 26 feedback; this was peer review, not advisor approval. Technical Specification section 7 records how both informed this consolidation and which items remain open.
+\textbf{Review provenance.} The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Advisor_Feedback.md}{advisor record} documents Andrea Vance's November 9, 2026 meeting with all three members. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Peer_Review_Notes.md}{Peer review notes} document Clare Hooper's October 26 feedback; this was peer review, not advisor approval. Technical Specification section 7 records how both informed this consolidation and which items remain open.
 
 
 \textbf{Submission package.} Each member submits both PDFs with all three team names. Editable LaTeX and Markdown sources belong beside User\_\allowbreak{}Stories.md; README section 3 links the pair. AI assisted with consolidation and LaTeX formatting; requirement ownership and acceptance remain with the team.

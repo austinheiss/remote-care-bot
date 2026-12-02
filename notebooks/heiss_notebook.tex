@@ -1,0 +1,369 @@
+% Generated from notebooks/heiss_notebook.md by tools/build_assignment_10.py.
+% Source Markdown SHA256: b1307560de53103df886bfcfab2b5ce21c04ec91897b21538f6e7d08b0db868e
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e,caption,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Design Notebook},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt,hypcap=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Design Notebook\par}\vspace{0.12in}
+{\large Assignment 10 - Austin Heiss\par}\par\vspace{0.14in}{\small Individual author: Austin Heiss\par}
+\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.24in}{\small Advisor: Andrea Vance\par}
+\par\vspace{0.40in}December 2, 2026\par
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small Hardware and full-system tests are still ahead.\par}
+\par\vspace{0.16in}{\small AI helped with wording, document checks and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+Assignment 10 | In-Home Assistive Robot | December 2, 2026
+
+
+Team: Austin Heiss (Computer Science), Gavin Lamphier (Industrial Design), Liam Patel (Mechanical Engineering). Advisor: Andrea Vance.
+
+
+\hypertarget{about-these-entries}{}
+\section*{About these entries}
+
+I rebuilt these 14 entries on December 2 from the project files, commits and advisor notes. I confirmed \textbf{4 hours per week for Weeks 1-14}, for \textbf{56 hours} total. The hours come from my confirmation, not from counting time between commits. Some early-week details are missing. I also need to check the rough week/\allowbreak{}date order against the course calendar.
+
+
+Gavin and Liam are in different majors and are not in this class, so this is my individual class notebook. The 50-minute November 9 advisor meeting is included in the weekly hours and is not added again.
+
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-1---project-idea}{}
+\section*{Week 1 - Project idea}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} I don't have a dated record of the exact Week 1 work. The project notes describe a home robot for resident-controlled calls.
+
+
+\textbf{Decisions:} I don't have the original weekly decision notes. The current plan focuses on calls and requested following.
+
+
+\textbf{Blockers:} The original weekly notes and course-week dates are missing.
+
+
+\textbf{Evidence:} Current project description; I still need to review this week's details.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-2---who-the-robot-is-for}{}
+\section*{Week 2 - Who the robot is for}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} The stories list residents, caregivers, visitors and people using seated controls. The files don't show when we first discussed them.
+
+
+\textbf{Decisions:} I don't have a separate decision recorded for Week 2.
+
+
+\textbf{Blockers:} The original discussion notes and user feedback are missing.
+
+
+\textbf{Evidence:} User\_\allowbreak{}Stories.\allowbreak{}md; written later, so it does not prove this exact week.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-3---advisor-and-constraints}{}
+\section*{Week 3 - Advisor and constraints}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} Assignment\_\allowbreak{}3 has the advisor and cost/\allowbreak{}privacy/\allowbreak{}security/\allowbreak{}accessibility work. Those files were rebuilt on November 29, so I can't use that date as the original work date.
+
+
+\textbf{Decisions:} The final design gives the resident control and includes accessible inputs. The original decision date is not recorded.
+
+
+\textbf{Blockers:} My original Week 3 log is missing.
+
+
+\textbf{Evidence:} Assignment\_\allowbreak{}3/\allowbreak{}Constraints\_\allowbreak{}Essay.\allowbreak{}md; signed contract kept separately.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-4---user-stories}{}
+\section*{Week 4 - User stories}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} The five stories cover calls while moving, permission before capture, call outcomes, following the right person and seated controls. Their exact weekly timing is unclear.
+
+
+\textbf{Decisions:} Keep the US IDs tied to the same stories when we discuss new ideas.
+
+
+\textbf{Blockers:} The original Week 4 activity notes are missing; the hours are my later confirmation.
+
+
+\textbf{Evidence:} User\_\allowbreak{}Stories.\allowbreak{}md; the first available repository commit is October 18.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-5---main-system-design}{}
+\section*{Week 5 - Main system design}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} D0 shows the eight main parts and I1-I16 connections. It is dated October 2, but that alone doesn't show what I did in this course week.
+
+
+\textbf{Decisions:} Keep one place in charge of resident permission and separate call messages from live media.
+
+
+\textbf{Blockers:} The earlier design still needed owner review and a base choice.
+
+
+\textbf{Evidence:} Design\_\allowbreak{}Diagrams/\allowbreak{}D0\_\allowbreak{}High\_\allowbreak{}Level\_\allowbreak{}Design.\allowbreak{}pdf; the printed date is not a work log.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-6---data-and-connections}{}
+\section*{Week 6 - Data and connections}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} D1 covers call records, API connections and person tracking. It is dated October 8 and was committed later.
+
+
+\textbf{Decisions:} Save call metadata separately from live media and temporary permission.
+
+
+\textbf{Blockers:} We still needed real account access, sensors and calibration checks.
+
+
+\textbf{Evidence:} Design\_\allowbreak{}Diagrams/\allowbreak{}D1\_\allowbreak{}Detailed\_\allowbreak{}Design.\allowbreak{}pdf; its date does not measure work time.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-7---repository-and-stories}{}
+\section*{Week 7 - Repository and stories}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} The October 18 commit adds user stories and use cases under my account. I still need to check its exact course-week placement.
+
+
+\textbf{Decisions:} The resident chooses whether to accept a call and whether to follow.
+
+
+\textbf{Blockers:} We still needed hardware and user tests.
+
+
+\textbf{Evidence:} e120ac7 (2026-10-18).
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-8---getting-ready-for-design-review}{}
+\section*{Week 8 - Getting ready for design review}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} I don't have a separate dated record for this week. D0/\allowbreak{}D1 and the stories show the design we were working from.
+
+
+\textbf{Decisions:} No separate weekly decision is recorded.
+
+
+\textbf{Blockers:} Without the original notes, I can't confidently assign a specific task to this week.
+
+
+\textbf{Evidence:} D0/\allowbreak{}D1 and user stories; no separate weekly commit.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-9---peer-review}{}
+\section*{Week 9 - Peer review}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} Clare Hooper's October 26 review raised the low robot's visibility, bathroom safety/\allowbreak{}privacy and ease of use. I recorded that feedback in the November 11 notes.
+
+
+\textbf{Decisions:} Keep the robot out of bathrooms and also keep bathrooms out of the camera view. Make the controls easier to use.
+
+
+\textbf{Blockers:} Mockup, stopping, privacy and usability tests were still not done.
+
+
+\textbf{Evidence:} Design\_\allowbreak{}Diagrams/\allowbreak{}Peer\_\allowbreak{}Review\_\allowbreak{}Notes.\allowbreak{}md; review date October 26.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-10---design-update-and-ot-prep}{}
+\section*{Week 10 - Design update and OT prep}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} The November 8 commit updates the Assignment 5 design files. There are also OT interview questions; they show preparation, not a completed interview.
+
+
+\textbf{Decisions:} Focus the first build on a small task we can actually test.
+
+
+\textbf{Blockers:} Interview results and physical tests were not recorded.
+
+
+\textbf{Evidence:} e27bb2a (2026-11-08); Meeting\_\allowbreak{}Prep/\allowbreak{}OT\_\allowbreak{}Interview\_\allowbreak{}Guide.\allowbreak{}md.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-11---advisor-review-d1d2-and-ethics}{}
+\section*{Week 11 - Advisor review, D1/\allowbreak{}D2 and ethics}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} I attended the November 9, 50-minute advisor meeting with Gavin and Liam. November 10-12 commits add D1/\allowbreak{}D2, ethics, constraints and schema files. The meeting is included in this week's four hours.
+
+
+\textbf{Decisions:} Keep bigger advisor ideas separate from the current build. Make stopping, permission cancellation and old-message handling clear.
+
+
+\textbf{Blockers:} Sensors, hardware, review and scope decisions were still open. Later review also found conflicting privacy wording.
+
+
+\textbf{Evidence:} 28f1bd4, e697ba8, 6654750, 2601de2; Presentation/\allowbreak{}Advisor\_\allowbreak{}Feedback.\allowbreak{}md.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-12---presentation-prep}{}
+\section*{Week 12 - Presentation prep}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} The November 17-18 commits contain the slides, advisor notes, speaker notes, video link and run sheet. They show preparation, not a measured completed rehearsal.
+
+
+\textbf{Decisions:} Explain who owns each part and be clear about what the demo will show.
+
+
+\textbf{Blockers:} Rehearsal times and a review of the extra feature ideas were missing.
+
+
+\textbf{Evidence:} 16c4bbe, f5fb15d, eaabdbf; Presentation/\allowbreak{}Run\_\allowbreak{}Sheet.\allowbreak{}md.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-13---requirements-and-test-plan}{}
+\section*{Week 13 - Requirements and test plan}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} The November 29 commits bring together 26 requirements, the specification, 54 planned tests and the M1-M8 schedule.
+
+
+\textbf{Decisions:} Use 4/\allowbreak{}5 users per task within 30 seconds for NFR-03, keep reach separate at 3/\allowbreak{}3, and use the updated schedule.
+
+
+\textbf{Blockers:} All product tests were Not Run. The full budget, sensors and hardware checks were still open.
+
+
+\textbf{Evidence:} 15a2106, a3eec7c, c4832ad, 5d30023.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{week-14---final-report}{}
+\section*{Week 14 - Final report}
+
+\textbf{Reconstructed:} December 2, 2026. \textbf{Hours:} 4.0 (Austin-confirmed).
+
+
+\textbf{Work / available evidence:} The December 2 work brings together the ten-section report, current diagrams, traceability and this notebook. I confirmed four hours per week, the peer ratings, Gavin's CAD work and Liam's parts sourcing. We also found Andrea's signed project approval.
+
+
+\textbf{Decisions:} Use the caster/\allowbreak{}mast plan, keep the resident in control, fix the old privacy wording and label rebuilt notes. We have no expenses or donated items so far.
+
+
+\textbf{Blockers:} We still need to confirm whether the signed project approval meets the separate final-assessment requirement. Product tests are still pending, and I have asked to keep the GitHub push on hold.
+
+
+\textbf{Evidence:} Assignment 10 files; hours and current spending confirmed December 2, 2026.
+
+
+\end{minipage}\par\medskip
+
+\par\noindent\begin{minipage}{\linewidth}
+
+\hypertarget{total-hours-and-reflection}{}
+\section*{Total hours and reflection}
+
+\textbf{Total hours: 56.0 (14 weeks x 4.0 hours); 11.0 hours above the 45-hour requirement.}
+
+
+My main role has been software, calls, tracking, testing plans and project documents. The biggest lesson is to be clear about when the robot is allowed to act and how we'll check that it did the right thing. Next semester, we'll start with stationary calls on real devices, then measure the hardware's stopping and privacy behavior before trying supervised following. I still need to review the early-week details and course-week dates; rebuilding these entries does not make them notes written at the time.
+
+
+\end{minipage}\par\medskip
+\end{document}

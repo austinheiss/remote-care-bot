@@ -6,18 +6,21 @@
 | --- | --- | --- | --- |
 | 1.0 | November 29, 2026 | Consolidate US-01-US-05 and D0-D2; record review/scope gaps; correct NFR-03 summaries without changing its statement. | Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft |
 | 1.1 | November 29, 2026 | Align NFR-03 4/5/30 s and separate 3/3 reach; use revised M1-M8 schedule and record omitted peer exchange. IDs/scope unchanged. | Austin Heiss |
+| 1.2 / TP-1.2 | December 2, 2026 | Reconcile current caster/mast D0-D2, exact component names, consent policy and Assignment 10 traceability. IDs, priorities and acceptance thresholds unchanged; all tests Not Run. | Austin Heiss; AI-assisted consolidation |
 
-**Baseline.** Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion [Technical Specification](Technical_Specification.pdf) version 1.1 traces to this document version 1.1. Team review of this consolidation is pending.
+**Baseline.** Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion [Technical Specification](Technical_Specification.pdf) version 1.2 traces to this document version 1.2. Team review of this consolidation is pending.
 
 **ID policy.** REQ identifies a functional requirement, NFR a quality requirement, and CON an inherited constraint. IDs are permanent. A removed item remains in its table as **Withdrawn**, with its reason and version logged; its ID is never reassigned. A changed threshold or priority requires a change-log entry and a matching traceability update.
 
 ## 2. Purpose and scope
 
+**Current diagram authority:** [Final D0-D2 baseline](Design_Diagrams/Final_Design_Baseline.md) / [PDF](Design_Diagrams/Final_Design_Baseline.pdf), version 1.2. It supersedes earlier base-selection alternatives and uses the same eight component names as this specification. [Full forward/reverse matrix](docs/assignment10/Traceability_Matrix.md). Earlier detailed PDFs are retained as history, not competing platform choices.
+
 The robot supports resident-controlled caregiver video calls and optional, explicitly requested following. The initial workload is one resident, paired caregiver and active call on a supervised 5 m dry-floor route. A stationary call is the first integration milestone; moving trials require separate qualification. The robot is a communication aid and makes no health or emergency-response judgment.
 
 The planning geometry is a 350 by 300 mm body, two powered front wheels, rear caster and enclosed powered 7-inch display mast. Raise only while stopped and inhibit raised driving. Parts and physical qualification remain open.
 
-Sources: [User stories](User_Stories.md), [D0](Design_Diagrams/D0_High_Level_Design.pdf), [D1](Design_Diagrams/D1_Detailed_Design.pdf), [D2](Design_Diagrams/D2_Detailed_Design.pdf), and [Week 9](Week_09_Schema_and_Stack.md). Diagrams remain there. The [implementation plan](Planning/README.md) and [Test Plan v1.1](Test_Plan.md) supply the selected November 29 M1-M8 schedule and cases. This revision does not claim to reproduce the original Week 8 sheet. Experiments remain supporting context, not requirement verification.
+Sources: [User stories](User_Stories.md), [D0](Design_Diagrams/D0_High_Level_Design.pdf), [D1](Design_Diagrams/D1_Detailed_Design.pdf), [D2](Design_Diagrams/D2_Detailed_Design.pdf), and [Week 9](Week_09_Schema_and_Stack.md). Diagrams remain there. The [implementation plan](Planning/README.md) and [Test Plan v1.2](Test_Plan.md) supply the selected November 29 M1-M8 schedule and cases. This revision does not claim to reproduce the original Week 8 sheet. Experiments remain supporting context, not requirement verification.
 
 ## 3. Stakeholders and user goals from Week 4
 
@@ -40,7 +43,7 @@ This is the shared domain glossary for both documents. API field names and wire 
 | Resident / seated resident | Person at home who controls calls and following; the seated-resident role emphasizes limited reach or use of a wheelchair. |
 | Family caregiver / caregiver | Remote family member eligible to request a call through an active pairing. Eligibility does not grant resident consent. |
 | Bystander | Visitor, partner, roommate, or other person who is not the selected resident target. |
-| Care professional | Proposed additional caller role in advisor feedback; outside version 1.1 pending a story and access-model revision. |
+| Care professional | Proposed additional caller role in advisor feedback; outside version 1.2 pending a story and access-model revision. |
 | Operator / maintainer | Operator: local person supervising the test area and held enable. Maintainer: account allowed to read diagnostic metadata, with no capture or movement authority. |
 | Advisor / component owner | Advisor: Andrea Vance, who reviews project direction. Component owner: team member responsible for the named design and its evidence. |
 | Call / call attempt | Call: accepted audio/video conversation. Attempt: one request and its communication outcome, including an unsuccessful request. |
@@ -63,7 +66,7 @@ This is the shared domain glossary for both documents. API field names and wire 
 
 ## 5. Functional requirements
 
-Each row is independently checkable. A Should or Could feature may be deferred as a whole; if enabled, all applicable Must requirements and CON constraints still apply. Test IDs use the current [Test Plan v1.1](Test_Plan.md), TC-001-054, all Not Run. Slash-separated suffixes and ranges retain the TC prefix throughout.
+Each row is independently checkable. A Should or Could feature may be deferred as a whole; if enabled, all applicable Must requirements and CON constraints still apply. Test IDs use the current [Test Plan v1.2](Test_Plan.md), TC-001-054, all Not Run. Slash-separated suffixes and ranges retain the TC prefix throughout.
 
 | ID | Requirement statement | MoSCoW | Source story | Verification method |
 | --- | --- | --- | --- | --- |
@@ -104,7 +107,7 @@ Timing is measured across the complete path with simultaneous calling and applic
 - **Must (10 of 20, 50%).** REQ-01, REQ-02, REQ-03, REQ-05, REQ-09; NFR-02, NFR-04, NFR-05, NFR-06, NFR-07. These gate resident authority, access, and enabled movement. The first milestone can remain stationary.
 - **Should (7 of 20).** REQ-04, REQ-06, REQ-07, REQ-08; NFR-01, NFR-03, NFR-09. These complete the route, call feedback, performance, usability, and approved data lifecycle.
 - **Could (3 of 20).** REQ-10; NFR-08, NFR-10. These follow the core journey; input validation and local stopping still apply.
-- **Won't for version 1.1.** Stairs, wet-floor/bathroom operation or bathroom camera exposure; remote driving; unattended or free-floor balancing; automatic target reacquisition; call recording; emergency response, medical diagnosis or fall detection; medication dispensing; arms and pet care; general voice assistant, reminders, calendars, smart locks, bathroom audio check-ins, and background incoming iOS calls. Advisor proposals remain recorded for a later reviewed version; they do not enter this release through implementation alone.
+- **Won't for version 1.2.** Stairs, wet-floor/bathroom operation or bathroom camera exposure; remote driving; unattended or free-floor balancing; automatic target reacquisition; call recording; emergency response, medical diagnosis or fall detection; medication dispensing; arms and pet care; general voice assistant, reminders, calendars, smart locks, bathroom audio check-ins, and background incoming iOS calls. Advisor proposals remain recorded for a later reviewed version; they do not enter this release through implementation alone.
 
 ## 8. Inherited constraints
 
@@ -131,7 +134,7 @@ All dates below are current proposed review targets, not evidence that an earlie
 | Q-02 | Approve the complete hardware budget and monthly hosting/relay allowance; measure assembled power, thermal behavior, stability, and repair access. No price or runtime promise is available. | Liam; Austin for hosting | Nov 29 / Dec 2, 2026 |
 | Q-03 | Qualify RGB/depth, identity, clearance, capture-off, stopping and mast interlocks; resolve mast control/position feedback and approved drive-height limits before lift actuation. Offline masks and simulated stops do not close this item. | Austin and Liam | Nov 29 / Dec 2, 2026 |
 | Q-04 | Usability mismatch resolved in TP-1.1: NFR-03 is 4/5 per task within 30 s; REQ-09 reach remains 3/3. Approve the physical fixture, participant permissions and retention/backup policy before execution. | Gavin and Austin; advisor review | Nov 29 / Dec 2, 2026 |
-| Q-05 | Austin selected the November 29 M1-M8 implementation plan as the updated schedule baseline. Keep its task/milestone dates aligned with Test Plan v1.1; do not label it the recovered original Week 8 sheet. | Austin | Nov 29 / Dec 2, 2026 |
+| Q-05 | Austin selected the November 29 M1-M8 implementation plan as the updated schedule baseline. Keep its task/milestone dates aligned with Test Plan v1.2; do not label it the recovered original Week 8 sheet. | Austin | Nov 29 / Dec 2, 2026 |
 | Q-06 | Reconcile November 9 advisor proposals with the narrower D0-D2 baseline: reminders, fall detection, professional callers, voice/home control, and bathroom behavior need explicit scope decisions, stories, interfaces, and requirement versions. | All members with Andrea Vance | Nov 29 / Dec 2, 2026 |
 | Q-07 | Send both current drafts and their matrix for advisor review and record resulting edits. The assignment's October 27 advance-send target is past; no evidence shows these drafts were sent then. | Austin coordinates; all members attend | Nov 29 / next review, proposed Dec 2, 2026 |
 

@@ -1,6 +1,6 @@
 # In-Home Assistive Robot: Verification and Validation Test Plan
 
-**Version 1.1 | November 29, 2026 | Submission copy; execution not started**
+**Version 1.2 | December 2, 2026 | Submission copy; execution not started**
 
 Gavin Lamphier - Industrial Design; Liam Patel - Mechanical Engineering; Austin Heiss - Computer Science.
 
@@ -8,7 +8,9 @@ AI assisted with drafting and LaTeX formatting.
 
 ## 1. What is being tested this cycle
 
-Baseline: Requirements Document v1.1 and Technical Specification section 6, backed by User Stories and D0-D2. The 10 Must requirements and core Should journeys REQ-04/06/07 are major; each has at least three cases. Constraints remain binding. Supporting Should/Could cases do not relax a Must. This plan covers one paired caregiver, one consenting resident, foreground video calling and requested following on one supervised dry floor. Austin Heiss coordinates QA/software; Gavin Lamphier owns interaction and acceptance; Liam Patel owns platform, fixtures and mechanical cases. All 54 cases are Not Run; execution and component sign-off take place during the scheduled build.
+**TP-1.2 reconciliation:** Current diagrams are [Final D0-D2](Design_Diagrams/Final_Design_Baseline.md); the [complete forward/reverse matrix](docs/assignment10/Traceability_Matrix.md) allocates all 26 requirements and all 54 tests to the same eight component names. Test procedures and acceptance thresholds are unchanged. Every case remains Not Run.
+
+Baseline: Requirements Document v1.2 and Technical Specification section 6, backed by User Stories and D0-D2. The 10 Must requirements and core Should journeys REQ-04/06/07 are major; each has at least three cases. Constraints remain binding. Supporting Should/Could cases do not relax a Must. This plan covers one paired caregiver, one consenting resident, foreground video calling and requested following on one supervised dry floor. Austin Heiss coordinates QA/software; Gavin Lamphier owns interaction and acceptance; Liam Patel owns platform, fixtures and mechanical cases. All 54 cases are Not Run; execution and component sign-off take place during the scheduled build.
 
 | Requirement IDs / component | In-scope checks |
 | --- | --- |

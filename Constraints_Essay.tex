@@ -1,0 +1,120 @@
+% Generated from Constraints_Essay.md by tools/build_assignment_10.py.
+% Source Markdown SHA256: e3dee1d577a534a0de2fb38f3730905aa0b058544b9fdea021765ed7318797de
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e,caption,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Design Constraints and ABET Concerns},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt,hypcap=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Design Constraints and ABET Concerns\par}\vspace{0.12in}
+{\large Assignment 7 - December 2 Reconciliation\par}
+\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.24in}{\small Advisor: Andrea Vance\par}
+\par\vspace{0.40in}December 2, 2026\par
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small Hardware and full-system tests are still ahead.\par}
+\par\vspace{0.16in}{\small AI helped with wording, document checks and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+\textbf{Design Constraints and ABET Concerns | Assignment \#7 | November 11, 2026} Gavin Lamphier - Industrial Design; Liam Patel - Mechanical Engineering; Austin Heiss - Computer Science
+
+
+This essay records the current project position for the Fall presentation and Final Design Report section 5. It is reconstructed now from the team's D0-D2 design and Senior Design research, rather than backdated as an earlier submission. The four named concerns in the ethics assignment are retained exactly; Economic, Environmental and Sustainability, Health and Safety, and Social and Political complete the eight-area working outline. The original Assignment \#7 heading/\allowbreak{}rubric text was not supplied, so its exact labels still need comparison.
+
+
+Our initial assessed design is a resident-controlled call with optional, explicitly requested following on one supervised indoor route. The resident can decline or end a call and independently stop following. The November 9 direction excludes robot arms. A passive carrier, adjustable display, reminders and home controls remain separate investigations; the stationary reminder prototype is evidence of software work, not approval to expand the mobile requirement baseline. \href{https://chatgpt.com/space/page_1fb1e8ba871081918852073408726806}{Senior Design overview}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D2_Detailed_Design.pdf}{D2}.
+
+
+\textbf{December 2, 2026 reconciliation:} The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{current D0-D2 baseline} and Requirements v1.2 govern current scope, caster/\allowbreak{}mast selection and consent. The eight concern areas below are preserved. No completed physical test, new signature or approval is inferred.
+
+
+\hypertarget{economic}{}
+\section{Economic}
+
+The relevant cost is a maintainable complete system, including controls, sensing, protective power hardware, fabrication, recurring services and repair. A low motor or board price does not establish that the robot is affordable. The earlier parts research compared an articulated Beni-style platform with a statically supported two-drive-wheel/\allowbreak{}caster alternative. The articulated option carries additional drive, balancing, power and impact-validation work; the simpler alternative gives up stairs and Beni-like agility. The current planning choice is the two-drive-wheel/\allowbreak{}caster base with an enclosed display mast; the balancing option remains historical comparison. The selected bill of materials is still open. No approved final budget or purchasing decision is recorded.
+
+
+For the first demonstration, an existing computer and fixed screen can reduce new purchases while the team measures the actual call/\allowbreak{}perception load. Nearby or hosted inference adds network dependence and operating costs, so it cannot replace local Stop/\allowbreak{}Privacy or the control watchdog. Compare a complete, quoted configuration with available funds and a separately stated contingency. Include API/\allowbreak{}relay traffic and replacement parts before claiming that a particular architecture saves money. \href{https://chatgpt.com/space/page_1c8ef7a27a9c819191665c88417497bf}{Parts and cost study}, \href{https://chatgpt.com/space/page_8492fea412c88191896bbdbe7c139adb}{compute comparison}.
+
+
+\hypertarget{environmental-and-sustainability}{}
+\section{Environmental and Sustainability}
+
+Compute, screen, continuous balancing and any offboard inference consume energy even when the robot is not traveling. Their combined battery-side load, thermal behavior and useful runtime remain to be measured on an assembled configuration. The team therefore cannot infer runtime from a processor power rating or battery watt-hours alone. A fixed, supported platform and a smaller measured compute workload are comparison cases, not assumed equivalent replacements for the mobility concept.
+
+
+Liam's custom platform should provide service access to the battery, wiring, display and wearing parts so a failed module does not require discarding the whole robot. Parts selection must account for compatible charging/\allowbreak{}protection, connector strain relief, material use and eventual battery/\allowbreak{}electronics disposal. Reusing an existing computer and testing fit with reversible mockups can reduce waste before fabrication. These are implementation criteria; no lifecycle assessment, recycling arrangement or measured energy saving has been completed.
+
+
+\hypertarget{health-and-safety}{}
+\section{Health and Safety}
+
+The robot can obstruct a doorway, trip a person, contact a foot or mobility aid, tip when touched, or fail to stop after losing its target. A powered balancing base may fall if torque is simply removed. The earlier D2 separates a controlled stop, maintained stabilization and fault isolation in a support fixture. The current caster profile requires its own rolling/\allowbreak{}braking qualification and stowed-mast driving gate; balancing is excluded from this build. Neither profile inherits the other's evidence. Bathrooms, wet floors and stairs remain outside the initial route and camera view.
+
+
+Motion defaults disabled until the actual geometry, feedback, independent clearance, guards and stopping envelope are qualified. The 0.2 m/\allowbreak{}s absolute cap is a design limit, not demonstrated safe operation. A candidate lower cap must satisfy the measured loss-to-braking envelope; command zeroing is separate from settling within 25 mm and below 5 mm/\allowbreak{}s for one second within ten seconds. Simulation and a passing media demo do not establish these physical results. Liam owns physical evidence with Austin's controller/\allowbreak{}adapters; Gavin checks visibility, parking, reach and usable local controls. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D2_Detailed_Design.pdf}{D2 motion/platform and PR-01-PR-03}.
+
+
+\hypertarget{ethical}{}
+\section{Ethical}
+
+A caregiver's convenience does not override the resident's control over observation or movement. The concrete boundary is separate CALL and FOLLOW permission, a named incoming caller, explicit acceptance, a selected person, reachable Stop/\allowbreak{}Privacy, and no automatic resumption after revocation or reconnect. Full Privacy also closes tracking capture; stopping only the outgoing call stream would leave an unjustified camera consumer. A visitor must not become the replacement target after an occlusion.
+
+
+These choices apply ACM 1.2/\allowbreak{}1.6 through harm prevention and task-limited collection, and NSPE's public-welfare principle through withholding unqualified movement. Unanswered calls and reminder responses remain communication/\allowbreak{}self-report outcomes. Help research distinguishes a request, delivery, acknowledgment and actual assistance without promising emergency response. Supported decision-making or substitute consent needs separate review; a caregiver account cannot establish that authority. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Ethics_Statement.md}{Ethics statement}, \href{https://chatgpt.com/space/page_7cd1dec9321881918733da8707d66e77}{help/privacy research}.
+
+
+\hypertarget{legal}{}
+\section{Legal}
+
+The team has selected MIT for team-owned source code. This does not relicense third-party code, model weights, datasets, fonts, SDKs or provider services. The dependency/\allowbreak{}asset inventory and NOTICE identify base licenses and open provenance. An unidentified public video or model checkpoint cannot be described as cleared for redistribution. The self-hosted SAM materials use custom terms, while a hosted SAM request is governed by separate service terms; neither should be labeled MIT because the surrounding application is MIT.
+
+
+Obtain applicable university/\allowbreak{}recruitment permissions and accessible informed consent before participant work. Keep household recordings, diagnosis, real contacts and medication details out of synthetic bench tasks. No medical, accessibility, privacy-law or product certification is claimed. Any later deployment needs review of its actual users, location, processing and intended claims. \href{https://github.com/austinheiss/remote-care-bot/blob/main/LICENSE}{MIT license}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Ethics_Statement.md}{licensing and attribution}, \href{https://chatgpt.com/space/page_962b1f1841b88191997cd128dee77cee}{usability protocol}.
+
+
+\hypertarget{security}{}
+\section{Security}
+
+The loopback Node call bench uses trusted fixture roles, not authenticated remote caregivers. Host/\allowbreak{}Origin checks, body bounds and browser policy help constrain that bench but do not turn it into the proposed deployed design. The production contract requires OIDC/\allowbreak{}PKCE, scoped caregiver/\allowbreak{}robot identities, active pairing, HTTPS/\allowbreak{}WSS, encrypted media and secrets outside source control. Neither a bearer token nor a maintainer role grants resident capture or movement consent.
+
+
+The repository-history audit searches local refs and reflogs and reports no unresolved secret candidates within its stated limits. It is separate from endpoint, revocation, TLS and stored-data testing. Token lifetime, rate limits, backup/\allowbreak{}deletion mechanisms and deployed key provisioning remain unverified and must be resolved before real-user deployment. Offboard results keep their original local capture identity and expiry; an open stream or a new remote timestamp cannot renew stale observation authority. \href{https://github.com/austinheiss/remote-care-bot/blob/main/evidence/Security_Audit_2026-11-11.json}{Security evidence}, \href{https://chatgpt.com/space/page_7f00ad6b2bb08191b36b80c1efc7dbe6}{runtime research}.
+
+
+\hypertarget{diversity-and-cultural}{}
+\section{Diversity and Cultural}
+
+The resident must be able to choose an input and understand what the robot is doing without owning a smartphone or recalling a voice phrase. D2 specifies plainly labeled controls, scalable text, non-color-only status, VoiceOver support for the caregiver app, and a reachable alternative Stop/\allowbreak{}Privacy input when the low display is inaccessible. A pixel target-size criterion does not establish safe reach, force or physical visibility.
+
+
+The usability kit asks about usual aids, text size, language, hearing/\allowbreak{}vision, reach, breaks and a chosen supporter. Record assistance separately; the caregiver should not answer for the resident. A small formative cohort cannot establish universal usability. Later voice/\allowbreak{}help work must test accents, speech impairment, quiet speech, multiple speakers and television. Evaluate tracking across bodies, clothing, mobility aids and lighting; one successful mask cannot establish equal performance. \href{https://chatgpt.com/space/page_962b1f1841b88191997cd128dee77cee}{Usability kit}.
+
+
+\hypertarget{social-and-political}{}
+\section{Social and Political}
+
+The product must offer enough benefit over a fixed phone/\allowbreak{}tablet or accessible call control to justify introducing a moving device, maintenance and household observation. The intended audience is not defined solely by age or disability; the first resident, task and home arrangement still need validation. The research compares a mobile call with fixed alternatives and keeps remote contact from becoming a substitute for promised human assistance.
+
+
+An account owner's agreement does not cover every visitor, partner or paid helper. Demonstrations need visible capture status, prior agreement and a route protecting private spaces. Internet access, device cost, language and caregiver availability also affect access. Show offline/\allowbreak{}unavailable explicitly; do not imply continued assistance or monitoring without the required service/\allowbreak{}operator.
+
+
+\textbf{Consistency and authorship.} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Ethics_Statement.md}{Ethics\_\allowbreak{}Statement.\allowbreak{}md} expands the same four named concerns; \href{https://github.com/austinheiss/remote-care-bot/blob/main/Week_09_Schema_and_Stack.md}{Week 9} preserves the schema/\allowbreak{}stack baseline. Austin confirms team ownership of architecture/\allowbreak{}model/\allowbreak{}priorities/\allowbreak{}rationale. AI assistance is disclosed; member analysis review and individual signatures remain pending.
+
+\end{document}

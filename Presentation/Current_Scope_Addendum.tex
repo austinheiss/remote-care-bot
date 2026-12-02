@@ -1,0 +1,48 @@
+% Generated from Presentation/Current_Scope_Addendum.md by tools/build_assignment_10.py.
+% Source Markdown SHA256: 3766ab1d94c563985fbf73b689a81cfc8185fe30b832d1fda179e96d940d53c5
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e,caption,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Presentation Scope Addendum},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt,hypcap=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Presentation Scope Addendum\par}\vspace{0.12in}
+{\large Assignment 10\par}
+\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.24in}{\small Advisor: Andrea Vance\par}
+\par\vspace{0.40in}December 2, 2026\par
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small Hardware and full-system tests are still ahead.\par}
+\par\vspace{0.16in}{\small AI helped with wording, document checks and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+December 2, 2026 | Read with the November 18 slides
+
+
+The fall slides and advisor notes show the ideas we discussed. The current build is smaller: a resident-controlled video call and separately requested following on one supervised dry-floor route. The plan uses a caster base and enclosed screen mast. The mast only rises while stopped, and driving needs it stowed. Movement has not been tested yet.
+
+
+The story IDs keep these meanings: US-01 is a call that continues during a room change; US-02 is acceptance before capture; US-03 is clear call outcomes; US-04 is avoiding following a bystander; US-05 is seated reach. Earlier slides used some IDs for other features, so use the current stories instead. Falls, reminders, professional callers, smart locks, bathroom listening and emergency response are outside the current requirements.
+
+
+The current report, diagrams and Requirements/\allowbreak{}Specification/\allowbreak{}Test Plan v1.2 guide the next build. All 54 product tests are Not Run. A video link or rehearsal plan by itself does not prove a completed presentation, rehearsal or robot.
+
+
+\href{https://github.com/austinheiss/remote-care-bot/blob/main/README.md}{Current report} | \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{Current D0-D2} | \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Advisor_Feedback.md}{Advisor notes} | \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Remote-Care_Bot_Presentation_Final.pptx}{Fall PPTX}
+
+\end{document}

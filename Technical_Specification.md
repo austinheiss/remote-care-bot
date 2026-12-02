@@ -7,12 +7,15 @@
 | 1.0 | November 29, 2026 | Consolidate D0-D2 interfaces, stack, constraints, and complete requirements traceability; separate proposed scope from baseline. | Gavin Lamphier, Liam Patel, Austin Heiss; AI-assisted draft |
 | TP-1.0 | November 29, 2026 | Reconcile Test Plan v1.0 TC-001-054; shared protocols cover each Must at least three times. M01-M17 and proposed schedule remain planning evidence, not results. | Austin Heiss coordinates; AI-assisted test-plan draft |
 | 1.1 / TP-1.1 | November 29, 2026 | Align M07/TC-013 to NFR-03 4/5 per task within 30 s; retain REQ-09 reach 3/3. Add TC-030 retry coverage to REQ-07; IDs unchanged. Add fixed environment/run records, revised M1-M8 schedule and the explicit uncompleted peer-exchange exception. | Austin Heiss |
+| 1.2 / TP-1.2 | December 2, 2026 | Reconcile current caster/mast D0-D2, exact component names, consent policy and Assignment 10 traceability. IDs, priorities and acceptance thresholds unchanged; all tests Not Run. | Austin Heiss; AI-assisted consolidation |
 
-**Traced baseline:** [Requirements Document](Requirements_Document.pdf) **version 1.1, November 29, 2026**, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
+**Traced baseline:** [Requirements Document](Requirements_Document.pdf) **version 1.2, December 2, 2026**, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
 
 ## 2. Architecture summary
 
-The [D0 block and data-flow diagrams](Design_Diagrams/D0_High_Level_Design.pdf) define a caregiver iOS app, call server, identity service, resident controls, robot call manager, media, selected-person tracking, motion control, and the custom physical platform. [D1](Design_Diagrams/D1_Detailed_Design.pdf) owns the call database and v1 API. [D2](Design_Diagrams/D2_Detailed_Design.pdf) adds explicit permission, capture, area, command, and fault contracts. Refer to those diagrams; this document does not duplicate them.
+**Current diagram authority:** [Final D0-D2 baseline](Design_Diagrams/Final_Design_Baseline.md) / [PDF](Design_Diagrams/Final_Design_Baseline.pdf), version 1.2. It supersedes earlier base-selection alternatives and uses the same eight component names as this specification. [Full forward/reverse matrix](docs/assignment10/Traceability_Matrix.md). Earlier detailed PDFs are retained as history, not competing platform choices.
+
+The [D0 block and data-flow diagrams](Design_Diagrams/D0_High_Level_Design.pdf) define a caregiver iOS app, call server, identity service, resident controls, robot call manager, media, selected-person tracking, motion control, and the custom physical platform. [D1](Design_Diagrams/D1_Detailed_Design.pdf) owns the call database and v1 API. [D2](Design_Diagrams/D2_Detailed_Design.pdf) adds explicit permission, capture, area, command, and fault contracts. The current Final D0-D2 baseline reconciles those detailed contracts with the selected caster/mast profile; use it for current diagrams and component allocation.
 
 The proposed deployment has a foreground SwiftUI caregiver app; one HTTPS/WSS call service on an Ubuntu VM with SQLite opened only by that service; a Keycloak identity integration; robot-local application/perception and media adapters; and a dedicated local movement controller over USB serial. WebRTC carries encrypted audio/video directly or through an explicitly configured relay. The [current hardware/implementation plan](Project-Description.md) selects two powered front wheels, rear caster, a 350 by 300 mm body and enclosed powered 7-inch display mast. Raising is stopped-only; raised driving is inhibited. Parts, host sizing, versions and relay remain unqualified or unpinned.
 
@@ -109,7 +112,7 @@ Inherited choices below require pinned manifests and review before deployment. [
 
 ## 5. Known constraints
 
-This table restates every CON item from Requirements Document v1.1 and its implementation consequence. Constraints are binding even when their associated feature is deferred.
+This table restates every CON item from Requirements Document v1.2 and its implementation consequence. Constraints are binding even when their associated feature is deferred.
 
 | ID | Restriction and what it forces or rules out |
 | --- | --- |
@@ -126,7 +129,7 @@ This table restates every CON item from Requirements Document v1.1 and its imple
 
 **Privacy and data lifecycle.** Camera/microphone off requires both driver and gate confirmation; uncertain closure shows unknown. Stop-related independent depth/encoder feedback remains separate. The provisional 30-day call history, 7-day diagnostics and bounded log storage need an approved purge/backup policy. These proposals cannot justify retaining household media.
 
-**Outstanding integration.** The real depth component needs carrier/host, RGB synchronization and measured calibration. Selected identity continuity, independent clearance, physical capture gating, mast travel/control/feedback, final geometry, power/thermal behavior, and hosted authentication/relay are unresolved. Hardware and deployment versions are not fabricated here. The current [implementation plan](Planning/README.md) and [Test Plan v1.1](Test_Plan.md) are available; the November 29 M1-M8 plan is the selected schedule baseline (Q-05); expanded advisor scope remains Q-06.
+**Outstanding integration.** The real depth component needs carrier/host, RGB synchronization and measured calibration. Selected identity continuity, independent clearance, physical capture gating, mast travel/control/feedback, final geometry, power/thermal behavior, and hosted authentication/relay are unresolved. Hardware and deployment versions are not fabricated here. The current [implementation plan](Planning/README.md) and [Test Plan v1.2](Test_Plan.md) are available; the November 29 M1-M8 plan is the selected schedule baseline (Q-05); expanded advisor scope remains Q-06.
 
 <!-- PAGEBREAK -->
 
@@ -134,34 +137,34 @@ This table restates every CON item from Requirements Document v1.1 and its imple
 
 All 26 Requirements v1.1 IDs appear once. **Designed** = specified; **In progress** = partial work; **Planned** = pending; none means verified. TC prefixes apply across slash-separated suffixes/ranges in the [54-case plan](Test_Plan.md). Open implementation/vector gaps remain in section 5 and Requirements section 9.
 
-| Req ID | Description | Design Component (D0/D1/D2) | Status | Test Case |
+| Req ID | Description | Design Component (current D2) | Status | Test Case |
 | --- | --- | --- | --- | --- |
-| REQ-01 | Accept before capture | D2 I3/I5/I10; CallLease; Fig. 1 | In progress | TC-001/011/027-029 |
-| REQ-02 | End/Privacy revocation | D2 local authority; shared capture gate | In progress | TC-002/008/039/043 |
-| REQ-03 | Admit gated following only | D2 motion admission; Fig. 2 | Designed | TC-003/025/040/051-052 |
-| REQ-04 | Connected 5 m transition | D0 I7/I11/I12; D2 follower | Designed | TC-004/034-035 |
-| REQ-05 | Target-loss latch; no swap | D1 tracker; D2 selection epoch | In progress | TC-005/014/037/041 |
-| REQ-06 | Truthful call outcomes | D1 CallAttempt; D2 call server | In progress | TC-006/027/031-033 |
-| REQ-07 | One call; retry deduplication | D1 partial/unique indexes; I1 | Designed | TC-007/030/048 |
-| REQ-08 | Observed state and stale labels | D2 ResidentView; iOS CallStatus | Designed | TC-008/013/024 |
-| REQ-09 | Seated Stop/Privacy reach | D0 I4/I15; D2 control fixture | Designed | TC-009/024/038 |
-| REQ-10 | Bounded diagnostic retrieval | D2 Event; read/record methods | Designed | TC-010 |
-| NFR-01 | Two-second caller/outcome timing | D1 I1/I2; D2 notifications/media | Designed | TC-001/011/027/030-031 |
-| NFR-02 | Authenticated encrypted access | D0 I12-I14; D2 Principal/PKCE | Designed | TC-012/023/042 |
-| NFR-03 | 80% task success; 30 s | D2 PR-04; ResidentView/iOS | Planned | TC-009/013/024 |
-| NFR-04 | Measured physical loss stop | D2 StopEnvelope; platform profile | Designed | TC-005/014/036/040 |
-| NFR-05 | Freshness and watchdog limits | D1 capture expiry; D2 I11 watchdog | In progress | TC-015/036-037/041 |
-| NFR-06 | No resume; five-second offline | D1 session/restart; D2 Context | In progress | TC-002/016/032-033/042-043 |
-| NFR-07 | No stored media or secrets | D1 metadata model; D2 buffers/logs | Designed | TC-002/008/017/039 |
-| NFR-08 | Bounded nonblocking logs | D2 256-entry queue; file rotation | Designed | TC-018/048 |
-| NFR-09 | Retention and backup purge | D2 Config/retention; D1 history | Planned | TC-017/019/039 |
-| NFR-10 | Bounded sensor/serial input | D1 I7/I9 limits; D2 I11 framing | Designed | TC-020 |
-| CON-01 | Full cost/power/repair allowance | D0 platform; D2 Config/manifest | Planned | TC-021/046-047 |
-| CON-02 | Resident authority and privacy | D0 consent; D2 I5/I8/I10 gate | Designed | TC-002/017/022/039 |
-| CON-03 | Secure deployment; local stop | D0 I4/I13/I14; D2 deployed profile | Designed | TC-012/023/040/042 |
-| CON-04 | Accessible resident interaction | D0 I15/I16; D2 PR-04 controls | Designed | TC-009/013/024 |
-| CON-05 | Qualified guarded indoor motion | D2 armArea/manifest; Fig. 2 | Designed | TC-003/025/036/040/044-045/049-052 |
-| CON-06 | Provenance and participant consent | D1 reuse choices; D2 qualification | Planned | TC-026/053-054 |
+| REQ-01 | Accept before capture | Resident controls; Call manager; Audio/video calling | In progress | TC-001, TC-011, TC-027, TC-028, TC-029 |
+| REQ-02 | End/Privacy revocation | Call manager; Audio/video calling; Person tracking; Motion control | In progress | TC-002, TC-008, TC-039, TC-043 |
+| REQ-03 | Admit gated following only | Call manager; Motion control; Robot platform | Designed | TC-003, TC-025, TC-040, TC-051, TC-052 |
+| REQ-04 | Connected 5 m transition | Person tracking; Motion control; Audio/video calling | Designed | TC-004, TC-034, TC-035 |
+| REQ-05 | Target-loss latch; no swap | Person tracking; Motion control | In progress | TC-005, TC-014, TC-037, TC-041 |
+| REQ-06 | Truthful call outcomes | Call server; Call manager; Caregiver app | In progress | TC-006, TC-027, TC-031, TC-032, TC-033 |
+| REQ-07 | One call; retry deduplication | Call server; Caregiver app | Designed | TC-007, TC-030, TC-048 |
+| REQ-08 | Observed state and stale labels | Resident controls; Caregiver app; Audio/video calling | Designed | TC-008, TC-013, TC-024 |
+| REQ-09 | Seated Stop/Privacy reach | Resident controls; Robot platform | Designed | TC-009, TC-024, TC-038 |
+| REQ-10 | Bounded diagnostic retrieval | Call manager; Call server | Designed | TC-010 |
+| NFR-01 | Two-second caller/outcome timing | Call server; Call manager; Audio/video calling; Resident controls | Designed | TC-001, TC-011, TC-027, TC-030, TC-031 |
+| NFR-02 | Authenticated encrypted access | Call server; Caregiver app; Audio/video calling | Designed | TC-012, TC-023, TC-042 |
+| NFR-03 | 80% task success; 30 s | Resident controls; Caregiver app | Planned | TC-009, TC-013, TC-024 |
+| NFR-04 | Measured physical loss stop | Motion control; Robot platform | Designed | TC-005, TC-014, TC-036, TC-040 |
+| NFR-05 | Freshness and watchdog limits | Person tracking; Motion control; Robot platform | In progress | TC-015, TC-036, TC-037, TC-041 |
+| NFR-06 | No resume; five-second offline | Call manager; Call server; Caregiver app | In progress | TC-002, TC-016, TC-032, TC-033, TC-042, TC-043 |
+| NFR-07 | No stored media or secrets | Audio/video calling; Person tracking; Call server | Designed | TC-002, TC-008, TC-017, TC-039 |
+| NFR-08 | Bounded nonblocking logs | Call manager; Call server | Designed | TC-018, TC-048 |
+| NFR-09 | Retention and backup purge | Call server; Call manager | Planned | TC-017, TC-019, TC-039 |
+| NFR-10 | Bounded sensor/serial input | Person tracking; Motion control; Audio/video calling | Designed | TC-020 |
+| CON-01 | Full cost/power/repair allowance | Robot platform; Call server | Planned | TC-021, TC-046, TC-047 |
+| CON-02 | Resident authority and privacy | Call manager; Audio/video calling; Person tracking | Designed | TC-002, TC-017, TC-022, TC-039 |
+| CON-03 | Secure deployment; local stop | Call server; Caregiver app; Motion control | Designed | TC-012, TC-023, TC-040, TC-042 |
+| CON-04 | Accessible resident interaction | Resident controls; Caregiver app; Robot platform | Designed | TC-009, TC-013, TC-024 |
+| CON-05 | Qualified guarded indoor motion | Robot platform; Motion control; Call manager | Designed | TC-003, TC-025, TC-036, TC-040, TC-044, TC-045, TC-049, TC-050, TC-051, TC-052 |
+| CON-06 | Provenance and participant consent | Robot platform; Call server; Person tracking; Resident controls | Planned | TC-026, TC-053, TC-054 |
 
 <!-- PAGEBREAK -->
 

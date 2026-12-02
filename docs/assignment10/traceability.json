@@ -1,0 +1,436 @@
+{
+  "baseline": "1.2",
+  "date": "2026-12-02",
+  "rows": [
+    {
+      "id": "REQ-01",
+      "description": "Accept before capture",
+      "legacy_design": "D2 I3/I5/I10; CallLease; Fig. 1",
+      "status": "In progress",
+      "tests": [
+        "TC-001",
+        "TC-011",
+        "TC-027",
+        "TC-028",
+        "TC-029"
+      ],
+      "components": [
+        "Resident controls",
+        "Call manager",
+        "Audio/video calling"
+      ]
+    },
+    {
+      "id": "REQ-02",
+      "description": "End/Privacy revocation",
+      "legacy_design": "D2 local authority; shared capture gate",
+      "status": "In progress",
+      "tests": [
+        "TC-002",
+        "TC-008",
+        "TC-039",
+        "TC-043"
+      ],
+      "components": [
+        "Call manager",
+        "Audio/video calling",
+        "Person tracking",
+        "Motion control"
+      ]
+    },
+    {
+      "id": "REQ-03",
+      "description": "Admit gated following only",
+      "legacy_design": "D2 motion admission; Fig. 2",
+      "status": "Designed",
+      "tests": [
+        "TC-003",
+        "TC-025",
+        "TC-040",
+        "TC-051",
+        "TC-052"
+      ],
+      "components": [
+        "Call manager",
+        "Motion control",
+        "Robot platform"
+      ]
+    },
+    {
+      "id": "REQ-04",
+      "description": "Connected 5 m transition",
+      "legacy_design": "D0 I7/I11/I12; D2 follower",
+      "status": "Designed",
+      "tests": [
+        "TC-004",
+        "TC-034",
+        "TC-035"
+      ],
+      "components": [
+        "Person tracking",
+        "Motion control",
+        "Audio/video calling"
+      ]
+    },
+    {
+      "id": "REQ-05",
+      "description": "Target-loss latch; no swap",
+      "legacy_design": "D1 tracker; D2 selection epoch",
+      "status": "In progress",
+      "tests": [
+        "TC-005",
+        "TC-014",
+        "TC-037",
+        "TC-041"
+      ],
+      "components": [
+        "Person tracking",
+        "Motion control"
+      ]
+    },
+    {
+      "id": "REQ-06",
+      "description": "Truthful call outcomes",
+      "legacy_design": "D1 CallAttempt; D2 call server",
+      "status": "In progress",
+      "tests": [
+        "TC-006",
+        "TC-027",
+        "TC-031",
+        "TC-032",
+        "TC-033"
+      ],
+      "components": [
+        "Call server",
+        "Call manager",
+        "Caregiver app"
+      ]
+    },
+    {
+      "id": "REQ-07",
+      "description": "One call; retry deduplication",
+      "legacy_design": "D1 partial/unique indexes; I1",
+      "status": "Designed",
+      "tests": [
+        "TC-007",
+        "TC-030",
+        "TC-048"
+      ],
+      "components": [
+        "Call server",
+        "Caregiver app"
+      ]
+    },
+    {
+      "id": "REQ-08",
+      "description": "Observed state and stale labels",
+      "legacy_design": "D2 ResidentView; iOS CallStatus",
+      "status": "Designed",
+      "tests": [
+        "TC-008",
+        "TC-013",
+        "TC-024"
+      ],
+      "components": [
+        "Resident controls",
+        "Caregiver app",
+        "Audio/video calling"
+      ]
+    },
+    {
+      "id": "REQ-09",
+      "description": "Seated Stop/Privacy reach",
+      "legacy_design": "D0 I4/I15; D2 control fixture",
+      "status": "Designed",
+      "tests": [
+        "TC-009",
+        "TC-024",
+        "TC-038"
+      ],
+      "components": [
+        "Resident controls",
+        "Robot platform"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "description": "Bounded diagnostic retrieval",
+      "legacy_design": "D2 Event; read/record methods",
+      "status": "Designed",
+      "tests": [
+        "TC-010"
+      ],
+      "components": [
+        "Call manager",
+        "Call server"
+      ]
+    },
+    {
+      "id": "NFR-01",
+      "description": "Two-second caller/outcome timing",
+      "legacy_design": "D1 I1/I2; D2 notifications/media",
+      "status": "Designed",
+      "tests": [
+        "TC-001",
+        "TC-011",
+        "TC-027",
+        "TC-030",
+        "TC-031"
+      ],
+      "components": [
+        "Call server",
+        "Call manager",
+        "Audio/video calling",
+        "Resident controls"
+      ]
+    },
+    {
+      "id": "NFR-02",
+      "description": "Authenticated encrypted access",
+      "legacy_design": "D0 I12-I14; D2 Principal/PKCE",
+      "status": "Designed",
+      "tests": [
+        "TC-012",
+        "TC-023",
+        "TC-042"
+      ],
+      "components": [
+        "Call server",
+        "Caregiver app",
+        "Audio/video calling"
+      ]
+    },
+    {
+      "id": "NFR-03",
+      "description": "80% task success; 30 s",
+      "legacy_design": "D2 PR-04; ResidentView/iOS",
+      "status": "Planned",
+      "tests": [
+        "TC-009",
+        "TC-013",
+        "TC-024"
+      ],
+      "components": [
+        "Resident controls",
+        "Caregiver app"
+      ]
+    },
+    {
+      "id": "NFR-04",
+      "description": "Measured physical loss stop",
+      "legacy_design": "D2 StopEnvelope; platform profile",
+      "status": "Designed",
+      "tests": [
+        "TC-005",
+        "TC-014",
+        "TC-036",
+        "TC-040"
+      ],
+      "components": [
+        "Motion control",
+        "Robot platform"
+      ]
+    },
+    {
+      "id": "NFR-05",
+      "description": "Freshness and watchdog limits",
+      "legacy_design": "D1 capture expiry; D2 I11 watchdog",
+      "status": "In progress",
+      "tests": [
+        "TC-015",
+        "TC-036",
+        "TC-037",
+        "TC-041"
+      ],
+      "components": [
+        "Person tracking",
+        "Motion control",
+        "Robot platform"
+      ]
+    },
+    {
+      "id": "NFR-06",
+      "description": "No resume; five-second offline",
+      "legacy_design": "D1 session/restart; D2 Context",
+      "status": "In progress",
+      "tests": [
+        "TC-002",
+        "TC-016",
+        "TC-032",
+        "TC-033",
+        "TC-042",
+        "TC-043"
+      ],
+      "components": [
+        "Call manager",
+        "Call server",
+        "Caregiver app"
+      ]
+    },
+    {
+      "id": "NFR-07",
+      "description": "No stored media or secrets",
+      "legacy_design": "D1 metadata model; D2 buffers/logs",
+      "status": "Designed",
+      "tests": [
+        "TC-002",
+        "TC-008",
+        "TC-017",
+        "TC-039"
+      ],
+      "components": [
+        "Audio/video calling",
+        "Person tracking",
+        "Call server"
+      ]
+    },
+    {
+      "id": "NFR-08",
+      "description": "Bounded nonblocking logs",
+      "legacy_design": "D2 256-entry queue; file rotation",
+      "status": "Designed",
+      "tests": [
+        "TC-018",
+        "TC-048"
+      ],
+      "components": [
+        "Call manager",
+        "Call server"
+      ]
+    },
+    {
+      "id": "NFR-09",
+      "description": "Retention and backup purge",
+      "legacy_design": "D2 Config/retention; D1 history",
+      "status": "Planned",
+      "tests": [
+        "TC-017",
+        "TC-019",
+        "TC-039"
+      ],
+      "components": [
+        "Call server",
+        "Call manager"
+      ]
+    },
+    {
+      "id": "NFR-10",
+      "description": "Bounded sensor/serial input",
+      "legacy_design": "D1 I7/I9 limits; D2 I11 framing",
+      "status": "Designed",
+      "tests": [
+        "TC-020"
+      ],
+      "components": [
+        "Person tracking",
+        "Motion control",
+        "Audio/video calling"
+      ]
+    },
+    {
+      "id": "CON-01",
+      "description": "Full cost/power/repair allowance",
+      "legacy_design": "D0 platform; D2 Config/manifest",
+      "status": "Planned",
+      "tests": [
+        "TC-021",
+        "TC-046",
+        "TC-047"
+      ],
+      "components": [
+        "Robot platform",
+        "Call server"
+      ]
+    },
+    {
+      "id": "CON-02",
+      "description": "Resident authority and privacy",
+      "legacy_design": "D0 consent; D2 I5/I8/I10 gate",
+      "status": "Designed",
+      "tests": [
+        "TC-002",
+        "TC-017",
+        "TC-022",
+        "TC-039"
+      ],
+      "components": [
+        "Call manager",
+        "Audio/video calling",
+        "Person tracking"
+      ]
+    },
+    {
+      "id": "CON-03",
+      "description": "Secure deployment; local stop",
+      "legacy_design": "D0 I4/I13/I14; D2 deployed profile",
+      "status": "Designed",
+      "tests": [
+        "TC-012",
+        "TC-023",
+        "TC-040",
+        "TC-042"
+      ],
+      "components": [
+        "Call server",
+        "Caregiver app",
+        "Motion control"
+      ]
+    },
+    {
+      "id": "CON-04",
+      "description": "Accessible resident interaction",
+      "legacy_design": "D0 I15/I16; D2 PR-04 controls",
+      "status": "Designed",
+      "tests": [
+        "TC-009",
+        "TC-013",
+        "TC-024"
+      ],
+      "components": [
+        "Resident controls",
+        "Caregiver app",
+        "Robot platform"
+      ]
+    },
+    {
+      "id": "CON-05",
+      "description": "Qualified guarded indoor motion",
+      "legacy_design": "D2 armArea/manifest; Fig. 2",
+      "status": "Designed",
+      "tests": [
+        "TC-003",
+        "TC-025",
+        "TC-036",
+        "TC-040",
+        "TC-044",
+        "TC-045",
+        "TC-049",
+        "TC-050",
+        "TC-051",
+        "TC-052"
+      ],
+      "components": [
+        "Robot platform",
+        "Motion control",
+        "Call manager"
+      ]
+    },
+    {
+      "id": "CON-06",
+      "description": "Provenance and participant consent",
+      "legacy_design": "D1 reuse choices; D2 qualification",
+      "status": "Planned",
+      "tests": [
+        "TC-026",
+        "TC-053",
+        "TC-054"
+      ],
+      "components": [
+        "Robot platform",
+        "Call server",
+        "Person tracking",
+        "Resident controls"
+      ]
+    }
+  ]
+}

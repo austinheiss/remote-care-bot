@@ -1,0 +1,335 @@
+% Generated from README.md by tools/build_assignment_10.py.
+% Source Markdown SHA256: 22139d4dac1f6ab88ec73626eb04fc2f4328b4ff86611059f81bd8cb34b07116
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{fontspec}
+\IfFileExists{/System/Library/Fonts/Supplemental/Times New Roman.ttf}{%
+\setmainfont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf,UprightFont=*,BoldFont=* Bold,ItalicFont=* Italic,BoldItalicFont=* Bold Italic]
+\setmonofont{Times New Roman}[Path=/System/Library/Fonts/Supplemental/,Extension=.ttf]
+}{\setmainfont{Times New Roman}\setmonofont{Times New Roman}}
+\usepackage{graphicx,booktabs,longtable,array,ragged2e,caption,enumitem}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={In-Home Assistive Robot: Final Design Report},pdfauthor={Gavin Lamphier; Liam Patel; Austin Heiss}}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=8pt,hypcap=false}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}
+\setlength{\emergencystretch}{4em}\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{8pt}\setlength{\LTpost}{10pt}
+\renewcommand{\baselinestretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\setcounter{tocdepth}{1}
+\pagestyle{plain}
+\begin{document}\pagenumbering{gobble}
+\begin{titlepage}\centering\vspace*{1.2in}
+{\LARGE\bfseries In-Home Assistive Robot\par}\vspace{0.25in}
+{\Large Final Design Report\par}\vspace{0.12in}
+{\large Assignment 10\par}
+\vspace{0.8in}
+\begin{tabular}{ll}Gavin Lamphier & Industrial Design\\[6pt]Liam Patel & Mechanical Engineering\\[6pt]Austin Heiss & Computer Science\end{tabular}
+\par\vspace{0.24in}{\small Advisor: Andrea Vance\par}
+\par\vspace{0.40in}December 2, 2026\par
+\vfill\begin{minipage}{0.84\textwidth}\textbf{Goal.} Our robot lets an older or disabled adult at home take video calls from a family caregiver and, if they want, have the robot follow them from room to room during the call. The robot stops following as soon as it loses track of them or a safety check fails.\end{minipage}
+\par\vspace{0.16in}{\small Hardware and full-system tests are still ahead.\par}
+\par\vspace{0.16in}{\small AI helped with wording, document checks and \LaTeX{} formatting.\par}
+\vspace*{0.6in}\end{titlepage}\pagenumbering{arabic}
+Assignment 10 | CS5001 | December 2, 2026 | Design version 1.2
+
+
+Repository: \href{https://github.com/austinheiss/remote-care-bot}{austinheiss/remote-care-bot}. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Final_Design_Report.pdf}{Report PDF} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Final_Design_Report.tex}{editable LaTeX}.
+
+
+This report brings together our design, plans and work from the semester. Building and testing the full robot is the next phase. All 54 product tests are still \textbf{Not Run}. We have no expenses or donated items so far. Austin's notebook records 56 hours.
+
+
+\tableofcontents
+
+\clearpage
+
+\hypertarget{1-team-names-including-the-advisor-and-a-project-abstract-of-at-most-400-ascii-characters}{}
+\section{Team names including the advisor, and a project abstract of at most 400 ASCII characters}
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.7\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Name} & \textbf{Discipline /\allowbreak{} role} \\
+\midrule
+Austin Heiss & Computer Science; software, calls, person tracking and testing \\ \addlinespace[3pt]
+Gavin Lamphier & Industrial Design; CAD, appearance, screens and accessibility \\ \addlinespace[3pt]
+Liam Patel & Mechanical Engineering; parts sourcing, chassis, mast and hardware testing \\ \addlinespace[3pt]
+Andrea Vance & Project advisor \\*
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+\endgroup
+
+\textbf{Abstract (339 ASCII characters):} Our robot helps an older or disabled adult take video calls at home and ask it to follow during a call. The resident chooses when the camera, microphone and movement are allowed. The design uses a caster base and a screen on an enclosed mast. Next, we'll test calls on real devices and check the hardware before trying supervised movement.
+
+
+\hypertarget{2-project-description}{}
+\section{Project Description}
+
+We're designing a small home robot that lets an older or disabled adult take a video call and ask the robot to follow them to another room. The resident stays in control. A paired caregiver can request a call, but the camera and microphone stay off until the resident accepts it. Following needs a separate Follow action and a selected person. Stop ends following, End stops the call and following, and Privacy turns off all camera and microphone use, including tracking. If the robot cannot confirm a device's state, it shows unknown.
+
+
+Our current plan is a 350 by 300 mm body with two powered front wheels, a rear caster and a 7-inch screen on an enclosed powered mast. The mast can only rise while the robot is stopped, and the robot can only drive with the mast stowed. First, we'll get a stationary call working on real devices with account checks. After the hardware passes its checks, we'll try following on one supervised 5 m dry-floor route. We still need to test the sensors, stopping, power, mast controls and camera/\allowbreak{}microphone shutdown.
+
+
+For this version, we're focusing on calls, clear call outcomes and requested following. Our advisor also raised ideas like fall detection, reminders and home controls. Those stay outside the current requirements until we agree on a scope change and add the needed design and tests. We also exclude stairs, wet floors, bathroom camera/\allowbreak{}audio use, remote driving, arms and unattended use. The robot is a communication aid, with no medical or emergency-response promise.
+
+
+More detail: \href{https://github.com/austinheiss/remote-care-bot/blob/main/Project-Description.md}{Project Description}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Requirements_Document.md}{Requirements v1.2} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Requirements_Document.pdf}{PDF}, and the \href{https://github.com/austinheiss/remote-care-bot/blob/main/Requirements_Document.md\#4-glossary}{glossary}.
+
+
+\clearpage
+
+\hypertarget{3-user-stories-and-design-diagrams}{}
+\section{User Stories and Design Diagrams}
+
+Our five stories cover keeping a call going while moving (US-01), choosing before the camera turns on (US-02), understanding call outcomes (US-03), avoiding following the wrong person (US-04), and reaching Stop/\allowbreak{}Privacy from a chair (US-05). \href{https://github.com/austinheiss/remote-care-bot/blob/main/User_Stories.md}{Full stories and acceptance criteria} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/User_Stories.pdf}{PDF}.
+
+
+\hypertarget{current-d0-d1-and-d2}{}
+\subsection{Current D0, D1 and D2}
+
+The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.md}{current D0-D2 design} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Final_Design_Baseline.pdf}{PDF} brings the earlier diagrams up to date with the caster base and enclosed mast. D0 shows the main parts, D1 shows the call data and connections, and D2 shows the checks for calls, capture and movement. That document also explains the symbols and each part's job.
+
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{Design_Diagrams/Final_D0.png}
+\captionof{figure}{D0 system architecture}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{Design_Diagrams/Final_D1.png}
+\captionof{figure}{D1 call data model}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{Design_Diagrams/Final_D2.png}
+\captionof{figure}{D2 permission and motion admission}
+\end{minipage}\end{center}
+
+Boxes show parts or states, and arrows show information or control moving between them. I1-I16 keep the same connection IDs across the documents. The robot outline separates its local controls from remote services. The Call manager is the one place that owns resident permission; other services cannot override it.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.23\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.49\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Component} & \textbf{Purpose} & \textbf{Lead} \\
+\midrule
+Resident controls & Show the caller and device states; handle Accept, Decline, Follow, Stop, End and Privacy. & Gavin Lamphier \\ \addlinespace[3pt]
+Call manager & Keep track of CALL/\allowbreak{}FOLLOW permission and cancel it before cleanup starts. & Austin Heiss \\ \addlinespace[3pt]
+Audio/\allowbreak{}video calling & Start media after acceptance and close the devices and buffers when permission ends. & Austin Heiss \\ \addlinespace[3pt]
+Person tracking & Track the selected resident using current, calibrated sensor readings; stop sending usable targets when unsure. & Austin Heiss \\ \addlinespace[3pt]
+Motion control & Check move requests, enforce short command deadlines and stop on a fault. & Liam Patel /\allowbreak{} Austin Heiss \\ \addlinespace[3pt]
+Robot platform & Bring together the chassis, wheels, mast, sensors, power and wired controls. & Liam Patel \\ \addlinespace[3pt]
+Call server & Check account pairings, handle one active call and report what happened. & Austin Heiss \\ \addlinespace[3pt]
+Caregiver app & Start/\allowbreak{}end foreground calls and show current outcomes or clearly mark old information. & Gavin Lamphier /\allowbreak{} Austin Heiss \\*
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+\endgroup
+
+\hypertarget{traceability-matrix}{}
+\subsection{Traceability matrix}
+
+The table connects every requirement to the parts that handle it and the tests we plan to run. It covers all 26 requirement IDs, all 54 test IDs and all eight components. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Traceability_Matrix.md}{full forward/reverse matrix} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Traceability_Matrix.pdf}{PDF} and \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/traceability.json}{JSON data} make those links easy to check. A listed test is still \textbf{Not Run} until we actually run it and record the result.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.36\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Requirement} & \textbf{Acceptance purpose} & \textbf{Current D2 component(s)} & \textbf{Test cases} \\
+\midrule\endfirsthead
+\toprule
+\textbf{Requirement} & \textbf{Acceptance purpose} & \textbf{Current D2 component(s)} & \textbf{Test cases} \\
+\midrule\endhead
+\midrule\endfoot\bottomrule\endlastfoot
+REQ-01 & Accept before capture & Resident controls; Call manager; Audio/\allowbreak{}video calling & TC-001, TC-011, TC-027, TC-028, TC-029 \\ \addlinespace[3pt]
+REQ-02 & End/\allowbreak{}Privacy revocation & Call manager; Audio/\allowbreak{}video calling; Person tracking; Motion control & TC-002, TC-008, TC-039, TC-043 \\ \addlinespace[3pt]
+REQ-03 & Admit gated following only & Call manager; Motion control; Robot platform & TC-003, TC-025, TC-040, TC-051, TC-052 \\ \addlinespace[3pt]
+REQ-04 & Connected 5 m transition & Person tracking; Motion control; Audio/\allowbreak{}video calling & TC-004, TC-034, TC-035 \\ \addlinespace[3pt]
+REQ-05 & Target-loss latch; no swap & Person tracking; Motion control & TC-005, TC-014, TC-037, TC-041 \\ \addlinespace[3pt]
+REQ-06 & Truthful call outcomes & Call server; Call manager; Caregiver app & TC-006, TC-027, TC-031, TC-032, TC-033 \\ \addlinespace[3pt]
+REQ-07 & One call; retry deduplication & Call server; Caregiver app & TC-007, TC-030, TC-048 \\ \addlinespace[3pt]
+REQ-08 & Observed state and stale labels & Resident controls; Caregiver app; Audio/\allowbreak{}video calling & TC-008, TC-013, TC-024 \\ \addlinespace[3pt]
+REQ-09 & Seated Stop/\allowbreak{}Privacy reach & Resident controls; Robot platform & TC-009, TC-024, TC-038 \\ \addlinespace[3pt]
+REQ-10 & Bounded diagnostic retrieval & Call manager; Call server & TC-010 \\ \addlinespace[3pt]
+NFR-01 & Two-second caller/\allowbreak{}outcome timing & Call server; Call manager; Audio/\allowbreak{}video calling; Resident controls & TC-001, TC-011, TC-027, TC-030, TC-031 \\ \addlinespace[3pt]
+NFR-02 & Authenticated encrypted access & Call server; Caregiver app; Audio/\allowbreak{}video calling & TC-012, TC-023, TC-042 \\ \addlinespace[3pt]
+NFR-03 & 80\% task success; 30 s & Resident controls; Caregiver app & TC-009, TC-013, TC-024 \\ \addlinespace[3pt]
+NFR-04 & Measured physical loss stop & Motion control; Robot platform & TC-005, TC-014, TC-036, TC-040 \\ \addlinespace[3pt]
+NFR-05 & Freshness and watchdog limits & Person tracking; Motion control; Robot platform & TC-015, TC-036, TC-037, TC-041 \\ \addlinespace[3pt]
+NFR-06 & No resume; five-second offline & Call manager; Call server; Caregiver app & TC-002, TC-016, TC-032, TC-033, TC-042, TC-043 \\ \addlinespace[3pt]
+NFR-07 & No stored media or secrets & Audio/\allowbreak{}video calling; Person tracking; Call server & TC-002, TC-008, TC-017, TC-039 \\ \addlinespace[3pt]
+NFR-08 & Bounded nonblocking logs & Call manager; Call server & TC-018, TC-048 \\ \addlinespace[3pt]
+NFR-09 & Retention and backup purge & Call server; Call manager & TC-017, TC-019, TC-039 \\ \addlinespace[3pt]
+NFR-10 & Bounded sensor/\allowbreak{}serial input & Person tracking; Motion control; Audio/\allowbreak{}video calling & TC-020 \\ \addlinespace[3pt]
+CON-01 & Full cost/\allowbreak{}power/\allowbreak{}repair allowance & Robot platform; Call server & TC-021, TC-046, TC-047 \\ \addlinespace[3pt]
+CON-02 & Resident authority and privacy & Call manager; Audio/\allowbreak{}video calling; Person tracking & TC-002, TC-017, TC-022, TC-039 \\ \addlinespace[3pt]
+CON-03 & Secure deployment; local stop & Call server; Caregiver app; Motion control & TC-012, TC-023, TC-040, TC-042 \\ \addlinespace[3pt]
+CON-04 & Accessible resident interaction & Resident controls; Caregiver app; Robot platform & TC-009, TC-013, TC-024 \\ \addlinespace[3pt]
+CON-05 & Qualified guarded indoor motion & Robot platform; Motion control; Call manager & TC-003, TC-025, TC-036, TC-040, TC-044, TC-045, TC-049, TC-050, TC-051, TC-052 \\ \addlinespace[3pt]
+CON-06 & Provenance and participant consent & Robot platform; Call server; Person tracking; Resident controls & TC-026, TC-053, TC-054 \\*
+\end{longtable}
+\endgroup
+
+The matching documents are \href{https://github.com/austinheiss/remote-care-bot/blob/main/Requirements_Document.md}{Requirements v1.2} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Requirements_Document.pdf}{PDF}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Technical_Specification.md}{Technical Specification v1.2} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Technical_Specification.pdf}{PDF}, and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.md}{Test Plan v1.2} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Plan.pdf}{PDF}. The limits are unchanged: at least 4 of 5 users must finish each task within 30 seconds, seated Stop/\allowbreak{}Privacy reach is checked separately at 3/\allowbreak{}3, the robot must not switch to a bystander, and stopping must be measured on the actual hardware.
+
+
+The earlier \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D0_High_Level_Design.pdf}{D0}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D1_Detailed_Design.pdf}{D1} and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/D2_Detailed_Design.pdf}{D2} show how the design developed. The current diagrams above replace their earlier base comparison. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Peer_Review_Notes.md}{peer review notes} record Clare Hooper's October 26 feedback and the checks we still need to finish.
+
+
+\clearpage
+
+\hypertarget{4-project-tasks-and-timeline}{}
+\section{Project Tasks and Timeline}
+
+Our November 29 plan has 18 tasks and eight milestones, with owners, dependencies and time set aside for fixes. Its future work estimates are separate from the hours in this semester's notebook. See the \href{https://github.com/austinheiss/remote-care-bot/blob/main/Tasklist.md}{task list}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Planning/Task_Milestones_Timeline_and_Effort.pdf}{full plan PDF}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Planning/plan_data.json}{plan data}, and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Planning/README.md}{build guide}. December 2 is the fall-report deadline. The spring dates below are proposed targets that still need to be checked against the course calendar.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.26\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.6\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Milestone} & \textbf{Target} & \textbf{What needs to be ready} \\
+\midrule
+M1 - Fall design report & 2026-12-02 & Bring the design, tasks, schedule, hours, constraints and ethics together, with open questions clearly listed. \\ \addlinespace[3pt]
+M2 - Parts and interface review & 2027-01-21 & Agree on how the parts connect, review the drawings and controls, collect quotes and test permission cancellation on the bench. Unresolved mast or parking issues keep that powered work on hold. \\ \addlinespace[3pt]
+M3 - Stationary call demo & 2027-02-04 & Use two real devices on a LAN to check accepted, declined, unanswered, offline and ended calls. Check that capture starts only after acceptance and shuts down when permission ends. \\ \addlinespace[3pt]
+M4 - Mechanical bench check & 2027-02-18 & Check the chassis, wiring, clearances and supported mast. Show that raising the mast blocks driving. Test stability and holding before allowing an unsupported powered lift. \\ \addlinespace[3pt]
+M5 - Movement safety check & 2027-03-04 & Check the actual hardware's stopping, parking, sensors, clearance and local Stop/\allowbreak{}Privacy controls. If it fails, keep the demo stationary. \\ \addlinespace[3pt]
+M6 - Call-and-follow demo & 2027-03-25 & After the break and a hardware check, accept a call, select the resident and request Follow on the supervised 5 m route with the mast stowed. Try Stop, target loss, faults and full Privacy. \\ \addlinespace[3pt]
+M7 - User and acceptance tests & 2027-04-08 & Record the agreed tests, repeated trials, failures and any help users needed. Get the required approval and consent before outside participants take part. \\ \addlinespace[3pt]
+M8 - Spring report and handoff & 2027-04-22 & Package the CAD, code, parts list, setup steps, test records and operating guide, and rehearse the demo. Confirm the official spring deadlines. \\*
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+\endgroup
+
+\hypertarget{whats-still-uncertain}{}
+\subsection{What's still uncertain}
+
+The biggest unknown is whether the sensors, tracking, motors and mast will work safely together on the real robot. We need reliable target tracking, enough obstacle clearance, measured stopping and parking, a known mast position, and proof that Privacy closes camera/\allowbreak{}microphone use. Liam leads the hardware checks, I handle the software and timing, and Gavin checks the controls, reach and status screens.
+
+
+We'll start with the parts list and bench setup, get stationary calls working, then test one fixed hardware/\allowbreak{}software setup before allowing movement. TC-014/\allowbreak{}015/\allowbreak{}025/\allowbreak{}036/\allowbreak{}040/\allowbreak{}044-052 cover the main physical checks. If no speed meets the stopping limit, the robot stays stationary. We'll also finish the call, account-access and privacy checks before Gavin runs TC-009/\allowbreak{}013/\allowbreak{}024 with approved users and a checked setup. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Support/README.md}{Test guide}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Support/environment.json}{environment}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Test_Support/run_record.template.json}{run record}.
+
+
+\hypertarget{5-abet-concerns-essay}{}
+\section{ABET Concerns Essay}
+
+Our essay covers eight areas: Economic, Environmental and Sustainability, Health and Safety, Ethical, Legal, Security, Diversity and Cultural, and Social and Political. It explains how cost, repairs, power use, trip risk, stopping, privacy, licensing and accessible controls affect the robot. The current plan uses the caster base and mast. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Constraints_Essay.md}{Full ABET essay} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Constraints_Essay.pdf}{PDF}.
+
+
+The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Ethics_Statement.md}{updated ethics/privacy statement} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Ethics_Statement.pdf}{PDF} follows the current requirements: the resident accepts each call, following needs separate permission, and media is not stored. An older version described automatic answering and caregiver-controlled monitoring, so we kept it as \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/history/Ethics_Statement_2026-11-11.pdf}{history} and corrected the current wording. Its old signature does not approve this revision. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/LICENSE}{license}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/NOTICE.md}{credits and third-party sources}, and \href{https://github.com/austinheiss/remote-care-bot/blob/main/evidence/Security_Audit_2026-11-11.json}{dated audit record} are linked here. We still need to compare the essay headings with the original Assignment 7 rubric and finish member review; no new approval or certification is claimed.
+
+
+\hypertarget{6-ppt-slideshow}{}
+\section{PPT Slideshow}
+
+The fall slides cover the team, user needs, design, constraints, progress, responsibilities and planned demo. \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Remote-Care_Bot_Presentation_Final.pptx}{PPT slideshow}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Remote-Care_Bot_Presentation_Final.pdf}{slide PDF}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Run_Sheet.md}{run sheet}, and \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Advisor_Feedback.md}{advisor feedback}.
+
+
+The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Current_Scope_Addendum.md}{December 2 update} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Current_Scope_Addendum.pdf}{PDF} explains which slide ideas are outside the current build and corrects older story-ID references. The current diagrams and version 1.2 requirements guide the spring work. The rehearsal and presentation files record preparation; they do not prove that a rehearsal or presentation was completed.
+
+
+\hypertarget{7-self-assessment-essays}{}
+\section{Self-Assessment Essays}
+
+\href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Self_Assessment_Essays.md}{My public reflection} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Self_Assessment_Essays.pdf}{PDF} talks about what I learned, why resident control matters, what I'd change about our planning, and the hardware questions we still need to answer.
+
+
+My separate team/\allowbreak{}self assessment includes private peer ratings, how we divided work and my personal reflection. It stays out of Git and is uploaded separately. Gavin and Liam are in different majors and are not in this class, so this submission includes my individual notebook and assessments.
+
+
+\hypertarget{8-professional-biographies}{}
+\section{Professional Biographies}
+
+\textbf{Austin Heiss, Computer Science:} handles software, calling, person tracking, test planning and the project repository.
+
+
+\textbf{Gavin Lamphier, Industrial Design:} works on CAD, the robot's appearance, screens, seated reach and accessible controls.
+
+
+\textbf{Liam Patel, Mechanical Engineering:} handles parts sourcing, the chassis and mast, power, mounts and hardware testing.
+
+
+\href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Professional_Biographies.md}{Full project biographies} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Professional_Biographies.pdf}{PDF}.
+
+
+\hypertarget{9-budget}{}
+\section{Budget}
+
+As of December 2, 2026, we have \textbf{no expenses} and \textbf{no donated items}, as Austin confirmed. Total spending is \textbf{\$0.00}. Donated-item value is \textbf{\$0.00}, and donor/\allowbreak{}source is \textbf{not applicable}.
+
+
+We'll update the \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Budget.md}{budget record} as we price, buy and test parts. Liam handles hardware costs, I handle service costs, and everyone records purchases. We still need to agree on the full build and recurring-service budget before CON-01/\allowbreak{}TC-021 can pass.
+
+
+\hypertarget{10-appendix}{}
+\section{Appendix}
+
+\hypertarget{references-repository-and-meeting-records}{}
+\subsection{References, repository and meeting records}
+
+The requirements, specification, test plan and diagrams above contain the main design details. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Advisor_Feedback.md}{advisor meeting notes} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/Presentation/Advisor_Feedback.pdf}{PDF} record the 50-minute November 9 Teams meeting with Andrea, Gavin, Liam and me. Other records include the \href{https://github.com/austinheiss/remote-care-bot/blob/main/Design_Diagrams/Peer_Review_Notes.md}{peer review notes}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Meeting_Prep/OT_Interview_Guide.md}{OT interview questions}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Meeting_Prep/OT_Project_Overview.md}{OT project overview}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Week_09_Schema_and_Stack.md}{Week 9 schema/stack}, \href{https://github.com/austinheiss/remote-care-bot/blob/main/Assignment_3/Constraints_Essay.md}{earlier advisor/constraints work}, and \href{https://github.com/austinheiss/remote-care-bot/blob/main/NOTICE.md}{credits}. Interview prep is not an interview result, and earlier feedback is not approval of later changes.
+
+
+Our \href{https://github.com/austinheiss/remote-care-bot}{team repository} holds the project files. Use the \href{https://github.com/austinheiss/remote-care-bot/tree/cs5001-final}{cs5001-final tag} to find this report and notebook. The design can be read from the repository without opening a private Space page.
+
+
+\hypertarget{individual-contribution-and-hours}{}
+\subsection{Individual contribution and hours}
+
+\href{https://github.com/austinheiss/remote-care-bot/blob/main/notebooks/heiss_notebook.md}{My 14-week notebook} /\allowbreak{} \href{https://github.com/austinheiss/remote-care-bot/blob/main/notebooks/heiss_notebook.pdf}{PDF} records \textbf{56 hours: 4 per week for Weeks 1-14}, confirmed on December 2. That is 11 hours over the 45-hour requirement. The entries are labeled reconstructed. Commits and meeting notes show the work, but don't measure each hour. The early-week details and exact course-week dates still need my review. The 50-minute advisor meeting is already included in the 56 hours.
+
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9.8}{11.07}\selectfont
+\setlength{\parskip}{0pt}\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1}
+\par\noindent\begin{minipage}{\linewidth}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{\dimexpr 0.3\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr 0.7\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Record} & \textbf{What it shows} \\
+\midrule
+e120ac7, October 18 & User stories and use cases added under my account. \\ \addlinespace[3pt]
+e27bb2a, November 8 & Assignment 5 design update. \\ \addlinespace[3pt]
+28f1bd4, e697ba8, November 10-11 & D1, D2 and the combined design report. \\ \addlinespace[3pt]
+6654750, 2601de2, November 11-12 & AI disclosure, constraints, schema and ethics files. \\ \addlinespace[3pt]
+November 9 advisor meeting & All three members attended the same 50-minute review. It is counted once. \\ \addlinespace[3pt]
+16c4bbe, f5fb15d, eaabdbf, November 18 & Advisor notes, final slide copies and the video-link update. \\ \addlinespace[3pt]
+15a2106, a3eec7c, c4832ad, 5d30023, November 29 & Requirements, specification, test plan and implementation plan. \\ \addlinespace[3pt]
+December 2 report files & Current diagrams, traceability, notebook and submission package. \\*
+\bottomrule\end{tabular}
+\end{minipage}\par\medskip
+\endgroup
+
+Gavin and Liam's project roles and meeting attendance are recorded here. Since they are not in this CS class, I have not claimed class notebooks or 45-hour totals for them.
+
+
+\hypertarget{submission-and-build-files}{}
+\subsection{Submission and build files}
+
+The local package has the report, my notebook, my private assessment and Andrea's signed Team Contract and Advisor Approval, dated November 15, 2026. I confirmed that this is the signed file I meant. It approves the project and says she will complete a later assessment; it is not a final semester evaluation. We still need instructor confirmation that it is accepted for this assignment, or the separate final assessment. The signed copy and peer ratings stay out of Git. Nothing has been uploaded to Canvas.
+
+
+Build the PDFs with \texttt{python3 tools/build\_\allowbreak{}assignment\_\allowbreak{}10.py}. The build uses Tectonic, Times New Roman, ReportLab, pypdf, Pillow and Poppler. Use \texttt{--compile-only} to keep direct LaTeX edits. \href{https://github.com/austinheiss/remote-care-bot/blob/main/notebooks/heiss_notebook.tex}{Notebook LaTeX} is public; the private assessment source stays private. Signed files are kept unchanged. The \href{https://github.com/austinheiss/remote-care-bot/blob/main/docs/assignment10/Submission_Checklist.md}{checklist} lists the remaining steps. AI helped with wording, checks and formatting; author review and advisor approval are still separate steps.
+
+\end{document}
