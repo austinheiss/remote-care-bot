@@ -129,7 +129,7 @@ We'll start with the parts list and bench setup, get stationary calls working, t
 
 Our essay covers eight areas: Economic, Environmental and Sustainability, Health and Safety, Ethical, Legal, Security, Diversity and Cultural, and Social and Political. It explains how cost, repairs, power use, trip risk, stopping, privacy, licensing and accessible controls affect the robot. The current plan uses the caster base and mast. [Full ABET essay](Constraints_Essay.md) / [PDF](Constraints_Essay.pdf).
 
-The [updated ethics/privacy statement](Ethics_Statement.md) / [PDF](Ethics_Statement.pdf) follows the current requirements: the resident accepts each call, following needs separate permission, and media is not stored. An older version described automatic answering and caregiver-controlled monitoring, so we kept it as [history](docs/history/Ethics_Statement_2026-11-11.pdf) and corrected the current wording. Its old signature does not approve this revision. The [license](LICENSE), [credits and third-party sources](NOTICE.md), and [dated audit record](evidence/Security_Audit_2026-11-11.json) are linked here. We still need to compare the essay headings with the original Assignment 7 rubric and finish member review; no new approval or certification is claimed.
+The [updated ethics/privacy statement](Ethics_Statement.md) / [PDF](Ethics_Statement.pdf) follows the current requirements: the resident accepts each call, following needs separate permission, and media is not stored. An older version described automatic answering and caregiver-controlled monitoring, so we kept it as [history](docs/history/Ethics_Statement_2026-11-11.pdf) and corrected the current wording. Its old signature does not approve this revision. The [license](LICENSE), [credits and third-party sources](NOTICE.md), and [dated audit record](evidence/Security_Audit_2026-11-11.json) are linked here. No new approval or certification is claimed.
 
 ## 6. PPT Slideshow
 
@@ -169,7 +169,7 @@ Our [team repository](https://github.com/austinheiss/remote-care-bot) holds the 
 
 ### Individual contribution and hours
 
-[My 14-week notebook](notebooks/heiss_notebook.md) / [PDF](notebooks/heiss_notebook.pdf) records **56 hours: 4 per week for Weeks 1-14**, confirmed on December 2. That is 11 hours over the 45-hour requirement. The entries are labeled reconstructed. Commits and meeting notes show the work, but don't measure each hour. The early-week details and exact course-week dates still need my review. The 50-minute advisor meeting is already included in the 56 hours.
+[My 14-week notebook](notebooks/heiss_notebook.md) / [PDF](notebooks/heiss_notebook.pdf) records **56 hours: 4 per week for Weeks 1-14**, confirmed on December 2. That is 11 hours over the 45-hour requirement. The entries are labeled reconstructed. Commits and meeting notes show the work, but don't measure each hour. The 50-minute advisor meeting is already included in the 56 hours.
 
 | Record | What it shows |
 | --- | --- |
@@ -188,4 +188,4 @@ Gavin and Liam's project roles and meeting attendance are recorded here. Since t
 
 The local package has the report, my notebook, my private assessment and Andrea's signed Team Contract and Advisor Approval, dated November 15, 2026. I confirmed that this is the signed file I meant. It approves the project and says she will complete a later assessment; it is not a final semester evaluation. We still need instructor confirmation that it is accepted for this assignment, or the separate final assessment. The signed copy and peer ratings stay out of Git. Nothing has been uploaded to Canvas.
 
-Build the PDFs with `python3 tools/build_assignment_10.py`. The build uses Tectonic, Times New Roman, ReportLab, pypdf, Pillow and Poppler. Use `--compile-only` to keep direct LaTeX edits. [Notebook LaTeX](notebooks/heiss_notebook.tex) is public; the private assessment source stays private. Signed files are kept unchanged. The [checklist](docs/assignment10/Submission_Checklist.md) lists the remaining steps. AI helped with wording, checks and formatting; author review and advisor approval are still separate steps.
+Build the PDFs with `python3 tools/build_assignment_10.py`. The build uses Tectonic, Times New Roman, ReportLab, pypdf, Pillow and Poppler. Use `--compile-only` to keep direct LaTeX edits. [Notebook LaTeX](notebooks/heiss_notebook.tex) is public; the private assessment source stays private. Signed files are kept unchanged. The [checklist](docs/assignment10/Submission_Checklist.md) lists the submission files. AI helped with wording, checks and formatting.

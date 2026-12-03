@@ -6,7 +6,7 @@ Team: Austin Heiss (Computer Science), Gavin Lamphier (Industrial Design), Liam 
 
 ## About these entries
 
-I rebuilt these 14 entries on December 2 from the project files, commits and advisor notes. I confirmed **4 hours per week for Weeks 1-14**, for **56 hours** total. The hours come from my confirmation, not from counting time between commits. Some early-week details are missing. I also need to check the rough week/date order against the course calendar.
+I rebuilt these 14 entries on December 2 from the project files, commits and advisor notes. I confirmed **4 hours per week for Weeks 1-14**, for **56 hours** total. The hours come from my confirmation, not from counting time between commits. Some early-week details are missing.
 
 Gavin and Liam are in different majors and are not in this class, so this is my individual class notebook. The 50-minute November 9 advisor meeting is included in the weekly hours and is not added again.
 
@@ -20,7 +20,7 @@ Gavin and Liam are in different majors and are not in this class, so this is my 
 
 **Blockers:** The original weekly notes and course-week dates are missing.
 
-**Evidence:** Current project description; I still need to review this week's details.
+**Evidence:** Current project description.
 
 ## Week 2 - Who the robot is for
 
@@ -86,7 +86,7 @@ Gavin and Liam are in different majors and are not in this class, so this is my 
 
 **Reconstructed:** December 2, 2026. **Hours:** 4.0 (Austin-confirmed).
 
-**Work / available evidence:** The October 18 commit adds user stories and use cases under my account. I still need to check its exact course-week placement.
+**Work / available evidence:** The October 18 commit adds user stories and use cases under my account.
 
 **Decisions:** The resident chooses whether to accept a call and whether to follow.
 
@@ -174,7 +174,7 @@ Gavin and Liam are in different majors and are not in this class, so this is my 
 
 **Decisions:** Use the caster/mast plan, keep the resident in control, fix the old privacy wording and label rebuilt notes. We have no expenses or donated items so far.
 
-**Blockers:** We still need to confirm whether the signed project approval meets the separate final-assessment requirement. Product tests are still pending, and I have asked to keep the GitHub push on hold.
+**Blockers:** We still need to confirm whether the signed project approval meets the separate final-assessment requirement. Product tests are still pending.
 
 **Evidence:** Assignment 10 files; hours and current spending confirmed December 2, 2026.
 
@@ -183,4 +183,4 @@ Gavin and Liam are in different majors and are not in this class, so this is my 
 
 **Total hours: 56.0 (14 weeks x 4.0 hours); 11.0 hours above the 45-hour requirement.**
 
-My main role has been software, calls, tracking, testing plans and project documents. The biggest lesson is to be clear about when the robot is allowed to act and how we'll check that it did the right thing. Next semester, we'll start with stationary calls on real devices, then measure the hardware's stopping and privacy behavior before trying supervised following. I still need to review the early-week details and course-week dates; rebuilding these entries does not make them notes written at the time.
+My main role has been software, calls, tracking, testing plans and project documents. The biggest lesson is to be clear about when the robot is allowed to act and how we'll check that it did the right thing. Next semester, we'll start with stationary calls on real devices, then measure the hardware's stopping and privacy behavior before trying supervised following. These entries were rebuilt from the available records rather than written at the time.

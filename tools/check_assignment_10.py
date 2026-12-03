@@ -68,7 +68,7 @@ def main():
  if (ROOT/'Final_Design_Report.pdf').exists():
   pdf=PdfReader(ROOT/'Final_Design_Report.pdf');text='\n'.join(p.extract_text() or '' for p in pdf.pages)
   check('56 hours' in text and 'TC-054' in text,'README export includes hours and last test')
- report={'date':'2026-12-02','checks':len(checks),'passed':sum(x['passed'] for x in checks),'links_checked':link_count,'failures':errors,'product_tests':'54 Not Run','remaining_user_records':['separate final advisor assessment or course acceptance of signed project approval','individual reflection and peer-comment author review']}
+ report={'date':'2026-12-02','checks':len(checks),'passed':sum(x['passed'] for x in checks),'links_checked':link_count,'failures':errors,'product_tests':'54 Not Run','remaining_user_records':['separate final advisor assessment or course acceptance of signed project approval']}
  if args.write_report:
   out=Path(args.write_report);out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(report,indent=2)+'\n')
  print(json.dumps(report,indent=2));raise SystemExit(bool(errors))

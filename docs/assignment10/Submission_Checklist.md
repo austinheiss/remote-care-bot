@@ -16,7 +16,6 @@ December 2, 2026 | Austin Heiss | Team: Gavin Lamphier, Liam Patel, Austin Heiss
 
 ## Still to finish
 
-- Review the rebuilt weekly entries, course-week dates, reflections and private assessment. The contribution examples are Liam's parts sourcing and Gavin's CAD work.
 - Confirm whether the instructor accepts the signed project approval for the final advisor assessment, or get the separate assessment. The contract promises a later assessment and does not contain the final evaluation.
 - Austin authorized the GitHub push on December 2. Publish the report, notebook and public sources under `cs5001-final`, and verify a fresh clone. Keep the private assessment and signed approval copy out of Git.
 

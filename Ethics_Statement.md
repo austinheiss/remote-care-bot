@@ -1,6 +1,6 @@
 # Ethics and resident privacy statement
 
-Reconciled design policy | December 2, 2026 | Team review of this revision pending
+Reconciled design policy | December 2, 2026
 
 Gavin Lamphier - Industrial Design; Liam Patel - Mechanical Engineering; Austin Heiss - Computer Science. Advisor: Andrea Vance.
 
@@ -39,6 +39,6 @@ The existing ABET essay applies privacy, harm prevention, public welfare, fairne
 
 Team-owned source remains MIT. Third-party models, data, fonts, SDKs and assets retain their own terms and require exact-version provenance review. The existing NOTICE preserves the inventory and sources. No resident media or uncleared model asset is newly distributed by this report.
 
-Austin's November 11 disclosure reports Codex/Claude use, Liam's ChatGPT use, and Gavin's report of no AI for design/research; member outputs were reported manually reviewed. Assignment 10 uses AI for consolidation, consistency checks and PDF preparation. The team must review this revision and individual reflection wording. No signature or new advisor approval has been generated.
+Austin's November 11 disclosure reports Codex/Claude use, Liam's ChatGPT use, and Gavin's report of no AI for design/research; member outputs were reported manually reviewed. Assignment 10 uses AI for consolidation, consistency checks and PDF preparation. No signature or new advisor approval has been generated.
 
 Sources: [Requirements](Requirements_Document.md), [specification](Technical_Specification.md), [test plan](Test_Plan.md), [current D0-D2](Design_Diagrams/Final_Design_Baseline.md), [ABET essay](Constraints_Essay.md), [attribution](NOTICE.md), [unchanged earlier statement](docs/history/Ethics_Statement_2026-11-11.pdf).

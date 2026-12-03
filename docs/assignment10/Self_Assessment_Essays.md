@@ -1,6 +1,6 @@
 # Public self-assessment essays
 
-Assignment 10 | December 2, 2026 | Austin Heiss | Draft for my review
+Assignment 10 | December 2, 2026 | Austin Heiss
 
 ## Austin Heiss - software and integration
 
@@ -14,4 +14,4 @@ The biggest question is still how the real robot will behave. We need to check t
 
 Gavin is in Industrial Design and Liam is in Mechanical Engineering. Neither is in this CS class, so this submission includes my own class notebook and assessment. Their team roles are still covered in the report.
 
-My private assessment is uploaded separately and stays out of Git. This public reflection has no peer scores. AI helped with wording and formatting, and I need to check that the reflection matches my experience before submitting it.
+My private assessment is uploaded separately and stays out of Git. This public reflection has no peer scores. AI helped with wording and formatting.

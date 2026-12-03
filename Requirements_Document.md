@@ -8,7 +8,7 @@
 | 1.1 | November 29, 2026 | Align NFR-03 4/5/30 s and separate 3/3 reach; use revised M1-M8 schedule and record omitted peer exchange. IDs/scope unchanged. | Austin Heiss |
 | 1.2 / TP-1.2 | December 2, 2026 | Reconcile current caster/mast D0-D2, exact component names, consent policy and Assignment 10 traceability. IDs, priorities and acceptance thresholds unchanged; all tests Not Run. | Austin Heiss; AI-assisted consolidation |
 
-**Baseline.** Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion [Technical Specification](Technical_Specification.pdf) version 1.2 traces to this document version 1.2. Team review of this consolidation is pending.
+**Baseline.** Assignment 9, prepared from the current project records. This date records preparation, not an October 30 submission. The companion [Technical Specification](Technical_Specification.pdf) version 1.2 traces to this document version 1.2.
 
 **ID policy.** REQ identifies a functional requirement, NFR a quality requirement, and CON an inherited constraint. IDs are permanent. A removed item remains in its table as **Withdrawn**, with its reason and version logged; its ID is never reassigned. A changed threshold or priority requires a change-log entry and a matching traceability update.
 

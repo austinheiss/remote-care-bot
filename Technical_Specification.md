@@ -9,7 +9,7 @@
 | 1.1 / TP-1.1 | November 29, 2026 | Align M07/TC-013 to NFR-03 4/5 per task within 30 s; retain REQ-09 reach 3/3. Add TC-030 retry coverage to REQ-07; IDs unchanged. Add fixed environment/run records, revised M1-M8 schedule and the explicit uncompleted peer-exchange exception. | Austin Heiss |
 | 1.2 / TP-1.2 | December 2, 2026 | Reconcile current caster/mast D0-D2, exact component names, consent policy and Assignment 10 traceability. IDs, priorities and acceptance thresholds unchanged; all tests Not Run. | Austin Heiss; AI-assisted consolidation |
 
-**Traced baseline:** [Requirements Document](Requirements_Document.pdf) **version 1.2, December 2, 2026**, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates. Team and advisor review of this consolidation is pending.
+**Traced baseline:** [Requirements Document](Requirements_Document.pdf) **version 1.2, December 2, 2026**, including REQ-01-REQ-10, NFR-01-NFR-10, and CON-01-CON-06. Its section 4 is the shared domain glossary. Changes to this baseline require matching version and traceability updates.
 
 ## 2. Architecture summary
 

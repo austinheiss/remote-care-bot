@@ -59,4 +59,4 @@ The product must offer enough benefit over a fixed phone/tablet or accessible ca
 
 An account owner's agreement does not cover every visitor, partner or paid helper. Demonstrations need visible capture status, prior agreement and a route protecting private spaces. Internet access, device cost, language and caregiver availability also affect access. Show offline/unavailable explicitly; do not imply continued assistance or monitoring without the required service/operator.
 
-**Consistency and authorship.** [Ethics_Statement.md](Ethics_Statement.md) expands the same four named concerns; [Week 9](Week_09_Schema_and_Stack.md) preserves the schema/stack baseline. Austin confirms team ownership of architecture/model/priorities/rationale. AI assistance is disclosed; member analysis review and individual signatures remain pending.
+**Consistency and authorship.** [Ethics_Statement.md](Ethics_Statement.md) expands the same four named concerns; [Week 9](Week_09_Schema_and_Stack.md) preserves the schema/stack baseline. Austin confirms team ownership of architecture/model/priorities/rationale. AI assistance is disclosed. No new individual signatures are included.
